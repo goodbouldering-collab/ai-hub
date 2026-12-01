@@ -49,6 +49,14 @@ export const newsInputs = [
   'core', 'config', 'site/templates/ai-news', 'scripts/build_ai_news_feature.py',
   'scripts/build_search_presence_release.py', 'scripts/verify_ai_news_feature.py',
   'content/daily-ai-news.json', 'content/ai-news', 'site/static/brand/brand.css',
+  'content/blog/2026-12-01-artcraft-software-justice.md',
+  'site/build_site.py', 'site/build_portal.py', 'site/public_navigation.py', 'site/blog_freshness.py',
+  'site/static/img/blog-artcraft-20261201-hero.png',
+  'site/static/img/blog-artcraft-20261201-examples.png',
+  'site/static/img/blog-artcraft-20261201-files.png',
+  'site/static/img/blog-artcraft-20261201-cost.png',
+  'site/static/img/blog-artcraft-20261201-freedom.png',
+  'scripts/build_artcraft_blog_release.py',
   'site/static/img/portfolio',
   'site/static/design-system/studio/focused-ux.js',
   'deployment/meo-diagnosis/published-worker.mjs', 'deployment/current-release.json',
@@ -114,6 +122,18 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
         path.join(source, 'scripts/build_ai_news_feature.py'),
         '--base-assets', baseline, '--output', generated, '--preserve-baseline-presentation',
       ], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
+      // The approved article is rebuilt from the same immutable source snapshot.
+      // On later daily releases it is overlaid idempotently, never discovered
+      // from unrelated draft files in the working tree.
+      let hasArtCraftArticle = false;
+      try {
+        await fs.access(path.join(source, 'content/blog/2026-12-01-artcraft-software-justice.md'));
+        hasArtCraftArticle = true;
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+      }
+      if (hasArtCraftArticle) await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
+        '--public', generated], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
       // Only replace portfolio files whose content changed in this release.
       // Other images stay byte-identical to the verified production baseline.
       for (const [name, digest] of Object.entries(contract.assets)) {

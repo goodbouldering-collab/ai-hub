@@ -38,7 +38,7 @@ def validate_image(path: Path) -> None:
         image.verify()
 
 
-def render_article(meta: dict, body: str) -> str:
+def render_article(meta: dict, body: str, *, slug=SLUG, prefix=IMAGE_PREFIX, names=IMAGE_NAMES) -> str:
     spec = importlib.util.spec_from_file_location('artcraft_release_site', ROOT / 'site/build_site.py')
     builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(builder)
@@ -49,46 +49,46 @@ def render_article(meta: dict, body: str) -> str:
     page = decorate_html(builder.render_content_page(
         str(meta['title']), meta, rendered,
         builder.render_top_nav(path_prefix='../', current_id='blog', include_run=False),
-        page_path=f'blog/{SLUG}.html', kind='blog'))
+        page_path=f'blog/{slug}.html', kind='blog'))
     headings = re.findall(r'<h2\b[^>]*>.*?</h2>\s*(<figure\b)', page, flags=re.S)
-    if len(headings) != 4:
-        raise ValueError('Each of the four article H2s needs its following figure')
+    if len(headings) != len(names) - 1:
+        raise ValueError('Each of the article H2s needs its following figure')
     if not re.search(r'</header>\s*<p>'+re.escape(NOTE)+r'</p>\s*<div class=[\x27"]content-wrap[\x27"]>', page):
         raise ValueError('The standard authorship paragraph must follow the title')
-    if f'{ORIGIN}/blog/{SLUG}.html' not in page:
+    if f'{ORIGIN}/blog/{slug}.html' not in page:
         raise ValueError('Missing article canonical URL')
-    if any(f'/{IMAGE_PREFIX}{name}' not in page for name in IMAGE_NAMES):
+    if any(f'/{prefix}{name}' not in page for name in names):
         raise ValueError('Missing article hero or explanatory image')
     return page
 
 
-def build(public: Path, *, source_root: Path = ROOT, render=render_article) -> dict:
+def build(public: Path, *, source_root: Path = ROOT, render=None, slug=SLUG, prefix=IMAGE_PREFIX, names=IMAGE_NAMES) -> dict:
     public = public.resolve()
     if not public.is_dir():
         raise ValueError('An existing verified public release is required')
     before = hashes(public)
-    raw = (source_root / f'content/blog/{SLUG}.md').read_text(encoding='utf8')
+    raw = (source_root / f'content/blog/{slug}.md').read_text(encoding='utf8')
     _, header, body = raw.split('---', 2)
     meta = yaml.safe_load(header)
     if meta.get('status') != 'published' or meta.get('authorship_note') != NOTE:
         raise ValueError('Only the approved published article with the standard note can be overlaid')
     published = date.fromisoformat(str(meta['date'])).isoformat()
-    if meta.get('image') != f'/{IMAGE_PREFIX}hero.png':
+    if meta.get('image') != f'/{prefix}hero.png':
         raise ValueError('Unexpected article hero path')
     # Validate every input before changing the generated directory.
     image_bytes = {}
-    for name in IMAGE_NAMES:
-        path = source_root / 'site/static' / (IMAGE_PREFIX + name)
+    for name in names:
+        path = source_root / 'site/static' / (prefix + name)
         validate_image(path)
-        image_bytes[IMAGE_PREFIX + name] = path.read_bytes()
-    page = render(meta, body)
+        image_bytes[prefix + name] = path.read_bytes()
+    page = render(meta, body) if render else render_article(meta, body, slug=slug, prefix=prefix, names=names)
     home = (public / 'index.html').read_bytes().decode('utf8')
     archive = (public / 'blog/index.html').read_bytes().decode('utf8')
     spans = _ElementSpans(home, element_id='ai-news').spans
     if len(spans) != 1:
         raise ValueError('Expected one published home news entry')
     news_date = _news_date(home[slice(*spans[0])])
-    existing = [post for post in public_posts(archive) if post['href'] == f'/blog/{SLUG}.html']
+    existing = [post for post in public_posts(archive) if post['href'] == f'/blog/{slug}.html']
     if len(existing) > 1:
         raise ValueError('Duplicate article cards')
     # Existing templates already containing the article remain valid on daily rebuilds.
@@ -98,7 +98,7 @@ def build(public: Path, *, source_root: Path = ROOT, render=render_article) -> d
             raise ValueError('Expected one published archive list')
         start, _ = spans[0]
         position = archive.index('>', start) + 1
-        card = (f'<a class="tr-card" href="./{SLUG}.html">'
+        card = (f'<a class="tr-card" href="./{slug}.html">'
                 f'<img src="{meta["image"]}" alt="{html.escape(str(meta.get("image_alt") or meta["title"]), quote=True)}">'
                 f'<div class="tr-title">{html.escape(str(meta["title"]))}</div>'
                 f'<div class="tr-date"><time datetime="{published}">{published}</time></div>'
@@ -111,7 +111,7 @@ def build(public: Path, *, source_root: Path = ROOT, render=render_article) -> d
     archive = apply_blog_feed(archive, news_date, css)
     home = apply_home_feed(home, public_posts(archive), css)
     sitemap = (public / 'sitemap.xml').read_bytes().decode('utf8')
-    article_url = f'{ORIGIN}/blog/{SLUG}.html'
+    article_url = f'{ORIGIN}/blog/{slug}.html'
     tree = ET.fromstring(sitemap)
     locations = [element.text for element in tree.iter() if element.tag.rsplit('}', 1)[-1] == 'loc']
     if locations.count(article_url) > 1:
@@ -122,7 +122,7 @@ def build(public: Path, *, source_root: Path = ROOT, render=render_article) -> d
         sitemap = sitemap.replace('</urlset>', f'  <url><loc>{article_url}</loc><lastmod>{published}</lastmod><priority>0.7</priority></url>\n</urlset>')
     ET.fromstring(sitemap)
     outputs = {'index.html': home.encode('utf8'), 'blog/index.html': archive.encode('utf8'),
-               'sitemap.xml': sitemap.encode('utf8'), f'blog/{SLUG}.html': page.encode('utf8'), **image_bytes}
+               'sitemap.xml': sitemap.encode('utf8'), f'blog/{slug}.html': page.encode('utf8'), **image_bytes}
     for relative, value in outputs.items():
         target = public / relative
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -133,7 +133,7 @@ def build(public: Path, *, source_root: Path = ROOT, render=render_article) -> d
     added = sorted(after.keys() - before.keys())
     if any(name not in allowed for name in changed + added) or before.keys() - after.keys():
         raise ValueError('Article overlay changed unrelated published assets')
-    return {'slug': SLUG, 'changed_assets': changed, 'added_assets': added,
+    return {'slug': slug, 'changed_assets': changed, 'added_assets': added,
             'preserved_assets': len(before) - len(changed), 'assets': after}
 
 
@@ -143,3 +143,6 @@ if __name__ == '__main__':
     args = parser.parse_args()
     report = build(args.public)
     print(json.dumps({key: value for key, value in report.items() if key != 'assets'}, ensure_ascii=False))
+
+    if (ROOT / 'content/blog/2026-12-01-artcraft-service-exit.md').is_file():
+        build(args.public, slug='2026-12-01-artcraft-service-exit', prefix='img/blog-artcraft-exit-', names=('hero.png', 'files.png', 'apps.png', 'check.png'))

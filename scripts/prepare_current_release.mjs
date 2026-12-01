@@ -35,12 +35,14 @@ export function patchPortfolio(html) {
 export async function assertLive(contract, request = fetch) {
   // Accept the verified predecessor or this exact release. A subsequent daily
   // publication requires rebasing the contract instead of silently rolling back.
+  // A content revision can pin its immediate published version separately from
+  // the older full snapshot used to reproduce the rest of the site.
   for (const name of contract.livePaths) {
     const url = new URL(name === 'index.html' ? '/' : `/${name}`, contract.url);
     const response = await request(url, { cache: 'no-store', signal: AbortSignal.timeout(30000) });
     if (!response.ok) throw Error(`Production unavailable: ${url} (${response.status})`);
     const digest = hash(Buffer.from(await response.arrayBuffer()));
-    if (![contract.baselineAssets[name], contract.assets[name]].includes(digest)) {
+    if (![contract.baselineAssets[name], contract.previousLiveAssets?.[name], contract.assets[name]].includes(digest)) {
       throw Error(`Production advanced: ${name}. Rebase the release before deploying.`);
     }
   }

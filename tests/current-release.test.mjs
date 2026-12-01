@@ -29,7 +29,7 @@ test('change only the existing card, preserve unrelated news and avoid duplicate
   assert.throws(() => patchPortfolio('missing'), /exactly one/);
 });
 
-async function releaseFixture(t, aiNews = true) {
+async function releaseFixture(t, aiNews = true, artCraft = false) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ai-news-release-test-'));
   t.after(async () => {
     assert.equal(path.dirname(path.resolve(root)), path.resolve(os.tmpdir()));
@@ -73,6 +73,11 @@ async function releaseFixture(t, aiNews = true) {
     if (executable === 'git' || args[0] === '-c') return execute(executable, args, options);
     assert.equal(executable, process.env.PYTHON_EXECUTABLE || process.env.PYTHON || 'python');
     assert.equal(path.basename(options.cwd), 'source');
+    if (args[0] === path.join(options.cwd, 'scripts/build_artcraft_blog_release.py')) {
+      assert.equal(args[1], '--public');
+      assert.equal(await fs.readFile(path.join(options.cwd, 'content/blog/2026-12-01-artcraft-software-justice.md'), 'utf8'), 'committed input');
+      return { stdout: '{}' };
+    }
     assert.equal(args[0], path.join(options.cwd, 'scripts/build_ai_news_feature.py'));
     assert.equal(await fs.readFile(path.join(options.cwd, 'site/templates/ai-news/home.html'), 'utf8'), 'committed template');
     await assert.rejects(fs.access(path.join(options.cwd, 'core/untracked.py')), { code: 'ENOENT' });
@@ -98,6 +103,19 @@ test('daily mode builds from verified baseline, validates all files and is repea
   assert.equal(requests, 2);
   assertManifest(await hashes(fixture.output), fixture.contract.assets);
   assert.ok(!(await fs.readdir(fixture.root)).some(name => name.startsWith('.current-release-build-')));
+});
+
+test('daily mode overlays only the approved article from the committed snapshot', async t => {
+  const fixture = await releaseFixture(t, true, true);
+  await fs.writeFile(path.join(fixture.root, 'content/blog/2026-12-01-artcraft-software-justice.md'), 'unrelated dirty article');
+  let overlays = 0;
+  const run = async (...args) => {
+    if (args[1][0].endsWith('build_artcraft_blog_release.py')) overlays++;
+    return fixture.run(...args);
+  };
+  await prepare(fixture.root, { run, checkLive: false });
+  assert.equal(overlays, 1);
+  assertManifest(await hashes(fixture.output), fixture.contract.assets);
 });
 
 test('daily mode rejects unexpected generated assets before output or production checks', async t => {

@@ -38,7 +38,8 @@
     "img/portfolio/trust-golf-lab-hikone.jpg",
     "img/portfolio/trust.jpg",
     "img/portfolio/yamani.jpg",
-    "blog/2026-12-01-artcraft-software-justice.html"
+    "blog/2026-12-01-artcraft-software-justice.html",
+    "blog/2026-12-01-artcraft-service-exit.html"
   ],
   "baselineAssets": {
     ".assetsignore": "ec0958b427cb2b2027325af14449d53893184de7f77e2f2135ae6174446ebf19",
@@ -882,10 +883,10 @@
     "blog/2026-10-17-codex-prompt-suggestions.html": "e1679ade09c0330a4a739accace9cac942ce718175c041ae7d14c9ed3413edbf",
     "blog/2026-10-23-wordpress-ai-cms.html": "f0d20c0c84592d64549b38a2c95547442343741d67858cede0d87e4f1375f562",
     "blog/2026-10-24-recording-customer-timeline.html": "7dbca1b3aae917a645466cabf0aaff1cfe3c8bcacc6a329d780da43432a0e068",
-    "blog/2026-12-01-artcraft-service-exit.html": "e92e14017a0518921880e9bdfcbf1170db50512a658d013597e13637c3b919e9",
+    "blog/2026-12-01-artcraft-service-exit.html": "899bb2d20615d4129d999d5206f983b3916c58420f727a137a0bbbd038c984bc",
     "blog/2026-12-01-artcraft-software-justice.html": "c2e2d9ce6bf46c9d0e0dbef7001e0a66abacf1cb13289ca1cf3d77296e2f97b0",
     "blog/codex-update-log.html": "468060772216ef81fa2b408b2cc62294ccfb88febda3dda58a1a0cba8d559326",
-    "blog/index.html": "b12fe9e5a7023b38c193e3ef99ed56e0a452a0e44b029641d6ba75adff9c6a86",
+    "blog/index.html": "acd7505dfec687dee143d5d5e937bc802f9d7f52ab7a8e4e57cc92f139e57af2",
     "brand/ai-sodan-favicon-20261011.ico": "7dbf04dc30ef3563f27823b574fcefb0d30d7ae8e146580ed46945abc7e8ab44",
     "brand/ai-sodan-favicon-20261011.svg": "ed5272ab051d774b75fa2272d1f47ffebc0720308bbd7f8d1b312dfbe2ce38f5",
     "brand/ai-sodan-icon-20261011-16.png": "b3cc25fe6b464a92844f517bea4d79010be3eeb9b65c889b51868dbf4734d7ef",
@@ -1213,7 +1214,7 @@
     "img/blog-artcraft-exit-apps.png": "ede199e4e2cc41a89a16d27c83817418d304c3096608c0aebdf4f51fdffb5dc5",
     "img/blog-artcraft-exit-check.png": "f2a4492c53fa87293afb85503669c14a07255d222cea72afbc5e22db2ddab63a",
     "img/blog-artcraft-exit-files.png": "2ed4d9ae7219a066b9a56e7e4def3639422140927c673fa628b7ad8c2cdd7f37",
-    "img/blog-artcraft-exit-hero.png": "ce82c744f805bcf8762c20b2fa48a4715382ea2bbc53ca99bd5b6ee452f3b7a2",
+    "img/blog-artcraft-exit-hero.png": "e274fe84bf98e69fdbf3cb882cbcb6ebedb01079d90ceb64dc0528d7477a9552",
     "img/blog-business-system-priority-section-01-foundation-20260620.jpg": "73aacb813e7055cb90af40e303bb7ed72f3680e67797d2bb1d250df3b0e0f0a3",
     "img/blog-business-system-priority-section-02-customers-20260620.jpg": "47a0ec9e30d4e3a3c8af482baa84b748e031049f3965f47771dd644f60dbf7b6",
     "img/blog-business-system-priority-section-03-operations-20260620.jpg": "9ab83220c643f6286117d09d15af17c565f3c31130037a45887210bfc978be21",
@@ -1414,7 +1415,7 @@
     "img/wordpress-ai-cms-hero.png": "c511e036983e88c6fa2a8c7764576b78248a8cbc5fb121e5ed29cb6246bd4e49",
     "img/wordpress-ai-cms-php.png": "fbb4c4542bc29c7271c2ee371e3c58bb22fd12eaa4f3b277eb45c0cc24d761f8",
     "img/wordpress-ai-cms-workflow.png": "8e554852292e748eec78a992dfc3b1101b982ccd44e3c664a102406ec9c91ee3",
-    "index.html": "7bfec0225e0765e7de77516ebe7e13cda8544f52350d724e26c4f6166adff74b",
+    "index.html": "844604bf6ae49376d9acde12e8b6d619402396912772eff35ed0edfbd187a1f1",
     "instagram-feed.css": "8af761fabd0ea5628b6d61365aa032523909ebd80d1c6b7d3bd43e63d2bdc267",
     "instagram-feed.js": "05b8ee8356ca337a8458b955f97c2e1c4526e61f47edc00585862ebbfe2525e3",
     "instagram/DaItAHfAY4N.webp": "d377543b01239005dea38e25ee574c6a9e9c3fe61b6b58f92ddd7b97fbcccddb",
@@ -1625,5 +1626,10 @@
     "watch/archive.html": "d443d3ac22f9bde7932e9e7735716df91a2e8c40710051e9a2bb24d929ceaa59",
     "watch/index.html": "0f432e473fbf4883d5b45a07b37ab66db54cbf00d4afaebf6bc30b77669ae236"
   },
-  "aiNews": true
+  "aiNews": true,
+  "previousLiveAssets": {
+    "blog/2026-12-01-artcraft-service-exit.html": "e92e14017a0518921880e9bdfcbf1170db50512a658d013597e13637c3b919e9",
+    "blog/index.html": "b12fe9e5a7023b38c193e3ef99ed56e0a452a0e44b029641d6ba75adff9c6a86",
+    "index.html": "7bfec0225e0765e7de77516ebe7e13cda8544f52350d724e26c4f6166adff74b"
+  }
 }

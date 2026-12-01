@@ -14,7 +14,8 @@ test('refuse missing, additional or changed baseline assets', () => {
 });
 test('block a newer live news article, accept previous and current release', async () => {
   const contract = { url: 'https://example.com', livePaths: ['ai-news/index.html'], baselineAssets: { 'ai-news/index.html': hash('before') }, assets: { 'ai-news/index.html': hash('after') } };
-  for (const body of ['before', 'after']) await assertLive(contract, async () => new Response(body));
+  contract.previousLiveAssets = { 'ai-news/index.html': hash('immediate predecessor') };
+  for (const body of ['before', 'immediate predecessor', 'after']) await assertLive(contract, async () => new Response(body));
   await assert.rejects(assertLive(contract, async () => new Response('newer article')), /Production advanced/);
   await assert.rejects(assertLive(contract, async () => new Response('', { status: 503 })), /unavailable/);
 });

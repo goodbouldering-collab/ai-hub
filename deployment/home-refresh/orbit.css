@@ -1,19 +1,5 @@
 .studio-home *, .studio-home *::before, .studio-home *::after { animation-name: none !important; }
 .studio-home .focus-hero { --hero-x: .72 !important; --hero-y: .28 !important; }
-#motion-control { position: relative; z-index: 5; border: 1px solid #16555f; border-radius: 2rem;
-  background: #fff; color: #134651; font: inherit; font-weight: 700; padding: .5rem 1rem; min-height: 44px; cursor: pointer; }
-#motion-control[hidden], .home-orbit { display: none; }
-#motion-control:focus-visible { outline: 3px solid #008097; outline-offset: 3px; }
-.hero-glass-surface { position: relative; isolation: isolate; }
-[data-home-motion="on"] .home-orbit { display: block; position: absolute; inset: 0; z-index: 4;
-  overflow: hidden; pointer-events: none; border-radius: inherit; }
-.home-orbit i { position: absolute; left: 7%; top: 8%; width: 86%; height: 84%; border-radius: 50%;
-  transform: rotate(-13deg) scaleY(.72) rotate(var(--angle, 0deg));
-  border: 3px solid #79f5ff; border-left: 6px solid #166474;
-  box-shadow: 0 0 5px #083641, inset 0 0 4px #144b60; }
-.home-orbit i::after { content: ''; position: absolute; top: 50%; left: -9px;
-  width: 16px; height: 16px; border: 2px solid white; background: #007e97; border-radius: 50%; }
-.home-orbit i + i { inset: 17% 12%; width: auto; height: auto; border-color: #ffc173; border-left-color: #b84812;
-  transform: rotate(18deg) scaleY(.63) rotate(calc(0deg - var(--angle, 0deg))); }
-.home-orbit i + i::after { background: #cb570c; }
-[data-home-motion="on"] main > section:not(.focus-hero) { translate: 0 var(--arrival, 0px); }
+@media (prefers-reduced-motion: no-preference) {
+  .studio-home main > section:not(.focus-hero) { translate: 0 var(--arrival, 0px); }
+}

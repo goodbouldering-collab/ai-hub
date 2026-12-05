@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { applyHomeOrbit } from './home-orbit.mjs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
@@ -60,7 +61,7 @@ export async function assertLive(contract, request = fetch) {
   }
 }
 export const newsInputs = [
-  'core', 'config', 'site/templates/ai-news', 'scripts/build_ai_news_feature.py',
+  'deployment/home-refresh/orbit.css', 'scripts/home-orbit.mjs', 'core', 'config', 'site/templates/ai-news', 'scripts/build_ai_news_feature.py',
   'scripts/build_search_presence_release.py', 'scripts/verify_ai_news_feature.py',
   'content/daily-ai-news.json', 'content/ai-news', 'site/static/brand/brand.css',
   'content/blog/2026-12-01-artcraft-software-justice.md',
@@ -173,6 +174,11 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
         }
       }
       if (contract.url === 'https://aisoudan.net') await updateCanonicalAssets(generated);
+      if (contract.homeOrbit === true) {
+        const homeFile = path.join(generated, 'index.html');
+        const orbitCss = await fs.readFile(path.join(source, 'deployment/home-refresh/orbit.css'), 'utf8');
+        await fs.writeFile(homeFile, applyHomeOrbit(await fs.readFile(homeFile, 'utf8'), orbitCss));
+      }
       candidate = await hashes(generated);
     } else {
       home = Buffer.from(patchPortfolio(await fs.readFile(path.join(baseline, 'index.html'), 'utf8')));

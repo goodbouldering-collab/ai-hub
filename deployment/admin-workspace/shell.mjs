@@ -6,20 +6,12 @@ export const MENU = Object.freeze([
   { href: '/admin/operations', label: '運営・分析', key: 'operations' },
 ]);
 
-const HOME_ACTIONS = Object.freeze([
-  { href: '/admin/blog-create', label: 'ブログを書く', key: 'create' },
-  { href: '/admin/reel', label: 'リールを作る', key: 'create' },
+const ANALYTICS_LINKS = Object.freeze([
   { href: 'https://analytics.google.com/analytics/web/', label: 'GA4' },
   { href: 'https://search.google.com/search-console/', label: 'サーチコンソール' },
-  { href: 'https://business.google.com/locations', label: 'マイビジネス' },
-  { label: '内部資料アップロード' },
-  { label: '顧客情報' },
-  { label: '予約状況' },
-  { label: 'メニュー編集' },
-  { label: '商品サイト設定' },
-  { href: '/admin/materials', label: '内部資料を見る', key: 'materials' },
-  { href: '/admin/operations', label: 'その他の管理', key: 'operations' },
+  { href: 'https://business.google.com/locations', label: 'Googleビジネスプロフィール' },
 ]);
+
 function activeKey(path) {
   const route=routeAt(path); if(route) return route.group;
   if(path==='/admin/document') return 'materials';
@@ -62,7 +54,15 @@ html{scroll-padding-top:130px}body[data-workspace-shell]{padding-top:0!important
 body[data-workspace-shell] .topbar{position:static!important;top:auto!important}body[data-workspace-shell] .studio-tabs{position:static}body[data-workspace-shell] .steps{top:115px}
 @media(max-width:900px){#workspace-header .workspace-bar{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:10px 16px}#workspace-header nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:100%}#workspace-header nav a{text-align:center;padding:10px 3px;font-size:13px;white-space:normal}#workspace-header .workspace-brand{font-size:20px}#workspace-header .workspace-tools{gap:12px;font-size:11px}}
 #workspace-header nav a{border:1px solid #b6cbd7;background:#fff}#workspace-header .workspace-tools a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid #b6cbd7;border-radius:8px;background:#fff}#workspace-header .workspace-tools{gap:8px}
-.admin-home-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.admin-home-actions a,.admin-home-actions button{display:inline-flex;align-items:center;min-height:36px;padding:8px 12px;border:1px solid #b6cbd7;border-radius:8px;background:#fff;color:#304d5d;text-decoration:none;font:13px/1.5 system-ui}.admin-home-actions button:disabled{color:#697b85;background:#f5f7f9;cursor:not-allowed}</style><script data-workspace-navigation>
+.admin-home-actions,.admin-home-links{display:flex;flex-wrap:wrap;align-items:start;gap:8px}
+.admin-home-actions{margin:0 0 20px}
+.admin-home-actions details{max-width:100%}
+.admin-home-actions a,.admin-home-actions summary{display:block;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #b6cbd7;border-radius:8px;background:#fff;color:#304d5d;text-decoration:none;font:13px/1.5 system-ui}
+.admin-home-actions summary{display:list-item;cursor:pointer}
+.admin-home-actions :is(a,summary):hover{background:#f0f4f6}
+.admin-home-actions :is(a,summary):focus-visible{outline:2px solid #387d99;outline-offset:2px}
+.admin-home-links{margin-block:8px 0}
+</style><script data-workspace-navigation>
 // Keep drafts and scroll position when selecting the page already open.
 document.addEventListener('click',function(event){
   if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
@@ -79,7 +79,12 @@ document.addEventListener('click',function(event){
 
 export function homeActions(path) {
   if(path!=='/admin/blog-create') return '';
-  return '<section class="admin-home-actions" aria-label="追加の管理機能">'+HOME_ACTIONS.filter(item=>!item.key).map(item=>item.href?'<a href="'+item.href+'" target="_blank" rel="noopener noreferrer" title="ログイン後に対象事業を選択">'+item.label+'</a>':'<button type="button" disabled>'+item.label+'（準備中）</button>').join('')+'</section>';
+  const analytics = ANALYTICS_LINKS.map(item =>
+    `<a href="${item.href}" target="_blank" rel="noopener noreferrer" title="ログイン後に対象事業を選択">${item.label}</a>`
+  ).join('');
+  return `<section class="admin-home-actions" aria-label="追加の管理機能">
+    <details><summary>アクセス解析</summary><div class="admin-home-links">${analytics}</div></details>
+  </section>`;
 }
 
 export function applyShell(html, url) {

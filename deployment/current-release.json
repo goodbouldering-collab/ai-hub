@@ -2,7 +2,7 @@
   "url": "https://aiclimb.aiclimb.workers.dev",
   "baselineSourceSha": "3e61904b14e9551ef8130e0317c71a64af700720",
   "baselineDirectory": ".daily-baseline-20261205/public",
-  "workerSha256": "8fc4f305bfe8cb6c64c7a126983dd61ca73bd86001b019104e7b91ae3ae634a5",
+  "workerSha256": "bbe1180324ecec3b050a5079622f02fc8b897186aab0bc1a1d997560c444cae6",
   "livePaths": [
     "index.html",
     "ai-news/index.html",

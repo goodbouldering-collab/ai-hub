@@ -18575,19 +18575,10 @@ var MENU = Object.freeze([
   { href: "/admin/materials", label: "\u5185\u90E8\u8CC7\u6599", key: "materials" },
   { href: "/admin/operations", label: "\u904B\u55B6\u30FB\u5206\u6790", key: "operations" }
 ]);
-var HOME_ACTIONS = Object.freeze([
-  { href: "/admin/blog-create", label: "\u30D6\u30ED\u30B0\u3092\u66F8\u304F", key: "create" },
-  { href: "/admin/reel", label: "\u30EA\u30FC\u30EB\u3092\u4F5C\u308B", key: "create" },
+var ANALYTICS_LINKS = Object.freeze([
   { href: "https://analytics.google.com/analytics/web/", label: "GA4" },
   { href: "https://search.google.com/search-console/", label: "\u30B5\u30FC\u30C1\u30B3\u30F3\u30BD\u30FC\u30EB" },
-  { href: "https://business.google.com/locations", label: "\u30DE\u30A4\u30D3\u30B8\u30CD\u30B9" },
-  { label: "\u5185\u90E8\u8CC7\u6599\u30A2\u30C3\u30D7\u30ED\u30FC\u30C9" },
-  { label: "\u9867\u5BA2\u60C5\u5831" },
-  { label: "\u4E88\u7D04\u72B6\u6CC1" },
-  { label: "\u30E1\u30CB\u30E5\u30FC\u7DE8\u96C6" },
-  { label: "\u5546\u54C1\u30B5\u30A4\u30C8\u8A2D\u5B9A" },
-  { href: "/admin/materials", label: "\u5185\u90E8\u8CC7\u6599\u3092\u898B\u308B", key: "materials" },
-  { href: "/admin/operations", label: "\u305D\u306E\u4ED6\u306E\u7BA1\u7406", key: "operations" }
+  { href: "https://business.google.com/locations", label: "Google\u30D3\u30B8\u30CD\u30B9\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB" }
 ]);
 function activeKey(path) {
   const route = routeAt(path);
@@ -18626,7 +18617,15 @@ html{scroll-padding-top:130px}body[data-workspace-shell]{padding-top:0!important
 body[data-workspace-shell] .topbar{position:static!important;top:auto!important}body[data-workspace-shell] .studio-tabs{position:static}body[data-workspace-shell] .steps{top:115px}
 @media(max-width:900px){#workspace-header .workspace-bar{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:10px 16px}#workspace-header nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:100%}#workspace-header nav a{text-align:center;padding:10px 3px;font-size:13px;white-space:normal}#workspace-header .workspace-brand{font-size:20px}#workspace-header .workspace-tools{gap:12px;font-size:11px}}
 #workspace-header nav a{border:1px solid #b6cbd7;background:#fff}#workspace-header .workspace-tools a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid #b6cbd7;border-radius:8px;background:#fff}#workspace-header .workspace-tools{gap:8px}
-.admin-home-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.admin-home-actions a,.admin-home-actions button{display:inline-flex;align-items:center;min-height:36px;padding:8px 12px;border:1px solid #b6cbd7;border-radius:8px;background:#fff;color:#304d5d;text-decoration:none;font:13px/1.5 system-ui}.admin-home-actions button:disabled{color:#697b85;background:#f5f7f9;cursor:not-allowed}</style><script data-workspace-navigation>
+.admin-home-actions,.admin-home-links{display:flex;flex-wrap:wrap;align-items:start;gap:8px}
+.admin-home-actions{margin:0 0 20px}
+.admin-home-actions details{max-width:100%}
+.admin-home-actions a,.admin-home-actions summary{display:block;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #b6cbd7;border-radius:8px;background:#fff;color:#304d5d;text-decoration:none;font:13px/1.5 system-ui}
+.admin-home-actions summary{display:list-item;cursor:pointer}
+.admin-home-actions :is(a,summary):hover{background:#f0f4f6}
+.admin-home-actions :is(a,summary):focus-visible{outline:2px solid #387d99;outline-offset:2px}
+.admin-home-links{margin-block:8px 0}
+</style><script data-workspace-navigation>
 // Keep drafts and scroll position when selecting the page already open.
 document.addEventListener('click',function(event){
   if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
@@ -18641,7 +18640,12 @@ document.addEventListener('click',function(event){
 </script>`;
 function homeActions(path) {
   if (path !== "/admin/blog-create") return "";
-  return '<section class="admin-home-actions" aria-label="\u8FFD\u52A0\u306E\u7BA1\u7406\u6A5F\u80FD">' + HOME_ACTIONS.filter((item) => !item.key).map((item) => item.href ? '<a href="' + item.href + '" target="_blank" rel="noopener noreferrer" title="\u30ED\u30B0\u30A4\u30F3\u5F8C\u306B\u5BFE\u8C61\u4E8B\u696D\u3092\u9078\u629E">' + item.label + "</a>" : '<button type="button" disabled>' + item.label + "\uFF08\u6E96\u5099\u4E2D\uFF09</button>").join("") + "</section>";
+  const analytics = ANALYTICS_LINKS.map(
+    (item) => `<a href="${item.href}" target="_blank" rel="noopener noreferrer" title="\u30ED\u30B0\u30A4\u30F3\u5F8C\u306B\u5BFE\u8C61\u4E8B\u696D\u3092\u9078\u629E">${item.label}</a>`
+  ).join("");
+  return `<section class="admin-home-actions" aria-label="\u8FFD\u52A0\u306E\u7BA1\u7406\u6A5F\u80FD">
+    <details><summary>\u30A2\u30AF\u30BB\u30B9\u89E3\u6790</summary><div class="admin-home-links">${analytics}</div></details>
+  </section>`;
 }
 function applyShell(html, url) {
   html = rewriteNavigation(html);

@@ -863,7 +863,7 @@
     "icon-20260725-512.png": "fb74ba0264180b03d3f9a5cdea23ebd1ea3b74a5c94142fa68a5cf35435e7c2e",
     "icon-32x32.png": "2d18e1276ee592be7ba2c85dcf704e721884fd68475c6f38b7228cacdbb6c19b",
     "icon-512.png": "fb74ba0264180b03d3f9a5cdea23ebd1ea3b74a5c94142fa68a5cf35435e7c2e",
-    "index.html": "6957ee050eace400f68dc2c0b1c6258d732e00ad9489660fa4d7659ea8e4c34c",
+    "index.html": "1faf9e7689fdc22fd700946bc5bd0f436c3306fc77c034c088bb0cccb1cdefdf",
     "instagram-feed.css": "8af761fabd0ea5628b6d61365aa032523909ebd80d1c6b7d3bd43e63d2bdc267",
     "instagram-feed.js": "05b8ee8356ca337a8458b955f97c2e1c4526e61f47edc00585862ebbfe2525e3",
     "llms-full.txt": "b8d3f251334144908177f48d0a10f100ad36f53eabe1d3d7ff0b2735a782120e",
@@ -1638,7 +1638,7 @@
   },
   "aiNews": true,
   "previousLiveAssets": {
-    "index.html": "226d28686af1474818828147cf8e470f7657754f06e76479cf8fbd00099d6b98",
+    "index.html": "6957ee050eace400f68dc2c0b1c6258d732e00ad9489660fa4d7659ea8e4c34c",
     "ai-news/index.html": "aa6be0392e2b1b11e274bc21b3f67ede54e78e377bce6cbc44c6122fd8a3711a",
     "blog/index.html": "f65144e427c94595e6123263a12b9e39efeb054ba7e963d916f866e7d62cf599",
     "sitemap.xml": "aaec9530997d9204d0c03fea96657a0400fe51a1d536670794edc6baa1ada969",

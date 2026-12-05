@@ -863,7 +863,7 @@
     "icon-20260725-512.png": "fb74ba0264180b03d3f9a5cdea23ebd1ea3b74a5c94142fa68a5cf35435e7c2e",
     "icon-32x32.png": "2d18e1276ee592be7ba2c85dcf704e721884fd68475c6f38b7228cacdbb6c19b",
     "icon-512.png": "fb74ba0264180b03d3f9a5cdea23ebd1ea3b74a5c94142fa68a5cf35435e7c2e",
-    "index.html": "17fdb8241d7f98fed86fd3935e01cd7656ae748bb4c673a81a401d9d48f9014f",
+    "index.html": "6957ee050eace400f68dc2c0b1c6258d732e00ad9489660fa4d7659ea8e4c34c",
     "instagram-feed.css": "8af761fabd0ea5628b6d61365aa032523909ebd80d1c6b7d3bd43e63d2bdc267",
     "instagram-feed.js": "05b8ee8356ca337a8458b955f97c2e1c4526e61f47edc00585862ebbfe2525e3",
     "llms-full.txt": "b8d3f251334144908177f48d0a10f100ad36f53eabe1d3d7ff0b2735a782120e",
@@ -872,7 +872,7 @@
     "robots.txt": "efc289b6b03857403b32c90964bbbaa9aeeac9bd7b194e40253255dd8ed56dba",
     "site-20260725.webmanifest": "3b09017f46ce72c106e10d8b04c3aa75006f4eb3f3c07062d97eafb53e83c778",
     "site.webmanifest": "06e515b21ed10f1817777a63ea62f9e0d77f3382fe7469c43d918b91a1ef34ca",
-    "sitemap.xml": "aaec9530997d9204d0c03fea96657a0400fe51a1d536670794edc6baa1ada969",
+    "sitemap.xml": "9c74caee6a6c80aaeb128442303f78855170443f97a6d591c31d0fded740b3bc",
     "speaker.html": "af4f4b7274c88bb448516f18a4c4af8687fa18491dad9a05462c92a0b8d0d893",
     "speed-monitor.html": "37d95a514b82748464454deeac9f4ae28d7573bd99fd85b7289765c1c952b319",
     "term-dictionary.json": "6734b1d3d92066100ec76153a18b0141e77b09603da963359e0b5ba0cbed3b17",
@@ -921,7 +921,7 @@
     "blog/2026-12-01-artcraft-service-exit.html": "b381aaccf7ecf74a0ceac73b1e24d960f5fbb56a86efc46318b84329e7f64e20",
     "blog/2026-12-01-artcraft-software-justice.html": "82d56c220acc0c76300e443eb1a2c7f47ba9a3f01975222dae96ea4d66b5bf06",
     "blog/codex-update-log.html": "6afbaddc4cea55451a194f14844da3f43649458eeab2b877c6400c957ec4f3b2",
-    "blog/index.html": "f65144e427c94595e6123263a12b9e39efeb054ba7e963d916f866e7d62cf599",
+    "blog/index.html": "849d591199a9950fe85af1cd677408f7faf1e319d1862051c13b13af0788a5aa",
     "brand/ai-sodan-favicon-20261011.ico": "7dbf04dc30ef3563f27823b574fcefb0d30d7ae8e146580ed46945abc7e8ab44",
     "brand/ai-sodan-favicon-20261011.svg": "ed5272ab051d774b75fa2272d1f47ffebc0720308bbd7f8d1b312dfbe2ce38f5",
     "brand/ai-sodan-icon-20261011-16.png": "b3cc25fe6b464a92844f517bea4d79010be3eeb9b65c889b51868dbf4734d7ef",
@@ -1629,16 +1629,21 @@
     "media/ai-consult-hikone-20260629/ai-consult-hikone-scene-07.png": "9356eaff365e052e40cf422df913ad1ccc4c662dd651bea4afb383282191a030",
     "media/ai-experience-3d-20260810/cover.png": "eec6770a99872756b6edfeb7cc2b16327bed2174b3aa91a2166d5025ee0069ca",
     "media/ai-experience-3d-20260810/reel.mp4": "f20544e9fcadd2d7349b38619406dde4c0fccdf1e9b2dabc52978aae6959096a",
-    "media/reels/2026-08-14-communication-essence.mp4": "980e656fbe0445d6ce6decd59ca212f106615c519e107f71f6732026e119f11e"
+    "media/reels/2026-08-14-communication-essence.mp4": "980e656fbe0445d6ce6decd59ca212f106615c519e107f71f6732026e119f11e",
+    "blog/2026-12-06-ai-booking-inquiry-reply.html": "62807037abcb60b407bb66da5310428814de3dc0176a93c332048bff697a3075",
+    "img/blog-ai-reply-check.webp": "91e1c844db6fccb72441a845d0c17a3626b90f830a794b25332a71a7e402c043",
+    "img/blog-ai-reply-hero.webp": "255880918e3005d19700eb7e5fe5eeec68c6eef959bd26ebb383a15c92506ffb",
+    "img/blog-ai-reply-memo.webp": "ab556d01bbbccaf055049b9bed77a63dba0ba21ceeebaf38d57661c05e8b5f17",
+    "img/blog-ai-reply-sort.webp": "b901e94e43275b2c9a3bad53d0a0df73f8aa4ce4e33d6a624a6d564f76921188"
   },
   "aiNews": true,
   "previousLiveAssets": {
-    "index.html": "fb0516e8008fa696c7663b50047482359069853379ef8e65081508ec50f508aa",
-    "ai-news/index.html": "a2958dbe7e60ebf6f2b4eab35e4dc3a31e928817e0fd6ac14ce648afa8709f8d",
-    "blog/index.html": "5be4d905434077082fdff0458051fd9143606a189d1aaf087ad921bac043c940",
-    "sitemap.xml": "d7a9f069e9ca6cf10a2bf9ff0b56298a4950a38326544f3358853db653e97b6d",
-    "blog/2026-12-01-artcraft-software-justice.html": "c2e2d9ce6bf46c9d0e0dbef7001e0a66abacf1cb13289ca1cf3d77296e2f97b0",
-    "blog/2026-12-01-artcraft-service-exit.html": "899bb2d20615d4129d999d5206f983b3916c58420f727a137a0bbbd038c984bc"
+    "index.html": "226d28686af1474818828147cf8e470f7657754f06e76479cf8fbd00099d6b98",
+    "ai-news/index.html": "aa6be0392e2b1b11e274bc21b3f67ede54e78e377bce6cbc44c6122fd8a3711a",
+    "blog/index.html": "f65144e427c94595e6123263a12b9e39efeb054ba7e963d916f866e7d62cf599",
+    "sitemap.xml": "aaec9530997d9204d0c03fea96657a0400fe51a1d536670794edc6baa1ada969",
+    "blog/2026-12-01-artcraft-software-justice.html": "82d56c220acc0c76300e443eb1a2c7f47ba9a3f01975222dae96ea4d66b5bf06",
+    "blog/2026-12-01-artcraft-service-exit.html": "b381aaccf7ecf74a0ceac73b1e24d960f5fbb56a86efc46318b84329e7f64e20"
   },
   "homeOrbit": true
 }

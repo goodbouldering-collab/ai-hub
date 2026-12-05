@@ -73,7 +73,7 @@ def build(public: Path, *, source_root: Path = ROOT, render=None, slug=SLUG, pre
     if meta.get('status') != 'published' or meta.get('authorship_note') != NOTE:
         raise ValueError('Only the approved published article with the standard note can be overlaid')
     published = date.fromisoformat(str(meta['date'])).isoformat()
-    if meta.get('image') != f'/{prefix}hero.png':
+    if meta.get('image') != f'/{prefix}{names[0]}':
         raise ValueError('Unexpected article hero path')
     # Validate every input before changing the generated directory.
     image_bytes = {}
@@ -146,3 +146,7 @@ if __name__ == '__main__':
 
     if (ROOT / 'content/blog/2026-12-01-artcraft-service-exit.md').is_file():
         build(args.public, slug='2026-12-01-artcraft-service-exit', prefix='img/blog-artcraft-exit-', names=('hero.png', 'files.png', 'apps.png', 'check.png'))
+
+    if (ROOT / 'content/blog/2026-12-06-ai-booking-inquiry-reply.md').is_file():
+        build(args.public, slug='2026-12-06-ai-booking-inquiry-reply',
+              prefix='img/blog-ai-reply-', names=('hero.webp', 'sort.webp', 'memo.webp', 'check.webp'))

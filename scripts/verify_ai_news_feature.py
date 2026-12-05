@@ -3,13 +3,69 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
+import xml.etree.ElementTree as ET
 
 from bs4 import BeautifulSoup
 import requests
 
 
-def verify(read):
+ROOT = Path(__file__).resolve().parents[1]
+LEGACY_BASE = "https://aiclimb.aiclimb.workers.dev/"
+OLD_CODEX_PATHS = ("blog/codex-update-log", "blog/codex-update-log.html", "blog/codex-update-log/")
+
+
+def canonical_base(contract_path=None):
+    contract = json.loads((contract_path or ROOT / "deployment/current-release.json").read_text(encoding="utf-8"))
+    base = contract["url"].rstrip("/") + "/"
+    parsed = urlsplit(base)
+    assert parsed.scheme == "https" and parsed.hostname and not parsed.username and not parsed.password
+    assert parsed.path == "/" and not parsed.query and not parsed.fragment, "Expected canonical origin in release contract"
+    return base
+
+
+def verify_canonical(home, page, blog, sitemap, base):
+    for document, path in ((home, ""), (page, "ai-news/"), (blog, "blog/")):
+        tags = document.select('link[rel="canonical"]')
+        assert len(tags) == 1 and tags[0].get("href") == urljoin(base, path), ("Unexpected canonical", path)
+    locations = [element.text for element in ET.fromstring(sitemap).iter()
+                 if element.tag.rsplit("}", 1)[-1] == "loc"]
+    assert locations.count(urljoin(base, "ai-news/")) == 1, "Expected exactly one canonical news sitemap entry"
+    assert all(urlsplit(location).netloc == urlsplit(base).netloc and urlsplit(location).scheme == "https"
+               for location in locations), "Sitemap must use the canonical origin"
+
+
+def verify_redirect(request, start, expected, allowed_targets):
+    """Require permanent, bounded redirects; reject loops and foreign destinations."""
+    current = start
+    visited = {start}
+    chain = []
+    for _ in range(4):
+        response = request(current, allow_redirects=False, timeout=30)
+        assert response.status_code == 301, (current, response.status_code)
+        target = urljoin(current, response.headers["location"])
+        assert target in allowed_targets, ("Unexpected redirect target", target)
+        assert target not in visited, ("Redirect loop", target)
+        chain.append({"url": current, "status": response.status_code, "location": target})
+        if target == expected:
+            return chain
+        visited.add(target)
+        current = target
+    raise AssertionError("Redirect chain exceeded four hops")
+
+
+def verify_hero_order(hero):
+    # PR269 inserts the accessible motion toggle between the lead and trust list.
+    assert hero.select_one('.focus-lead + button#motion-control + .focus-trust + .focus-actions'), "Preserve lead, motion control, trust and actions order"
+    controls = hero.select('button#motion-control')
+    assert len(controls) == 1
+    control = controls[0]
+    assert control.get('type') == 'button' and control.get('aria-label') == '動き'
+    assert control.get('aria-pressed') == 'false' and control.has_attr('hidden')
+
+
+def verify(read, *, base=None):
+    base = base or canonical_base()
     home = BeautifulSoup(read("index.html"), "html.parser")
     page = BeautifulSoup(read("ai-news/index.html"), "html.parser")
     blog = BeautifulSoup(read("blog/index.html"), "html.parser")
@@ -21,7 +77,7 @@ def verify(read):
     assert home.select_one("#blog > .editorial-feed__heading + .editorial-feed__list > #ai-news"), "Combined news must be the first blog entry"
     assert hero.select_one('#hero-glass-art img'), "Preserve the current glass hero"
     assert not home.select('.home-learning-links, #restored-hero-image')
-    assert hero.select_one(".focus-lead + .focus-trust + .focus-actions"), "Trust points must follow the lead"
+    verify_hero_order(hero)
     assert [a['href'] for a in diagnoses.select(':scope > a')] == ['/seo-llmo-diagnosis/', '/ai-agent-readiness/']
     assert len(diagnoses.select(':scope > .diagnosis-action')) == 3
     assert diagnoses.select_one('button.diagnose-open[aria-controls="diagnoseModal"]')
@@ -56,8 +112,7 @@ def verify(read):
     assert not home.select('a[href*="/blog/codex-update-log"]')
     assert not blog.select('a[href*="codex-update-log"]')
     assert "/blog/codex-update-log" not in sitemap
-    assert "https://aiclimb.aiclimb.workers.dev/ai-news/" in sitemap
-    assert page.select_one('link[rel="canonical"]')["href"] == "https://aiclimb.aiclimb.workers.dev/ai-news/"
+    verify_canonical(home, page, blog, sitemap, base)
     assert len(page.select(".daily-ai-news__item")) == 4
     assert not page.select('main img, .news-thumbnail')
     archive_image = blog.select_one('.editorial-feed__news img[src][alt]')
@@ -87,20 +142,31 @@ if __name__ == "__main__":
     if args.assets:
         print(json.dumps(verify(lambda name: (args.assets / name).read_text(encoding="utf-8")), indent=2))
     else:
-        base = "https://aiclimb.aiclimb.workers.dev/"
+        base = canonical_base()
         paths = {"index.html": "", "ai-news/index.html": "ai-news/", "blog/index.html": "blog/"}
         def read(name):
             response = requests.get(urljoin(base, paths.get(name, name)), timeout=45)
             response.raise_for_status()
             response.encoding = "utf-8"
             return response.text
-        results = verify(read)
+        results = verify(read, base=base)
+        results["canonical_base"] = base
         results["redirects"] = {}
-        for path in ("blog/codex-update-log", "blog/codex-update-log.html", "blog/codex-update-log/"):
-            response = requests.get(urljoin(base, path), allow_redirects=False, timeout=30)
-            assert response.status_code == 301, (path, response.status_code)
-            assert urljoin(base, response.headers["location"]) == urljoin(base, "ai-news/")
-            results["redirects"][path] = response.status_code
+        results["redirect_chains"] = {}
+        expected = urljoin(base, "ai-news/")
+        allowed = {expected, *(urljoin(base, path) for path in OLD_CODEX_PATHS)}
+        for origin in dict.fromkeys((base, LEGACY_BASE)):
+            for path in OLD_CODEX_PATHS:
+                start = urljoin(origin, path)
+                chain = verify_redirect(requests.get, start, expected, allowed)
+                results["redirect_chains"][start] = chain
+                results["redirects"][start] = 301
+        if base != LEGACY_BASE:
+            results["legacy_public_redirects"] = {}
+            for path in ("", "ai-news/", "blog/", "sitemap.xml"):
+                target = urljoin(base, path)
+                results["legacy_public_redirects"][path or "/"] = verify_redirect(
+                    requests.get, urljoin(LEGACY_BASE, path), target, {target})
         results["routes"] = {}
         for path, status in (("health", 200), ("blog/2026-08-30-switchbot-ai-mind-clip.html", 200), ("admin", 200), ("api/admin/ping", 401)):
             response = requests.get(urljoin(base, path), timeout=45)

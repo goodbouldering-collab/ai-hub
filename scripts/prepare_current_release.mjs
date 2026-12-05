@@ -22,6 +22,18 @@ export function assertManifest(actual, expected) {
   const changed = names.filter(name => actual[name] !== expected[name]);
   if (changed.length) throw Error(`Unverified release assets: ${changed.join(', ')}`);
 }
+export async function updateCanonicalAssets(directory) {
+  const formerOrigin = /https?:\/\/aiclimb\.aiclimb\.workers\.dev(?=[\s/"'<>?#]|$)/gi;
+  const articleExtension = /(https:\/\/aisoudan\.net\/blog\/[^/\s"'<>?#]+)\.html(?=[\s"'<>?#]|$)/g;
+  const files = await fs.readdir(directory, { recursive: true, withFileTypes: true });
+  for (const file of files) {
+    if (!file.isFile() || !(/\.(?:html|xml)$/.test(file.name) || file.name === 'robots.txt')) continue;
+    const filename = path.join(file.parentPath, file.name);
+    const original = await fs.readFile(filename, 'utf8');
+    const updated = original.replace(formerOrigin, 'https://aisoudan.net').replace(articleExtension, '$1');
+    if (updated !== original) await fs.writeFile(filename, updated, 'utf8');
+  }
+}
 export function patchPortfolio(html) {
   const pattern = /<a class='pf-card'[^>]*href='https:\/\/minnanowa.net'[^>]*>.*?<\/a>/gs;
   const cards = html.match(pattern);
@@ -155,6 +167,7 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
           }
         }
       }
+      if (contract.url === 'https://aisoudan.net') await updateCanonicalAssets(generated);
       candidate = await hashes(generated);
     } else {
       home = Buffer.from(patchPortfolio(await fs.readFile(path.join(baseline, 'index.html'), 'utf8')));

@@ -863,7 +863,7 @@
     "icon-20260725-512.png": "fb74ba0264180b03d3f9a5cdea23ebd1ea3b74a5c94142fa68a5cf35435e7c2e",
     "icon-32x32.png": "2d18e1276ee592be7ba2c85dcf704e721884fd68475c6f38b7228cacdbb6c19b",
     "icon-512.png": "fb74ba0264180b03d3f9a5cdea23ebd1ea3b74a5c94142fa68a5cf35435e7c2e",
-    "index.html": "fb0516e8008fa696c7663b50047482359069853379ef8e65081508ec50f508aa",
+    "index.html": "17fdb8241d7f98fed86fd3935e01cd7656ae748bb4c673a81a401d9d48f9014f",
     "instagram-feed.css": "8af761fabd0ea5628b6d61365aa032523909ebd80d1c6b7d3bd43e63d2bdc267",
     "instagram-feed.js": "05b8ee8356ca337a8458b955f97c2e1c4526e61f47edc00585862ebbfe2525e3",
     "llms-full.txt": "b8d3f251334144908177f48d0a10f100ad36f53eabe1d3d7ff0b2735a782120e",
@@ -1633,11 +1633,12 @@
   },
   "aiNews": true,
   "previousLiveAssets": {
-    "index.html": "7cbfd48f527c70d34ea8ce2804d6439570d6b8ce7a3d4c0ee9f7c863765d3405",
+    "index.html": "fb0516e8008fa696c7663b50047482359069853379ef8e65081508ec50f508aa",
     "ai-news/index.html": "a2958dbe7e60ebf6f2b4eab35e4dc3a31e928817e0fd6ac14ce648afa8709f8d",
     "blog/index.html": "5be4d905434077082fdff0458051fd9143606a189d1aaf087ad921bac043c940",
     "sitemap.xml": "d7a9f069e9ca6cf10a2bf9ff0b56298a4950a38326544f3358853db653e97b6d",
     "blog/2026-12-01-artcraft-software-justice.html": "c2e2d9ce6bf46c9d0e0dbef7001e0a66abacf1cb13289ca1cf3d77296e2f97b0",
     "blog/2026-12-01-artcraft-service-exit.html": "899bb2d20615d4129d999d5206f983b3916c58420f727a137a0bbbd038c984bc"
-  }
+  },
+  "homeOrbit": true
 }

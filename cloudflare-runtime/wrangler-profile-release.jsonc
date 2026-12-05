@@ -1,6 +1,6 @@
 {
   "name": "aiclimb",
-  "main": "../deployment/meo-diagnosis/published-worker.mjs",
+  "main": "../deployment/meo-diagnosis/site-origin.mjs",
   "compatibility_date": "2026-08-29",
   "compatibility_flags": [
     "nodejs_compat"
@@ -22,25 +22,17 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none",
-    "run_worker_first": [
-      "/health",
-      "/api",
-      "/api/*",
-      "/admin",
-      "/admin/*",
-      "/ops",
-      "/ops/*",
-      "/watch",
-      "/watch/*",
-      "/media/ai-consult-hikone-20260629/ai-consult-hikone-course.webm"
-    ]
+    "run_worker_first": true
   },
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1
   },
   "no_bundle": true,
-  "find_additional_modules": false,
+  "find_additional_modules": true,
+  "rules": [
+    { "type": "ESModule", "globs": ["published-worker.mjs"], "fallthrough": true }
+  ],
   "build": {
     "command": "node ../scripts/prepare_current_release.mjs",
     "cwd": "."

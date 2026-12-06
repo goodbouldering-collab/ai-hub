@@ -18,7 +18,7 @@ class ArtCraftReleaseTests(unittest.TestCase):
             config = json.loads((release.ROOT / 'config/editorial-feed.json').read_text(encoding='utf8'))
             (root / 'config/editorial-feed.json').write_text(json.dumps(config), encoding='utf8')
             source = root / f'content/blog/{release.SLUG}.md'
-            source.write_text('---\ntitle: ArtCraftで編集\ndate: 2026-12-01\nstatus: published\nauthorship_note: '+release.NOTE+'\nsummary: 自分の作品を編集する自由\nimage: /'+release.IMAGE_PREFIX+'hero.png\n---\n本文', encoding='utf8')
+            source.write_text('---\ntitle: ArtCraftで編集\ndate: 2026-12-01\nstatus: published\nauthorship_note: '+release.NOTE+'\nsummary: 自分の作品を編集する自由\nimage: /'+release.IMAGE_PREFIX+'hero.webp\n---\n本文', encoding='utf8')
             image_directory = root / 'site/static' / Path(release.IMAGE_PREFIX).parent
             image_directory.mkdir(parents=True)
             for name in release.IMAGE_NAMES:
@@ -39,10 +39,33 @@ class ArtCraftReleaseTests(unittest.TestCase):
             self.assertIn('<footer>連絡先を保持</footer>', home)
             self.assertIn(release.SLUG, home)
             self.assertEqual(home.count('class="editorial-feed__row tr-card"'), 3)
+            hero = '/' + release.IMAGE_PREFIX + release.IMAGE_NAMES[0]
             first = release.hashes(public)
+            for name in ('index.html', 'blog/index.html'):
+                target = public / name
+                current = target.read_bytes()
+                self.assertIn(hero.encode(), current)
+                target.write_bytes(current.replace(hero.encode(), b'/img/blog-artcraft-20261201-hero.png'))
             release.build(public, source_root=root, render=render)
             self.assertEqual(release.hashes(public), first)
             self.assertEqual((public / 'sitemap.xml').read_text(encoding='utf8').count(release.SLUG), 1)
+
+    def test_article_images_and_open_graph_follow_the_scene_files(self):
+        articles = [
+            (release.SLUG, release.IMAGE_PREFIX, release.IMAGE_NAMES),
+            ('2026-12-06-ai-booking-inquiry-reply', 'img/blog-ai-reply-scene-',
+             ('hero.webp', 'sort.webp', 'memo.webp', 'check.webp')),
+        ]
+        for slug, prefix, names in articles:
+            with self.subTest(slug=slug):
+                source = release.ROOT / 'content/blog' / (slug + '.md')
+                _, header, body = source.read_text(encoding='utf8').split('---', 2)
+                page = release.render_article(release.yaml.safe_load(header), body,
+                                              slug=slug, prefix=prefix, names=names)
+                self.assertIn(f"property='og:image' content='{release.ORIGIN}/{prefix}hero.webp'", page)
+                for name in names:
+                    self.assertIn('/' + prefix + name, page)
+                    self.assertNotIn('/' + prefix.removesuffix('scene-') + name.split('.')[0] + '.', page)
 
     def test_rejects_portrait_images_before_writing(self):
         with tempfile.TemporaryDirectory() as temporary:

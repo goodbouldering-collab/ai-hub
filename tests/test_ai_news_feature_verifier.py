@@ -70,13 +70,24 @@ class DomainVerificationTests(unittest.TestCase):
             with self.subTest(status=status, target=target), self.assertRaises(AssertionError):
                 self.redirect({start: (status, target)}, start, {start, NEWS})
 
-    def test_approved_motion_control_preserves_order_and_accessibility(self):
-        html = '<p class="focus-lead"></p><button id="motion-control" aria-label="動き" aria-pressed="false" type="button" hidden></button><ul class="focus-trust"></ul><div class="focus-actions"></div>'
-        v.verify_hero_order(soup(html))
-        invalid = (html.replace('aria-label="動き"', ''), html.replace('id="motion-control"', ''), html.replace('<ul class="focus-trust"></ul>', ''), html.replace('<p class="focus-lead"></p>', '') + '<p class="focus-lead"></p>')
-        for item in invalid:
-            with self.subTest(html=item), self.assertRaises(AssertionError):
-                v.verify_hero_order(soup(item))
+    def test_approved_hero_without_orbit_preserves_content_order(self):
+        v.verify_hero_order(soup('<p class="focus-lead">紹介</p><ul class="focus-trust"><li>仕事を持ち込めます</li></ul><div class="focus-actions">診断</div>'))
+
+    def test_hero_missing_or_reordered_content_fails(self):
+        lead = '<p class="focus-lead"></p>'
+        trust = '<ul class="focus-trust"></ul>'
+        actions = '<div class="focus-actions"></div>'
+        for html in (trust + actions, lead + actions, lead + trust, trust + lead + actions,
+                     lead + trust + '<div>unexpected</div>' + actions):
+            with self.subTest(html=html), self.assertRaises(AssertionError):
+                v.verify_hero_order(soup(html))
+
+    def test_removed_motion_control_or_orbit_cannot_return_elsewhere_in_hero(self):
+        html = '<p class="focus-lead"></p><ul class="focus-trust"></ul><div class="focus-actions"></div>'
+        for obsolete in ('<button id="motion-control" hidden></button>',
+                         '<div class="home-orbit" aria-hidden="true"></div>'):
+            with self.subTest(obsolete=obsolete), self.assertRaises(AssertionError):
+                v.verify_hero_order(soup(html + obsolete))
 
 if __name__ == '__main__':
     unittest.main()

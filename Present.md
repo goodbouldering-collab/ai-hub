@@ -1,3 +1,7 @@
+## 2026-12-06 N-デザイン実績の技術表記
+
+既存カード1件をNext.js / React / Cloudflare Workers / D1へ更新。登録元sourceをcloudflare / n-design-nextへ整合。画像e841c6a31758は公開済みの11月27日版を保持。最新公開803資産のうちトップのみ変更し、他802資産・Workerを保持。公開前の標準Node fetchによる37資産照合成功。検証・統合・公開記録: tmp/delivery/n-design-portfolio-tech-20261206.json。新しいbaselineへの再基準化は既存生成器の旧URL前提により停止したため、検証済み既存baselineと最新公開manifestを保持して再現成功。
+
 ## 2026-12-06 ブログ2本の画像差し替え
 
 ArtCraft（software-justice）5枚と予約問い合わせへのAI返信4枚を新しいWebPに更新。トップ・ブログ一覧・記事・OG画像の参照と公開資産のハッシュを照合する。検証・配備・HTTP確認の結果は正規公開元の tmp/delivery/blog-scenes-20261206.json に記録。画面確認は本人担当。

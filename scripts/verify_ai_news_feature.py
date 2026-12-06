@@ -55,13 +55,9 @@ def verify_redirect(request, start, expected, allowed_targets):
 
 
 def verify_hero_order(hero):
-    # PR269 inserts the accessible motion toggle between the lead and trust list.
-    assert hero.select_one('.focus-lead + button#motion-control + .focus-trust + .focus-actions'), "Preserve lead, motion control, trust and actions order"
-    controls = hero.select('button#motion-control')
-    assert len(controls) == 1
-    control = controls[0]
-    assert control.get('type') == 'button' and control.get('aria-label') == '動き'
-    assert control.get('aria-pressed') == 'false' and control.has_attr('hidden')
+    # PR271 removes the orbit and toggle; lead, trust and actions are adjacent again.
+    assert hero.select_one('.focus-lead + .focus-trust + .focus-actions'), "Preserve lead, trust and actions order"
+    assert not hero.select('#motion-control, .home-orbit'), "Do not restore the removed hero orbit or motion control"
 
 
 def verify(read, *, base=None):

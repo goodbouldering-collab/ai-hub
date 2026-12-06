@@ -6,28 +6,28 @@ authorship_note: ※内容は運営者が考え、AIで整えています。
 role: ブログ / AI活用
 gen_by: 由井辰美 / AI相談
 summary: 予約表を見ないまま「お取りできます」と返してしまわないように。架空のお店を例に、AIに渡すメモと、お客様にそのまま使える返信例を紹介します。
-image: /img/blog-ai-reply-hero.webp
+image: /img/blog-ai-reply-scene-hero.webp
 hero_image: true
-image_alt: AIで問い合わせ返信。明日の午後、2人で行けますか、という架空の問い合わせ例。
+image_alt: 美容室の店主がスマホで予約の問い合わせを読み、受付で予約台帳を開いている
 ---
 
 <p>「明日の午後、2人で行けますか？」。接客中にこんなメッセージが届いたら、感じよく、早めに返したいですよね。AIに下書きを頼むときは、<strong>お店で確認できたことと、これから確認すること</strong>を一緒に渡すと、返事を書きやすくなります。</p>
 
 <h2>営業時間は案内できる。2人分の空きは予約表で確かめる</h2>
-<figure><img src="/img/blog-ai-reply-sort.webp" alt="営業時間は案内できる。明日の空きと2人同時の受付は確認して答える。" width="1200" height="675" loading="lazy"><figcaption>同じ一通の中にも、すぐ答えられることと、お店で確かめることがあります。</figcaption></figure>
+<figure><img src="/img/blog-ai-reply-scene-sort.webp" alt="営業時間の札と予約台帳のそばで「明日の午後、2人で行けますか？」というメッセージを読む店主" width="1200" height="675" loading="lazy"><figcaption>同じ一通の中にも、すぐ答えられることと、お店で確かめることがあります。</figcaption></figure>
 
 <p>たとえば、明日は10時から18時まで営業するお店だとします。午後に営業していても、14時に2人を同時に迎えられるかは、予約表を開くまでわかりません。ここでは、AIには予約表を見せず、返信の文章だけを頼む場面を考えます。</p>
 <p>「明日の午後でしたら、お二人ともご案内できます」。丁寧な言い方ですが、受け取った人は、もう行ってよいと思うかもしれません。希望時刻がわかれば予約表を調べられるので、最初の返事では、その時刻を尋ねれば十分です。</p>
 
 <h2>AIには、お店のメモと「次に聞くこと」を渡す</h2>
-<figure><img src="/img/blog-ai-reply-memo.webp" alt="架空のお店の営業時間は10時から18時。空き状況は未確認。お客様に希望時刻を聞くためのメモ。" width="1200" height="675" loading="lazy"><figcaption>長い指示を書くより、返事に使ってよい事実を短く並べます。</figcaption></figure>
+<figure><img src="/img/blog-ai-reply-scene-memo.webp" alt="店主が明日の午後に2名、営業時間は10〜18時、空きは未確認、希望時刻を聞くとメモしている" width="1200" height="675" loading="lazy"><figcaption>長い指示を書くより、返事に使ってよい事実を短く並べます。</figcaption></figure>
 
 <p>次の例は、そのままコピーして練習に使えます。営業時間と質問を自分のお店に合わせて書き換えてください。</p>
 <blockquote><p>お店からお客様への短い返信を作ってください。<br>問い合わせの要点：明日の午後、2人同時に利用したい。<br>確認済み：明日の営業時間は10時〜18時。<br>未確認：2人分の空き。予約はまだ確定していません。<br>希望の時刻を一つ尋ね、空きは確認してからお知らせすると伝えてください。</p></blockquote>
 <p>文章を整えるのに、お客様の名前や電話番号は要りません。練習には上の架空例を使い、実際の相談でも必要な要点だけを書きます。個人情報を含む入力で事業者が確かめる事項は、<a href="https://www.ppc.go.jp/all_fad_index/fad2-3-3-q1/">個人情報保護委員会のFAQ</a>で確認できます。</p>
 
 <h2>送る前に、お客様との約束になっている一文を読む</h2>
-<figure><img src="/img/blog-ai-reply-check.webp" alt="送信前に、問い合わせの日時・人数と、未確認の予約を確約していないかを確認する。" width="1200" height="675" loading="lazy"><figcaption>「ご案内できます」と「空きを確認します」では、お客様が次に取る行動が変わります。</figcaption></figure>
+<figure><img src="/img/blog-ai-reply-scene-check.webp" alt="「何時ごろをご希望ですか？ 空きを確認します。」という返信の下書きを読み返す店主" width="1200" height="675" loading="lazy"><figcaption>「ご案内できます」と「空きを確認します」では、お客様が次に取る行動が変わります。</figcaption></figure>
 
 <p>このお店なら、こんな返事ができます。</p>
 <blockquote><p>お問い合わせありがとうございます。明日の午後は何時ごろをご希望ですか？ お二人一緒にご利用いただけるか、空きを確認してお返事します。</p></blockquote>

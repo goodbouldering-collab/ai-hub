@@ -22,8 +22,8 @@ from core.editorial_feed import _ElementSpans, _news_date, apply_blog_feed, appl
 SLUG = '2026-12-01-artcraft-software-justice'
 ORIGIN = 'https://aiclimb.aiclimb.workers.dev'
 NOTE = '※内容は運営者が考え、AIで整えています。'
-IMAGE_PREFIX = 'img/blog-artcraft-20261201-'
-IMAGE_NAMES = ('hero.png', 'examples.png', 'files.png', 'cost.png', 'freedom.png')
+IMAGE_PREFIX = 'img/blog-artcraft-20261201-scene-'
+IMAGE_NAMES = ('hero.webp', 'examples.webp', 'files.webp', 'cost.webp', 'freedom.webp')
 
 
 def hashes(root: Path) -> dict[str, str]:
@@ -149,4 +149,4 @@ if __name__ == '__main__':
 
     if (ROOT / 'content/blog/2026-12-06-ai-booking-inquiry-reply.md').is_file():
         build(args.public, slug='2026-12-06-ai-booking-inquiry-reply',
-              prefix='img/blog-ai-reply-', names=('hero.webp', 'sort.webp', 'memo.webp', 'check.webp'))
+              prefix='img/blog-ai-reply-scene-', names=('hero.webp', 'sort.webp', 'memo.webp', 'check.webp'))

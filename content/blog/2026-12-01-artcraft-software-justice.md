@@ -6,10 +6,10 @@ authorship_note: "※内容は運営者が考え、AIで整えています。"
 role: ブログ / AI活用・ソフトウェア
 gen_by: 由井辰美 / AI相談
 summary: "チラシの価格を変える。去年のバナーの日付を直す。動画の最後を切る。身近な編集から考える、無料編集ソフトArtCraftと、値上げや契約に縛られず自分の作品を作り続ける自由。"
-image: /img/blog-artcraft-20261201-hero.png
+image: /img/blog-artcraft-20261201-scene-hero.webp
 hero_image: true
-image_alt: 「その1文字の修正に、来月も課金？」という問いと、チラシの日付を書き換える概念図
-image_caption: 直したいのは、ほんの一部分。道具の選び方を、身近な編集から考えます。図はイメージです。
+image_alt: 花店の二人が、紙のチラシの4月12日と編集画面で直した4月19日を見比べている
+image_caption: 直したいのは、ほんの一部分。道具の選び方を、身近な編集から考えます。画像は架空の花店での作業を描いたイメージです。
 audience: 制作ソフトの月額料金や既存ファイルの移行が気になる個人・小規模事業者
 duration: 4分
 goal: 原本のコピーで、自分に必要な編集と保存を確かめる
@@ -30,7 +30,7 @@ goal: 原本のコピーで、自分に必要な編集と保存を確かめる
 ## チラシ・バナー・動画。まずは「いつもの修正」で考える
 
 <figure>
-  <img src="/img/blog-artcraft-20261201-examples.png" alt="チラシの価格変更、バナーの日付変更、動画の末尾カットという3つの用途例" loading="lazy" decoding="async" width="1440" height="810">
+  <img src="/img/blog-artcraft-20261201-scene-examples.webp" alt="花の動画をノートパソコンで開き、タイムラインで末尾を切る位置を確認する二人" loading="lazy" decoding="async" width="1440" height="810">
   <figcaption>用途を小さくすると、必要な機能が見えてきます。実際の導入事例や動作検証の結果ではなく、試したい作業の例です。</figcaption>
 </figure>
 
@@ -51,7 +51,7 @@ ArtCraftを難しく説明するより、「何をしたいか」で見ると分
 ## 昔のPSDを開ける。だから「作品ごと引っ越す」道が見える
 
 <figure>
-  <img src="/img/blog-artcraft-20261201-files.png" alt="元のPSDを保管し、コピーを別の編集ソフトで開き、修正して再保存・再読込する流れ" loading="lazy" decoding="async" width="1440" height="810">
+  <img src="/img/blog-artcraft-20261201-scene-files.webp" alt="花のチラシの元のPSDとコピーを画面に並べ、文字や写真の配置を見比べる二人" loading="lazy" decoding="async" width="1440" height="810">
   <figcaption>大切な原本は残したまま、コピーで「開く→直す→保存→開き直す」を確かめます。</figcaption>
 </figure>
 
@@ -70,7 +70,7 @@ ArtCraftを難しく説明するより、「何をしたいか」で見ると分
 ## 必要な編集はそのまま。払うかどうかを、自分で選びたい
 
 <figure>
-  <img src="/img/blog-artcraft-20261201-cost.png" alt="無料の編集アプリと、別途費用がかかるAI生成サービスを分けて示す図" loading="lazy" decoding="async" width="1440" height="810">
+  <img src="/img/blog-artcraft-20261201-scene-cost.webp" alt="花店の二人がノートに「編集 0円」「AI生成 別料金」と書き分けて費用を確認している" loading="lazy" decoding="async" width="1440" height="810">
   <figcaption>無料の編集アプリと、AI生成の利用料金は別。自分に必要な機能と費用を分けて考えます。</figcaption>
 </figure>
 
@@ -94,7 +94,7 @@ ArtCraftの無料編集アプリは、そのための選択肢です。オープ
 ## 作る自由が広がる。私はそれを「ソフトウェアの正義」だと思う
 
 <figure>
-  <img src="/img/blog-artcraft-20261201-freedom.png" alt="自分の作品を中心に、続ける・選び直す・学ぶという3つの自由を示す図" loading="lazy" decoding="async" width="1440" height="810">
+  <img src="/img/blog-artcraft-20261201-scene-freedom.webp" alt="日付を4月19日に直したチラシを花店の窓に貼る店主" loading="lazy" decoding="async" width="1440" height="810">
   <figcaption>作品を中心に、道具を選ぶ。作る人の選択肢が増えることを、私は歓迎します。</figcaption>
 </figure>
 

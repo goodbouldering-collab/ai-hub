@@ -95,13 +95,14 @@ portfolio:
   category: 企業サイト
   tech:
   - Next.js
-  - Vercel
-  - Supabase
+  - React
+  - Cloudflare Workers
+  - D1
   summary: 滋賀県彦根市の工務店サイト
   since: 2019-04
   thumbnail: /img/portfolio/n-design.jpg
-  source: vercel
-  source_id: prj_r8V98vvsvSbRH7474KMWguViQBqf
+  source: cloudflare
+  source_id: n-design-next
   source_project: n-design
 - name: ClimbHero クライミング動画サロン
   slug: climbhero

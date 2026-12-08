@@ -150,3 +150,7 @@ if __name__ == '__main__':
     if (ROOT / 'content/blog/2026-12-06-ai-booking-inquiry-reply.md').is_file():
         build(args.public, slug='2026-12-06-ai-booking-inquiry-reply',
               prefix='img/blog-ai-reply-scene-', names=('hero.webp', 'sort.webp', 'memo.webp', 'check.webp'))
+
+    if (ROOT / 'content/blog/2026-12-08-ai-agent-project-session.md').is_file():
+        build(args.public, slug='2026-12-08-ai-agent-project-session',
+              prefix='img/blog-ai-agent-project-', names=('hero.webp', 'plan.webp', 'session.webp', 'repeat.webp'))

@@ -150,39 +150,42 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
     if (contract.aiNews === true) {
       await run(pythonExecutable(), [
         path.join(source, 'scripts/build_ai_news_feature.py'),
-        '--base-assets', baseline, '--output', generated, '--preserve-baseline-presentation',
+        '--base-assets', baseline, '--output', generated,
+        contract.publishedNewsShell === true ? '--published-shell' : '--preserve-baseline-presentation',
       ], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
-      // The approved article is rebuilt from the same immutable source snapshot.
-      // On later daily releases it is overlaid idempotently, never discovered
-      // from unrelated draft files in the working tree.
-      let hasArtCraftArticle = false;
-      try {
-        await fs.access(path.join(source, 'content/blog/2026-12-01-artcraft-software-justice.md'));
-        hasArtCraftArticle = true;
-      } catch (error) {
-        if (error.code !== 'ENOENT') throw error;
-      }
-      if (hasArtCraftArticle) await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
-        '--public', generated], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
-      // Only replace portfolio files whose content changed in this release.
-      // Other images stay byte-identical to the verified production baseline.
-      for (const [name, digest] of Object.entries(contract.assets)) {
-        if (/^img\/portfolio\/(?:[a-z0-9-]+\.jpg|manifest\.json)$/.test(name)
-          && digest !== contract.baselineAssets[name]) {
-          const input = path.join(source, 'site/static', name);
-          const target = path.join(generated, name);
-          if (name.endsWith('.json')) {
-            await fs.writeFile(target, (await fs.readFile(input, 'utf8')).replaceAll('\r\n', '\n'));
-          } else {
-            await fs.copyFile(input, target);
+      if (contract.publishedNewsShell !== true) {
+        // The approved article is rebuilt from the same immutable source snapshot.
+        // On later daily releases it is overlaid idempotently, never discovered
+        // from unrelated draft files in the working tree.
+        let hasArtCraftArticle = false;
+        try {
+          await fs.access(path.join(source, 'content/blog/2026-12-01-artcraft-software-justice.md'));
+          hasArtCraftArticle = true;
+        } catch (error) {
+          if (error.code !== 'ENOENT') throw error;
+        }
+        if (hasArtCraftArticle) await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
+          '--public', generated], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
+        // Only replace portfolio files whose content changed in this release.
+        // Other images stay byte-identical to the verified production baseline.
+        for (const [name, digest] of Object.entries(contract.assets)) {
+          if (/^img\/portfolio\/(?:[a-z0-9-]+\.jpg|manifest\.json)$/.test(name)
+            && digest !== contract.baselineAssets[name]) {
+            const input = path.join(source, 'site/static', name);
+            const target = path.join(generated, name);
+            if (name.endsWith('.json')) {
+              await fs.writeFile(target, (await fs.readFile(input, 'utf8')).replaceAll('\r\n', '\n'));
+            } else {
+              await fs.copyFile(input, target);
+            }
           }
         }
-      }
-      if (contract.url === 'https://aisoudan.net') await updateCanonicalAssets(generated);
-      if (contract.homeOrbit === true) {
-        const homeFile = path.join(generated, 'index.html');
-        const orbitCss = await fs.readFile(path.join(source, 'deployment/home-refresh/orbit.css'), 'utf8');
-        await fs.writeFile(homeFile, applyHomeOrbit(await fs.readFile(homeFile, 'utf8'), orbitCss));
+        if (contract.url === 'https://aisoudan.net') await updateCanonicalAssets(generated);
+        if (contract.homeOrbit === true) {
+          const homeFile = path.join(generated, 'index.html');
+          const orbitCss = await fs.readFile(path.join(source, 'deployment/home-refresh/orbit.css'), 'utf8');
+          await fs.writeFile(homeFile, applyHomeOrbit(await fs.readFile(homeFile, 'utf8'), orbitCss));
+        }
       }
       candidate = await hashes(generated);
     } else {

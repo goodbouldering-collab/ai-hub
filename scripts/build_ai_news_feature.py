@@ -86,7 +86,51 @@ def render_feature(news: dict, label: str, modified: str | None = None) -> str:
     )
 
 
-def build(output: Path, base_assets: Path | None = None, *, preserve_baseline_presentation: bool = False) -> dict:
+def build_on_published_shell(base_assets: Path, output: Path, body: str, modified: str, label: str) -> dict:
+    """Refresh dates and article content without reapplying unrelated presentation."""
+    manifest = json.loads((ROOT / "content/ai-news/release-baseline.json").read_text(encoding="utf-8"))
+    actual = {p.relative_to(base_assets).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+              for p in base_assets.rglob("*") if p.is_file()}
+    if actual != manifest["assets"]:
+        raise ValueError("Published asset baseline differs")
+    page_url = manifest["url"] + "/ai-news/"
+    date_pattern = r"\d{4}-\d{2}-\d{2}"
+
+    def replace_once(pattern: str, replacement, document: str) -> str:
+        updated, count = re.subn(pattern, replacement, document, flags=re.S)
+        if count != 1:
+            raise ValueError("Expected one published news marker: " + pattern)
+        return updated
+
+    article = (TEMPLATES / "published-page.html").read_text(encoding="utf-8")
+    for marker, value in (("{{NEWS_AND_CODEX}}", body), ("{{UPDATE_LABEL}}", label), ("{{UPDATE_DATE}}", modified)):
+        if article.count(marker) != 1:
+            raise ValueError("Expected one article shell marker: " + marker)
+        article = article.replace(marker, value)
+    results = {"ai-news/index.html": article}
+    for name in ("index.html", "blog/index.html"):
+        document = (base_assets / name).read_text(encoding="utf-8")
+        entry = r'(<a class="editorial-feed__row editorial-feed__news" href="/ai-news/">.*?</a>)'
+        stamp = fr'<time datetime="({date_pattern})">\1</time>'
+        document = replace_once(entry, lambda row: replace_once(
+            stamp, lambda _: f'<time datetime="{modified}">{modified}</time>', row[0]), document)
+        if name == "index.html":
+            document = replace_once(fr'(<li id="ai-news" data-news-date="){date_pattern}(")',
+                                    lambda row: row[1] + modified + row[2], document)
+        results[name] = document
+    sitemap = (base_assets / "sitemap.xml").read_text(encoding="utf-8")
+    results["sitemap.xml"] = replace_once(
+        fr"(<loc>{re.escape(page_url)}</loc>\s*<lastmod>){date_pattern}(</lastmod>)",
+        lambda row: row[1] + modified + row[2], sitemap)
+    shutil.copytree(base_assets, output)
+    for name, value in results.items():
+        ending = "\r\n" if b"\r\n" in (base_assets / name).read_bytes() else "\n"
+        (output / name).write_text(value, encoding="utf-8", newline=ending)
+    return {"url": page_url, "files": {name: hashlib.sha256((output / name).read_bytes()).hexdigest()
+                                       for name in results}}
+
+
+def build(output: Path, base_assets: Path | None = None, *, preserve_baseline_presentation: bool = False, published_shell: bool = False) -> dict:
     if preserve_baseline_presentation and base_assets is None:
         raise ValueError("Preserving published presentation requires a verified asset baseline")
     news = normalize_daily_ai_news(json.loads((ROOT / "content/daily-ai-news.json").read_text(encoding="utf-8")))
@@ -108,6 +152,10 @@ def build(output: Path, base_assets: Path | None = None, *, preserve_baseline_pr
                                       f"<p>{html.escape(note)}</p></details>" + marker)
     codex_html = markdown.markdown(body, extensions=["extra", "sane_lists", "attr_list"])
     codex_html = codex_html.replace("<h2>過去のアップデート要約</h2>", "<h2 id='過去のアップデート要約'>過去のアップデート要約</h2>")
+    if published_shell:
+        if base_assets is None:
+            raise ValueError("The published shell requires a verified asset baseline")
+        return build_on_published_shell(base_assets, output, news_html + codex_html, modified, label)
     article = (TEMPLATES / "page.html").read_text(encoding="utf-8")
     article = article.replace("{{NEWS_AND_CODEX}}", news_html + codex_html).replace("{{UPDATE_LABEL}}", label).replace("{{UPDATE_DATE}}", modified)
     compact_css = (TEMPLATES / "compact.css").read_text(encoding="utf-8")
@@ -220,5 +268,6 @@ if __name__ == "__main__":
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--base-assets", type=Path)
     parser.add_argument("--preserve-baseline-presentation", action="store_true", help="Keep the verified live theme for a content-only release")
+    parser.add_argument("--published-shell", action="store_true", help="Refresh only the news page and dates from the current release")
     args = parser.parse_args()
-    print(json.dumps(build(args.output.resolve(), args.base_assets.resolve() if args.base_assets else None, preserve_baseline_presentation=args.preserve_baseline_presentation), ensure_ascii=False, indent=2))
+    print(json.dumps(build(args.output.resolve(), args.base_assets.resolve() if args.base_assets else None, preserve_baseline_presentation=args.preserve_baseline_presentation, published_shell=args.published_shell), ensure_ascii=False, indent=2))

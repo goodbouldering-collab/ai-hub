@@ -1,11 +1,11 @@
 ---
 title: "今日のAIニュース4とCodex"
 date: "2026-08-21"
-date_modified: "2026-12-05"
+date_modified: "2026-12-10"
 content_series: codex-update-log
 source_period: "November 17, 2026"
-source_fingerprint: "89dcfc9ae686f22f2c714cae692c9a4b824cb8c3723cf868a087ad0087c773e6"
-source_release_tag: "rust-v0.174.0"
+source_fingerprint: "25c01597ccde5589740a9f34691597d0d93a63fc6410f7f6f383bb2dd50e8dbc"
+source_release_tag: "rust-v0.175.0"
 image: "/img/blog-codex-update-log-hero-20260830.png"
 image_alt: "巨大な水晶のAI脳を、10個の光るニュースホールドで登り、紙のヤギが見守る和紙の風景"
 hero_image: false
@@ -18,10 +18,10 @@ action: "使えそうな機能を1つ試す"
 ---
 
 <!-- CODEX_UPDATE_CURRENT:BEGIN -->
-<!-- source-fingerprint: 89dcfc9ae686f22f2c714cae692c9a4b824cb8c3723cf868a087ad0087c773e6 -->
+<!-- source-fingerprint: 25c01597ccde5589740a9f34691597d0d93a63fc6410f7f6f383bb2dd50e8dbc -->
 <section class="codex-update-guide" aria-labelledby="codex-update-guide-title">
 <h2 id="codex-update-guide-title">Codex新機能と活用例</h2>
-<p class="codex-update-guide__date">更新日：<time datetime="2026-12-05">2026年12月5日</time></p>
+<p class="codex-update-guide__date">更新日：<time datetime="2026-12-10">2026年12月10日</time></p>
 </section>
 
 
@@ -30,12 +30,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">1</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-1-title" class="codex-feature-title"><span class="visually-hidden">1. </span>クラウドの会話をターミナルから開始・再開<span class="codex-feature-command"><code>codex --cloud</code></span><span class="codex-feature-command"><code>codex resume --cloud</code></span></h2>
+<h2 id="codex-feature-1-title" class="codex-feature-title"><span class="visually-hidden">1. </span>サブフォルダーから作業全体の変更を確認<span class="codex-feature-command"><code>/diff</code></span></h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">クラウドの会話をターミナルから始めたり、再び開いたりできるようになりました。プロジェクトごとに選んだ環境も記憶します。たとえば、地域企業の案内ページをクラウドで直すなら、作業する環境を確認して会話を始め、続きは同じ会話を開いて依頼します。「codex --cloud」、「codex resume --cloud」がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">Codex CLI 0.174.0の更新です。利用するアカウントでのCloud接続や環境の利用可否は別に確認します。</p>
-<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">差分画面に、作業ツリー全体のステージ済み・未ステージ・未追跡ファイルが表示されます。たとえば、学校の教材ページを修正したら、教材のフォルダーを開いたまま、他のページや設定ファイルまで変更されていないかを確認します。「/diff」がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">Codex CLI 0.175.0の更新です。端末上の表示が対象です。</p>
+<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.175.0" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 <section class="codex-feature-card update-card" data-update-kind="codex" data-update-index="2" aria-labelledby="codex-feature-2-title">
@@ -43,12 +43,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">2</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-2-title" class="codex-feature-title"><span class="visually-hidden">2. </span>変更した箇所を会話の横で確認<span class="codex-feature-command"><code>/diff</code></span></h2>
+<h2 id="codex-feature-2-title" class="codex-feature-title"><span class="visually-hidden">2. </span>スクリプトからクラウド作業を実行<span class="codex-feature-command"><code>codex exec --cloud</code></span></h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">変更差分を会話の横で確認でき、ファイルへの参照を開くと引用された行の範囲全体が強調されるようになりました。たとえば、学校の教材ページを直すなら、依頼した文章と変更箇所を見比べ、意図していない修正がないか確かめます。「/diff」がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">Codex CLI 0.174.0のターミナル表示の更新です。差分を読めることと、変更内容が正しいことは別に確認します。</p>
-<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">クラウド上の作業をスクリプトから開始し、既存の作業を再開したり、結果をJSONで順に受け取ったりできます。たとえば、地域企業が商品案内のリンクを点検するなら、点検結果をJSONで受け取り、担当者が直すべき箇所を一覧にします。「codex exec --cloud」がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">Codex CLI 0.175.0の更新です。Cloud接続と対象環境の利用可否は、作業前に確認します。</p>
+<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.175.0" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 <section class="codex-feature-card update-card" data-update-kind="codex" data-update-index="3" aria-labelledby="codex-feature-3-title">
@@ -56,25 +56,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">3</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-3-title" class="codex-feature-title"><span class="visually-hidden">3. </span>切断後の返信と下書きを復帰</h2>
+<h2 id="codex-feature-3-title" class="codex-feature-title"><span class="visually-hidden">3. </span>ターミナルの会話欄と入力欄の幅を調整</h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">クラウド接続が切れた後、長い会話でも未取得の返信を復帰させ、下書きを保つ処理が改善されました。待機中のメッセージは履歴の取得が追い付いてから送信します。たとえば、外出先で地域活動の案内を作っていて接続が切れたなら、戻った会話と下書きを確認し、同じ依頼を重ねて送る前に履歴を読み直します。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">Codex CLI 0.174.0のCloud接続の修正です。通信障害が必ず解消することや、すべてのデータの復旧を保証するものではありません。</p>
-<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0" target="_blank" rel="noopener">公式情報</a></p>
-</div></section>
-
-<section class="codex-feature-card update-card" data-update-kind="codex" data-update-index="4" aria-labelledby="codex-feature-4-title">
-<header class="update-card__header">
-<span class="update-card__rank" aria-hidden="true">4</span>
-<div class="update-card__heading">
-<p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-4-title" class="codex-feature-title"><span class="visually-hidden">4. </span>再開しても読み取り専用の制限を保持</h2>
-</div></header>
-<div class="update-card__body">
-<p class="update-card__summary">読み取り専用の会話を繰り返し再開した際も制限を保つよう修正されました。同じフォルダーへ別の参照経路からアクセスする場合のファイル制限も改善されました。たとえば、福祉事業所の案内文を変更せず点検するなら、読み取り専用で内容を確認し、会話を再開した後も編集せずに指摘をまとめます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">Codex CLI 0.174.0の修正です。別経路のファイル制限はLinux・Windowsのsandboxについての発表です。すべての処理の安全性を保証するものではありません。</p>
-<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">広い画面で、会話欄と入力欄の横幅に上限を設定できます。たとえば、福祉事業所の長い案内文を編集するなら、会話欄の幅を調整し、行を追いやすい表示で文面を読み直します。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">Codex CLI 0.175.0の更新です。端末上の表示が対象です。</p>
+<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.175.0" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 ## 公式情報
@@ -86,6 +73,11 @@ action: "使えそうな機能を1つ試す"
 ## 過去のアップデート要約
 
 <!-- CODEX_UPDATE_ARCHIVE:BEGIN -->
+<!-- source-fingerprint: 89dcfc9ae686f22f2c714cae692c9a4b824cb8c3723cf868a087ad0087c773e6 -->
+### CLI 0.174.0：クラウド会話の開始・再開と作業確認
+
+ターミナルでのクラウド会話の開始・再開、差分表示、切断後の返信と下書きの復帰、読み取り専用制限を保った再開を紹介しました。
+
 <!-- source-fingerprint: 305b16cb7b4a673617f207fcd0e7245c5ca0245a6f668c411d6fe87bdae9698b -->
 ### CLI 0.173.0：プレビュー・画像添付と実行前チェック
 

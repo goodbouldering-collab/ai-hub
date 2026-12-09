@@ -117,6 +117,9 @@ def build_on_published_shell(base_assets: Path, output: Path, body: str, modifie
         if name == "index.html":
             document = replace_once(fr'(<li id="ai-news" data-news-date="){date_pattern}(")',
                                     lambda row: row[1] + modified + row[2], document)
+            popup_template = (TEMPLATES / "diagnosis-popups.html").read_text(encoding="utf-8").rstrip("\n")
+            document = replace_once(r"<!-- diagnosis-popups:start -->.*?<!-- diagnosis-popups:end -->",
+                                    lambda _: popup_template, document)
         results[name] = document
     sitemap = (base_assets / "sitemap.xml").read_text(encoding="utf-8")
     results["sitemap.xml"] = replace_once(

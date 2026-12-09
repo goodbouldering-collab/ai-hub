@@ -158,6 +158,15 @@
       dialog.showModal();
     }
 
+    function fitResult(main) {
+      if (!dialog.open || !dialog.classList.contains('is-result')) return;
+      // The frame viewport can be larger than its content. Measure the
+      // intrinsic result box instead of feeding a viewport-sized scroll
+      // height back into the iframe on every resize.
+      const nextHeight = Math.ceil(main.getBoundingClientRect().height) + 'px';
+      if (frame.style.height !== nextHeight) frame.style.height = nextHeight;
+    }
+
     function showResult(doc, main) {
       const wasOpen = dialog.open;
       dialog.close();
@@ -167,7 +176,7 @@
       retry.hidden = path !== '/seo-llmo-diagnosis/';
       if (!wasOpen) return;
       dialog.show();
-      frame.style.height = main.scrollHeight + 'px';
+      fitResult(main);
       dialog.scrollIntoView({ block: 'start' });
       doc.querySelector(heading)?.focus({ preventScroll: true });
     }
@@ -207,6 +216,13 @@
         body { margin: 0 !important; padding: 0 !important; }
         body > :is(header, footer, .skip-link) { display: none !important; }
         body > main { margin: 0 !important; min-height: 0 !important; padding: 12px 0 !important; }
+        body.home-diagnosis-result > main {
+          display: flow-root !important;
+          height: auto !important;
+        }
+        body.home-diagnosis-result .readiness-section--assessment {
+          min-height: 0 !important;
+        }
         body:not(.home-diagnosis-result) :is(#audit-title, #assessment-heading) {
           position: absolute !important;
           clip-path: inset(50%);
@@ -266,11 +282,7 @@
           link.focus();
         }
       });
-      resize = new ResizeObserver(() => {
-        if (dialog.open) {
-          frame.style.height = main.scrollHeight + 'px';
-        }
-      });
+      resize = new ResizeObserver(() => fitResult(main));
       resize.observe(main);
       changes = new MutationObserver(() => {
         const showingResult = !panel.hidden;

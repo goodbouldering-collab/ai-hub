@@ -1,5 +1,6 @@
 const name = 'AIソロプレナーのための家庭教師';
 const title = 'あなたの仕事が、そのまま教材です。';
+const definition = '<p id="ai-solopreneur-definition"><strong>AIソロプレナーとは？</strong> AIを相棒に、一人で事業を育てる起業家。</p>';
 const description = '始めたい事業や、いま止まっている仕事を一つ持ち込み、講師と今日進めることを決めます。自分でAIを動かして試作品をつくり、次も一人で進められるやり方を持ち帰ります。';
 const courseAnchor = '#ai-solopreneur';
 const contactAnchor = '#contact';
@@ -58,8 +59,12 @@ function renderCard(original) {
 </div></article>`;
 }
 
-function linkSquareAppointments(html) {
+function completeCourseCard(html) {
   return replaceOnce(html, /<article\b[^>]*id="ai-solopreneur"[^>]*>[\s\S]*?<\/article>/g, (card) => {
+    if (!card.includes(definition)) {
+      const intro = `<p class="course-booking-format">${title}</p>`;
+      card = replaceOnce(card, intro, intro + definition);
+    }
     if (card.includes(privateBooking) && card.includes(followUpBooking)) return card;
     const group = '<a class="offer-action compact-course-action" href="#contact">少人数レッスンの日程を相談する →</a>';
     const privateLink = `<p class="compact-course-material-row"><a class="compact-course-material" href="${privateBooking}">マンツーマンをSquareで予約する →</a></p>`;
@@ -70,7 +75,7 @@ function linkSquareAppointments(html) {
 }
 
 export function applyHomeSolopreneur(html) {
-  return linkSquareAppointments(updateCourseCard(html));
+  return completeCourseCard(updateCourseCard(html));
 }
 
 function updateCourseCard(html) {

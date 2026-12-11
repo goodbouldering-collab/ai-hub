@@ -1451,7 +1451,7 @@
     "img/wordpress-ai-cms-hero.png": "c511e036983e88c6fa2a8c7764576b78248a8cbc5fb121e5ed29cb6246bd4e49",
     "img/wordpress-ai-cms-php.png": "fbb4c4542bc29c7271c2ee371e3c58bb22fd12eaa4f3b277eb45c0cc24d761f8",
     "img/wordpress-ai-cms-workflow.png": "8e554852292e748eec78a992dfc3b1101b982ccd44e3c664a102406ec9c91ee3",
-    "index.html": "37696248cb44b69a0bc996e91df08fa547dc254d0b19a96602b647de196a2d8b",
+    "index.html": "902090dd5f5d5694b977b0d774cfb8cf2114901b30aae280c8c9d53b78c88d0b",
     "instagram-feed.css": "8af761fabd0ea5628b6d61365aa032523909ebd80d1c6b7d3bd43e63d2bdc267",
     "instagram-feed.js": "05b8ee8356ca337a8458b955f97c2e1c4526e61f47edc00585862ebbfe2525e3",
     "instagram/DaItAHfAY4N.webp": "d377543b01239005dea38e25ee574c6a9e9c3fe61b6b58f92ddd7b97fbcccddb",
@@ -2262,7 +2262,7 @@
     "img/wordpress-ai-cms-hero.png": "c511e036983e88c6fa2a8c7764576b78248a8cbc5fb121e5ed29cb6246bd4e49",
     "img/wordpress-ai-cms-php.png": "fbb4c4542bc29c7271c2ee371e3c58bb22fd12eaa4f3b277eb45c0cc24d761f8",
     "img/wordpress-ai-cms-workflow.png": "8e554852292e748eec78a992dfc3b1101b982ccd44e3c664a102406ec9c91ee3",
-    "index.html": "34daac484b7020cfab2ce757848d5f72f329017937467f739619eea51d63182f",
+    "index.html": "37696248cb44b69a0bc996e91df08fa547dc254d0b19a96602b647de196a2d8b",
     "instagram-feed.css": "8af761fabd0ea5628b6d61365aa032523909ebd80d1c6b7d3bd43e63d2bdc267",
     "instagram-feed.js": "05b8ee8356ca337a8458b955f97c2e1c4526e61f47edc00585862ebbfe2525e3",
     "instagram/DaItAHfAY4N.webp": "d377543b01239005dea38e25ee574c6a9e9c3fe61b6b58f92ddd7b97fbcccddb",
@@ -2474,5 +2474,6 @@
     "watch/index.html": "9b6b9a8a13a7fc27e526fd1fa069487a15edc9e02f4a44a72ee42052f04790e2"
   },
   "homeOrbit": true,
-  "publishedNewsShell": true
+  "publishedNewsShell": true,
+  "homeSolopreneur": true
 }

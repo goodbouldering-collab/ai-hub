@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { applyHomeOrbit } from './home-orbit.mjs';
+import { applyHomeSolopreneur } from './home-solopreneur.mjs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
@@ -186,6 +187,10 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
           const orbitCss = await fs.readFile(path.join(source, 'deployment/home-refresh/orbit.css'), 'utf8');
           await fs.writeFile(homeFile, applyHomeOrbit(await fs.readFile(homeFile, 'utf8'), orbitCss));
         }
+      }
+      if (contract.homeSolopreneur === true) {
+        const homeFile = path.join(generated, 'index.html');
+        await fs.writeFile(homeFile, applyHomeSolopreneur(await fs.readFile(homeFile, 'utf8')));
       }
       candidate = await hashes(generated);
     } else {

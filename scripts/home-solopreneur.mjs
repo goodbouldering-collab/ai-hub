@@ -4,6 +4,9 @@ const description = '始めたい事業や、いま止まっている仕事を�
 const courseAnchor = '#ai-solopreneur';
 const contactAnchor = '#contact';
 const oldName = 'AIエージェント講習';
+const squareServices = 'https://book.squareup.com/appointments/zymaszkc9pdwq2/location/LWJNMP7EAN4GS/services/';
+const privateBooking = `${squareServices}NMXWR7EIKYCQLD3VF4QJPHV5`;
+const followUpBooking = `${squareServices}UOFN7LW43END4VIF7QLDLFET`;
 
 const plans = [
   { name: '少人数レッスン', price: 5500, details: '定員4名。それぞれの課題を進め、講師が順に助言します。' },
@@ -55,7 +58,22 @@ function renderCard(original) {
 </div></article>`;
 }
 
+function linkSquareAppointments(html) {
+  return replaceOnce(html, /<article\b[^>]*id="ai-solopreneur"[^>]*>[\s\S]*?<\/article>/g, (card) => {
+    if (card.includes(privateBooking) && card.includes(followUpBooking)) return card;
+    const group = '<a class="offer-action compact-course-action" href="#contact">少人数レッスンの日程を相談する →</a>';
+    const privateLink = `<p class="compact-course-material-row"><a class="compact-course-material" href="${privateBooking}">マンツーマンをSquareで予約する →</a></p>`;
+    const followUpLink = `<p class="compact-course-material-row"><a class="compact-course-material" href="${followUpBooking}">受講者向けオンライン個別フォローを予約する →</a></p>`;
+    return replaceOnce(card, /<a class="offer-action compact-course-action" href="#contact">受け方と日程を相談する →<\/a>/g,
+      group + privateLink + followUpLink);
+  });
+}
+
 export function applyHomeSolopreneur(html) {
+  return linkSquareAppointments(updateCourseCard(html));
+}
+
+function updateCourseCard(html) {
   if (html.includes('id="ai-solopreneur"')) return html;
   html = replaceOnce(html, /<article\b[^>]*>(?:(?!<\/article>)[\s\S])*?id=["']voice-ai-agent["'][\s\S]*?<\/article>/g, renderCard);
   html = replaceOnce(html, /<a\b[^>]*sticky-cta-btn--agent[^>]*>[\s\S]*?<\/a>/g,

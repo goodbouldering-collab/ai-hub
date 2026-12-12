@@ -31,6 +31,11 @@ SOURCE_PAGE_URL = "https://learn.chatgpt.com/docs/whats-new"
 CLI_RELEASE_API_URL = "https://api.github.com/repos/openai/codex/releases/latest"
 EDITOR_MODEL = os.getenv("CODEX_BLOG_EDITOR_MODEL") or os.getenv("OPENAI_MODEL") or "gpt-5.6-luna"
 MAX_SOURCE_BYTES = 1_000_000
+MAX_LINKED_UPDATES = 10
+LINKED_UPDATE_HEADING = re.compile(
+    r"\[([^\]]+)\]\((https://learn\.chatgpt\.com/docs/whats-new/"
+    r"[a-z0-9]+(?:-[a-z0-9]+)*(?:\.md)?)\)"
+)
 JAPAN_TIMEZONE = timezone(timedelta(hours=9))
 
 CURRENT_BEGIN = "<!-- CODEX_UPDATE_CURRENT:BEGIN -->"
@@ -800,6 +805,8 @@ def fetch_source(
     url: str = SOURCE_URL,
     *,
     requester: Callable[..., Any] | None = None,
+    resolve_links: bool = True,
+    since_period: str = "",
 ) -> str:
     import requests
 
@@ -819,6 +826,8 @@ def fetch_source(
         final = urlparse(response.url)
         if final.scheme != "https" or (final.hostname or "").lower() not in ALLOWED_SOURCE_HOSTS:
             raise ValueError("公式ソースのリダイレクト先が許可範囲外です")
+        if parsed.path.startswith("/docs/whats-new/") and response.url != url:
+            raise ValueError("公式更新詳細のリダイレクト先が要求URLと一致しません")
         content_type = response.headers.get("Content-Type", "").lower()
         if not any(kind in content_type for kind in ("text/plain", "text/markdown")):
             raise ValueError("公式ソースのContent-Typeが不正です")
@@ -831,7 +840,73 @@ def fetch_source(
             if size > MAX_SOURCE_BYTES:
                 raise ValueError("公式ソースが上限サイズを超えました")
             chunks.append(chunk)
-    return b"".join(chunks).decode("utf-8")
+    text = b"".join(chunks).decode("utf-8")
+    if url == SOURCE_URL and resolve_links:
+        return resolve_linked_updates(text, requester=requester, since_period=since_period)
+    return text
+
+
+def resolve_linked_updates(
+    source_text: str, *, requester: Callable[..., Any] | None = None, since_period: str = ""
+) -> str:
+    """Resolve new dated teasers only; retain existing digest bytes and fingerprints.
+
+    The index remains the date authority. Detail pages must be linked from its
+    dated heading, match that date, and explicitly mention Codex in the article
+    body. Saved enriched sources still work offline with --source-file.
+    """
+    heading = re.search(r"(?m)^# What's new\s*$", source_text)
+    if not heading:
+        raise ValueError("公式ダイジェストの見出しを確認できません")
+    try:
+        latest_inline = extract_weekly_digests(source_text)[0][0]
+    except ValueError as exc:
+        # No matching Codex section is valid for a new index; malformed/duplicate
+        # sections must still fail instead of being hidden by link resolution.
+        if str(exc) != "検証可能なCodex週次情報がありません":
+            raise
+        latest_inline = date.min
+    previous_end = parse_period_end(since_period) if since_period else None
+    headings = list(re.finditer(r"(?m)^## (?!#)([^\n]+?)\s*$", source_text))
+    additions: list[tuple[int, str]] = []
+    requests_count = 0
+    for index, section in enumerate(headings):
+        if section.start() < heading.end():
+            continue
+        linked = LINKED_UPDATE_HEADING.fullmatch(section.group(1).strip())
+        if not linked:
+            continue
+        period, detail_url = linked.groups()
+        try:
+            period_end = parse_period_end(period)
+        except ValueError:
+            continue
+        finish = headings[index + 1].start() if index + 1 < len(headings) else len(source_text)
+        block = _normalized_lines(f"## {period}\n{source_text[section.end():finish]}")
+        if len(block) >= 120 and "Codex" in block and "http" in block:
+            continue
+        if period_end <= latest_inline and (previous_end is None or period_end < previous_end):
+            continue
+        requests_count += 1
+        if requests_count > MAX_LINKED_UPDATES:
+            raise ValueError("公式更新詳細の取得件数が上限を超えました")
+        detail_url = detail_url.removesuffix(".md") + ".md"
+        detail = fetch_source(detail_url, requester=requester)
+        date_line = re.search(r"(?m)^" + re.escape(period) + r"[ \t]*$", detail)
+        if not re.search(r"(?m)^# [^#\n]", detail) or not date_line:
+            raise ValueError(f"公式更新詳細の日付または見出しが一致しません: {period}")
+        body = _normalized_lines(detail[date_line.end():])
+        if not re.search(r"\bCodex\b", body):
+            continue
+        if len(body) < 120:
+            raise ValueError("公式Codex更新詳細の本文が不足しています")
+        # Nest detail headings to keep its sections inside the index's date.
+        nested = re.sub(r"(?m)^(#{1,6})(?= )", lambda match: "#" * min(6, len(match[1]) + 2), body)
+        finish = headings[index + 1].start() if index + 1 < len(headings) else len(source_text)
+        additions.append((finish, f"\n[Official update detail]({detail_url})\n\n{nested}\n\n"))
+    for offset, text in reversed(additions):
+        source_text = source_text[:offset] + text + source_text[offset:]
+    return source_text
 
 
 def fetch_latest_cli_release(
@@ -926,7 +1001,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--editorial-file", type=Path, help="既存Codex作業で作成した編集JSONを検証して使用（API不要）")
     args = parser.parse_args(argv)
 
-    source_text = args.source_file.read_text(encoding="utf-8") if args.source_file else fetch_source()
+    if args.source_file:
+        source_text = args.source_file.read_text(encoding="utf-8")
+    else:
+        _frontmatter, article_meta, _body = _split_article(args.article.read_text(encoding="utf-8"))
+        source_text = fetch_source(since_period=str(article_meta.get("source_period") or ""))
     if args.release_file:
         release_source = args.release_file.read_text(encoding="utf-8")
         release_tag = args.release_tag

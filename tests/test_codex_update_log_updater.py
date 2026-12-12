@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -251,6 +252,131 @@ class FakeResponse:
     def iter_content(self, chunk_size: int):
         for index in range(0, len(self.body), chunk_size):
             yield self.body[index : index + chunk_size]
+
+
+DETAIL_URL = "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra.md"
+DETAIL_EVIDENCE = "Astra is available in Codex and can inspect audio and video while checking the work it builds."
+DETAIL_SOURCE = "# Astra\n\nDecember 11, 2026\n\n## Coding and design\n\n" + DETAIL_EVIDENCE + "\n\n## Work review\n\nRead the [model guide](https://learn.chatgpt.com/docs/models) before choosing a model.\n"
+LINKED_TEASER = "# What's new\n\n## [December 11, 2026](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra)\n\nAstra improves coding and design.\n\n" + SOURCE_CURRENT[SOURCE_CURRENT.index("## August"):]
+
+
+class LinkedUpdateSourceTest(unittest.TestCase):
+    def setUp(self):
+        self.updater = _load_updater()
+        self.calls = []
+
+    def requester(self, url, **kwargs):
+        self.calls.append(url)
+        return FakeResponse((LINKED_TEASER if url == self.updater.SOURCE_URL else DETAIL_SOURCE).encode(), url=url)
+
+    def test_verified_fetch_resolves_teaser_and_keeps_old_digest_exact(self):
+        enriched = self.updater.fetch_source(requester=self.requester)
+        self.assertEqual(self.calls, [self.updater.SOURCE_URL, DETAIL_URL])
+        latest, period, block = self.updater.extract_weekly_digests(enriched)[0]
+        self.assertEqual(period, "December 11, 2026")
+        self.assertEqual(latest, date(2026, 12, 11))
+        self.assertIn(DETAIL_EVIDENCE, block)
+        self.assertIn(DETAIL_URL, self.updater._official_markdown_urls(block))
+        self.assertIn("#### Work review", block)
+        self.assertNotIn("Shared thread snapshots", block)
+        self.assertEqual(self.updater.extract_weekly_digests(enriched)[1:], self.updater.extract_weekly_digests(SOURCE_CURRENT))
+        self.assertEqual(self.updater.resolve_linked_updates(enriched, requester=lambda *_a, **_k: self.fail("already resolved")), enriched)
+
+    def test_unrelated_detail_does_not_create_codex_period(self):
+        detail = DETAIL_SOURCE.replace(DETAIL_EVIDENCE, "Astra improves image editing and writing.")
+        result = self.updater.resolve_linked_updates(LINKED_TEASER, requester=lambda url, **kw: FakeResponse(detail.encode(), url=url))
+        self.assertEqual(result, LINKED_TEASER)
+        self.assertEqual(self.updater.extract_latest_digest(result)[0], "August 17-21, 2026")
+
+    def test_untrusted_or_invalid_heading_never_fetches_detail(self):
+        for source in (LINKED_TEASER.replace("learn.chatgpt.com/docs/whats-new/gpt-63-astra", "example.com/untrusted"), LINKED_TEASER.replace("December 11, 2026", "February 30, 2026"), LINKED_TEASER.replace("December 11, 2026", "DevDay 2026")):
+            with self.subTest(source=source):
+                self.assertEqual(self.updater.resolve_linked_updates(source, requester=lambda *_a, **_k: self.fail("invalid link fetched")), source)
+
+    def test_unavailable_mismatched_date_or_incomplete_detail_fails_closed(self):
+        for detail in (DETAIL_SOURCE.replace("December 11, 2026", "December 10, 2026"), DETAIL_SOURCE.replace("# Astra", "Astra"), "# Astra\n\nDecember 11, 2026\n\nCodex update."):
+            with self.subTest(detail=detail), self.assertRaises(ValueError):
+                self.updater.resolve_linked_updates(LINKED_TEASER, requester=lambda url, **kw: FakeResponse(detail.encode(), url=url))
+        def unavailable(*args, **kwargs):
+            raise TimeoutError("official detail unavailable")
+        with self.assertRaises(TimeoutError):
+            self.updater.resolve_linked_updates(LINKED_TEASER, requester=unavailable)
+
+    def test_detail_type_size_and_exact_redirect_url_are_verified(self):
+        for options in ({"content_type": "text/html"}, {"url": "https://example.com/"}, {"url": "https://learn.chatgpt.com/docs/whats-new/another.md"}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                self.updater.resolve_linked_updates(LINKED_TEASER, requester=lambda url, **kw: FakeResponse(DETAIL_SOURCE.encode(), **({"url": url} | options)))
+        with self.assertRaises(ValueError):
+            self.updater.resolve_linked_updates(LINKED_TEASER, requester=lambda url, **kw: FakeResponse(b'x' * (self.updater.MAX_SOURCE_BYTES + 1), url=url))
+
+    def test_only_new_unknown_sections_are_resolved_by_default(self):
+        old_teaser = LINKED_TEASER.replace("December 11, 2026", "August 1, 2026")
+        self.assertEqual(self.updater.resolve_linked_updates(old_teaser, requester=lambda *_a, **_k: self.fail("old teaser fetched")), old_teaser)
+        self.assertEqual(self.updater.fetch_source(requester=self.requester, resolve_links=False), LINKED_TEASER)
+        self.assertEqual(self.calls, [self.updater.SOURCE_URL])
+
+    def test_published_detail_period_is_retained_after_newer_inline_update(self):
+        newer = SOURCE_NEXT.replace("August 24-28, 2026", "December 18, 2026").split("## August 17", 1)[0]
+        source = newer + LINKED_TEASER.split("# What's new", 1)[1]
+        enriched = self.updater.resolve_linked_updates(source, requester=self.requester, since_period="December 11, 2026")
+        self.assertEqual([period for _, period, _ in self.updater.extract_weekly_digests(enriched)][:2], ["December 18, 2026", "December 11, 2026"])
+        self.assertEqual(self.calls, [DETAIL_URL])
+
+    def test_cli_live_fetch_passes_stored_period_and_saved_source_stays_offline(self):
+        enriched = self.updater.resolve_linked_updates(LINKED_TEASER, requester=self.requester)
+        editorial = next_editorial()
+        editorial['features'] = editorial['features'][:1]
+        editorial['features'][0]['source_evidence'] = DETAIL_EVIDENCE
+        editorial['features'][0]['source_url'] = DETAIL_URL
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            article = root / 'article.md'
+            editor = root / 'editor.json'
+            source = root / 'source.md'
+            release = root / 'release.md'
+            editor.write_text(json.dumps(editorial), encoding='utf-8')
+            source.write_text(enriched, encoding='utf-8')
+            release.write_text(CLI_RELEASE_CURRENT, encoding='utf-8')
+            for offline in (False, True):
+                article.write_text(article_for(SOURCE_CURRENT), encoding='utf-8')
+                args = ['--article', str(article), '--editorial-file', str(editor), '--today', '2026-12-13']
+                args += ['--source-file', str(source)] if offline else ['--release-file', str(release), '--release-tag', 'rust-v0.149.0']
+                with self.subTest(offline=offline), patch.object(self.updater, 'fetch_source', return_value=enriched) as fetch:
+                    self.assertEqual(self.updater.main(args), 0)
+                    if offline:
+                        fetch.assert_not_called()
+                    else:
+                        fetch.assert_called_once_with(since_period='August 17-21, 2026')
+
+    def test_detail_fetch_limit_is_fail_closed(self):
+        with patch.object(self.updater, 'MAX_LINKED_UPDATES', 0), self.assertRaises(ValueError):
+            self.updater.resolve_linked_updates(LINKED_TEASER, requester=lambda *_a, **_k: self.fail('limit exceeded'))
+
+    def test_detail_evidence_and_source_url_still_gate_article_update(self):
+        enriched = self.updater.resolve_linked_updates(LINKED_TEASER, requester=self.requester)
+        editorial = next_editorial()
+        editorial['features'] = editorial['features'][:1]
+        editorial['features'][0]['source_evidence'] = DETAIL_EVIDENCE
+        editorial['features'][0]['source_url'] = DETAIL_URL
+        with tempfile.TemporaryDirectory() as directory:
+            article = Path(directory) / 'article.md'
+            article.write_text(article_for(SOURCE_CURRENT), encoding='utf-8')
+            original = article.read_bytes()
+            for field, invalid in (('source_evidence', 'This unsupported evidence must never be published.'), ('source_url', 'https://learn.chatgpt.com/docs/unlinked')):
+                bad = json.loads(json.dumps(editorial)); bad['features'][0][field] = invalid
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    self.updater.update_article(article, enriched, lambda *_: bad, today=date(2026, 12, 13))
+                self.assertEqual(article.read_bytes(), original)
+            self.assertTrue(self.updater.update_article(article, enriched, lambda *_: editorial, today=date(2026, 12, 13)))
+            updated = article.read_bytes()
+            self.assertFalse(self.updater.update_article(article, enriched, lambda *_: self.fail('duplicate update'), today=date(2026, 12, 14)))
+            self.assertEqual(article.read_bytes(), updated)
+            _, meta, body = self.updater._split_article(updated.decode())
+            self.assertEqual(meta['date'], '2026-08-21')
+            self.assertEqual(meta['source_period'], 'December 11, 2026')
+            archive = self.updater._marked_section(body, self.updater.ARCHIVE_BEGIN, self.updater.ARCHIVE_END)
+            old_fp = self.updater.digest_fingerprint(self.updater.extract_latest_digest(SOURCE_CURRENT)[1])
+            self.assertEqual(archive.count(old_fp), 1)
 
 
 class CodexUpdateLogUpdaterTest(unittest.TestCase):

@@ -1,11 +1,11 @@
 ---
 title: "今日のAIニュース4とCodex"
 date: "2026-08-21"
-date_modified: "2026-12-11"
+date_modified: "2026-12-13"
 content_series: codex-update-log
-source_period: "November 17, 2026"
-source_fingerprint: "670e7b9e5f122ff7f2e8bb949350c8e07711bf59211286b9c567e86a45d79726"
-source_release_tag: "rust-v0.176.0"
+source_period: "December 11, 2026"
+source_fingerprint: "4d1b145ede570be396d7019fc43ef1a3b846fbbdf0040af1319236f5d863a9ec"
+source_release_tag: "rust-v0.177.3"
 image: "/img/blog-codex-update-log-hero-20260830.png"
 image_alt: "巨大な水晶のAI脳を、10個の光るニュースホールドで登り、紙のヤギが見守る和紙の風景"
 hero_image: false
@@ -18,10 +18,10 @@ action: "使えそうな機能を1つ試す"
 ---
 
 <!-- CODEX_UPDATE_CURRENT:BEGIN -->
-<!-- source-fingerprint: 670e7b9e5f122ff7f2e8bb949350c8e07711bf59211286b9c567e86a45d79726 -->
+<!-- source-fingerprint: 4d1b145ede570be396d7019fc43ef1a3b846fbbdf0040af1319236f5d863a9ec -->
 <section class="codex-update-guide" aria-labelledby="codex-update-guide-title">
 <h2 id="codex-update-guide-title">Codex新機能と活用例</h2>
-<p class="codex-update-guide__date">更新日：<time datetime="2026-12-11">2026年12月11日</time></p>
+<p class="codex-update-guide__date">更新日：<time datetime="2026-12-13">2026年12月13日</time></p>
 </section>
 
 
@@ -30,12 +30,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">1</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-1-title" class="codex-feature-title"><span class="visually-hidden">1. </span>アーカイブした会話を探して復元</h2>
+<h2 id="codex-feature-1-title" class="codex-feature-title"><span class="visually-hidden">1. </span>複雑な実装や画面設計にGPT-6.3 Astra</h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">Agentsの一覧から保存済みの会話を検索し、履歴を読んで復元できるようになりました。たとえば、学校で前の学期の教材づくりを再開するなら、当時の会話を探して、教材を作るときに決めた条件を確かめます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">Codex CLI 0.176.0のAgents画面の更新です。</p>
-<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">OpenAIは、コード作成・画面設計・分析に強い新モデルを発表しました。音声や動画からも情報を読み取れます。たとえば、学校の学習案内ページを作るなら、スマホで見出しを読みやすくし、先生が更新しやすい構成に整えます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">2026年12月11日発表の順次提供です。添付できる素材や機能は利用する画面で確認してください。</p>
+<p class="update-card__source"><a href="https://learn.chatgpt.com/docs/whats-new/gpt-63-astra" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 <section class="codex-feature-card update-card" data-update-kind="codex" data-update-index="2" aria-labelledby="codex-feature-2-title">
@@ -43,12 +43,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">2</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-2-title" class="codex-feature-title"><span class="visually-hidden">2. </span>複数の画像をまとめて貼り付け</h2>
+<h2 id="codex-feature-2-title" class="codex-feature-title"><span class="visually-hidden">2. </span>時間をかけて試すPersistentモード</h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">複数の画像ファイルを一度に貼り付け、会話履歴の閲覧画面で画像を確認できます。たとえば、地域のお店が案内チラシを見直すなら、複数の案を添付し、日時や場所の読みやすさを比較します。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">Codex CLI 0.176.0の更新です。端末で使う会話画面が対象です。</p>
-<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">複数の方法を試し、途中で結果を確かめながら作業できるモードが案内されました。たとえば、地域の店が新しい案内ページの試作を比べるなら、必要な表示や操作を先に決め、候補を同じ条件で検証します。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">公式案内はCodexのデスクトップアプリが対象です。トークン使用量が大きく増える場合があります。</p>
+<p class="update-card__source"><a href="https://learn.chatgpt.com/docs/whats-new/gpt-63-astra" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 <section class="codex-feature-card update-card" data-update-kind="codex" data-update-index="3" aria-labelledby="codex-feature-3-title">
@@ -56,12 +56,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">3</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-3-title" class="codex-feature-title"><span class="visually-hidden">3. </span>クラウド再接続時に返信と入力を復帰</h2>
+<h2 id="codex-feature-3-title" class="codex-feature-title"><span class="visually-hidden">3. </span>CLIの内蔵カタログと提供先を更新</h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">クラウドの会話が切れた後、完了済みの返信と、送信待ちの入力を復帰する処理が改善されました。たとえば、福祉事業所の案内を作っている途中で通信が切れたら、戻った返信と入力を確認し、必要な修正から続けます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">Codex CLI 0.176.0の更新です。対象はクラウドの会話です。</p>
-<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">Codex CLIの内蔵カタログはGPT-6.3 Astraを既定にし、Amazon BedrockとGoogle Vertex AIでも使えるようになりました。たとえば、地域企業が既存のクラウド環境から案内ページを直すなら、管理者が承認した接続先で、実際に表示されるモデルと推論設定を確認します。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">CLI 0.177.3の情報です。利用できるモードは接続先によって異なります。</p>
+<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.177.3" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 ## 公式情報
@@ -73,6 +73,11 @@ action: "使えそうな機能を1つ試す"
 ## 過去のアップデート要約
 
 <!-- CODEX_UPDATE_ARCHIVE:BEGIN -->
+<!-- source-fingerprint: 670e7b9e5f122ff7f2e8bb949350c8e07711bf59211286b9c567e86a45d79726 -->
+### CLI 0.176.0：会話の復元と画像の一括貼り付け
+
+アーカイブした会話の検索と復元、複数の画像の貼り付け、クラウド再接続時の返信と入力の復帰を紹介しました。
+
 <!-- source-fingerprint: 25c01597ccde5589740a9f34691597d0d93a63fc6410f7f6f383bb2dd50e8dbc -->
 ### CLI 0.175.0：作業全体の差分とクラウド実行
 

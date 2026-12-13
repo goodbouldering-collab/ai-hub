@@ -91,6 +91,8 @@ export const newsInputs = [
   'site/static/img/ai-solopreneur-1.png',
   'site/static/img/ai-solopreneur-2.png',
   'site/static/img/ai-solopreneur-3.png',
+  'content/blog/2026-12-14-chatgpt-basic-to-pro.md',
+  ...Array.from({length: 7}, (_, i) => 'site/static/img/chatgpt-guide-' + (i + 1) + '.png'),
   'scripts/build_artcraft_blog_release.py',
   'site/static/img/portfolio',
   'site/static/design-system/studio/focused-ux.js',
@@ -195,6 +197,11 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
       if (contract.publishedNewsShell === true && !contract.baselineAssets['blog/2026-12-14-ai-solopreneur-hongo.html']) {
         await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
           '--public', generated, '--hongo'], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
+        await updateCanonicalAssets(generated);
+      }
+      if (contract.publishedNewsShell === true && !contract.baselineAssets['blog/2026-12-14-chatgpt-basic-to-pro.html']) {
+        await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
+          '--public', generated, '--chatgpt-guide'], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
         await updateCanonicalAssets(generated);
       }
       if (contract.homeSolopreneur === true) {

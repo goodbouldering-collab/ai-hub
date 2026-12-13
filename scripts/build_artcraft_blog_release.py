@@ -141,7 +141,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--public', required=True, type=Path)
     parser.add_argument('--hongo', action='store_true')
+    parser.add_argument('--chatgpt-guide', action='store_true')
     args = parser.parse_args()
+    if args.chatgpt_guide:
+        build(args.public, slug='2026-12-14-chatgpt-basic-to-pro',
+              prefix='img/chatgpt-guide-', names=tuple(f'{i}.png' for i in range(1, 8)))
+        sys.exit(0)
     if args.hongo:
         build(args.public, slug='2026-12-14-ai-solopreneur-hongo',
               prefix='img/ai-solopreneur-', names=('1.png', '2.png', '3.png'))

@@ -51,7 +51,7 @@ def render_article(meta: dict, body: str, *, slug=SLUG, prefix=IMAGE_PREFIX, nam
         builder.render_top_nav(path_prefix='../', current_id='blog', include_run=False),
         page_path=f'blog/{slug}.html', kind='blog'))
     headings = re.findall(r'<h2\b[^>]*>.*?</h2>\s*(<figure\b)', page, flags=re.S)
-    if len(headings) != len(names) - 1:
+    if len(headings) != len(names) - int(meta.get('hero_image', True)):
         raise ValueError('Each of the article H2s needs its following figure')
     if not re.search(r'</header>\s*<p>'+re.escape(NOTE)+r'</p>\s*<div class=[\x27"]content-wrap[\x27"]>', page):
         raise ValueError('The standard authorship paragraph must follow the title')
@@ -140,7 +140,12 @@ def build(public: Path, *, source_root: Path = ROOT, render=None, slug=SLUG, pre
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--public', required=True, type=Path)
+    parser.add_argument('--hongo', action='store_true')
     args = parser.parse_args()
+    if args.hongo:
+        build(args.public, slug='2026-12-14-ai-solopreneur-hongo',
+              prefix='img/ai-solopreneur-', names=('1.png', '2.png', '3.png'))
+        sys.exit(0)
     report = build(args.public)
     print(json.dumps({key: value for key, value in report.items() if key != 'assets'}, ensure_ascii=False))
 

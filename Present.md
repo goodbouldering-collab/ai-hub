@@ -1,3 +1,7 @@
+## 2026-12-14 本郷泰司選手のAIソロプレナー事例
+
+承認原稿と図解3点を追加。公開用の静的生成・トップ・一覧・サイトマップを確認。Node 18件、Python 49件、Cloudflareポリシー検査成功。公開と確認の証拠は hongo-release-1214 に記録。次は統合版と公開先の照合。
+
 ## 2026-12-06 N-デザイン実績の技術表記
 
 既存カード1件をNext.js / React / Cloudflare Workers / D1へ更新。登録元sourceをcloudflare / n-design-nextへ整合。画像e841c6a31758は公開済みの11月27日版を保持。最新公開803資産のうちトップのみ変更し、他802資産・Workerを保持。公開前の標準Node fetchによる37資産照合成功。検証・統合・公開記録: tmp/delivery/n-design-portfolio-tech-20261206.json。新しいbaselineへの再基準化は既存生成器の旧URL前提により停止したため、検証済み既存baselineと最新公開manifestを保持して再現成功。

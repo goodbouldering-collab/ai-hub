@@ -1,11 +1,11 @@
 ---
 title: "今日のAIニュース4とCodex"
 date: "2026-08-21"
-date_modified: "2026-12-13"
+date_modified: "2026-12-14"
 content_series: codex-update-log
 source_period: "December 11, 2026"
-source_fingerprint: "4d1b145ede570be396d7019fc43ef1a3b846fbbdf0040af1319236f5d863a9ec"
-source_release_tag: "rust-v0.177.3"
+source_fingerprint: "2f533485be328f39ed9c2a13d5ff7ebd66c1ea3b64073e43510b1a9457f2d577"
+source_release_tag: "rust-v0.177.4"
 image: "/img/blog-codex-update-log-hero-20260830.png"
 image_alt: "巨大な水晶のAI脳を、10個の光るニュースホールドで登り、紙のヤギが見守る和紙の風景"
 hero_image: false
@@ -18,10 +18,10 @@ action: "使えそうな機能を1つ試す"
 ---
 
 <!-- CODEX_UPDATE_CURRENT:BEGIN -->
-<!-- source-fingerprint: 4d1b145ede570be396d7019fc43ef1a3b846fbbdf0040af1319236f5d863a9ec -->
+<!-- source-fingerprint: 2f533485be328f39ed9c2a13d5ff7ebd66c1ea3b64073e43510b1a9457f2d577 -->
 <section class="codex-update-guide" aria-labelledby="codex-update-guide-title">
 <h2 id="codex-update-guide-title">Codex新機能と活用例</h2>
-<p class="codex-update-guide__date">更新日：<time datetime="2026-12-13">2026年12月13日</time></p>
+<p class="codex-update-guide__date">更新日：<time datetime="2026-12-14">2026年12月14日</time></p>
 </section>
 
 
@@ -56,12 +56,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">3</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-3-title" class="codex-feature-title"><span class="visually-hidden">3. </span>CLIの内蔵カタログと提供先を更新</h2>
+<h2 id="codex-feature-3-title" class="codex-feature-title"><span class="visually-hidden">3. </span>Codex CLI 0.177.4が公開</h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">Codex CLIの内蔵カタログはGPT-6.3 Astraを既定にし、Amazon BedrockとGoogle Vertex AIでも使えるようになりました。たとえば、地域企業が既存のクラウド環境から案内ページを直すなら、管理者が承認した接続先で、実際に表示されるモデルと推論設定を確認します。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">CLI 0.177.3の情報です。利用できるモードは接続先によって異なります。</p>
-<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.177.3" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">OpenAIが安定版0.177.4を公開しました。公式リリースには0.177.3からの比較リンクがあり、利用者向けの変更説明は掲載されていません。たとえば、地域企業で共用PCのCodex CLIを管理するなら、利用中の版と公式リリースの日付を記録します。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">公式のCLI安定版です。公開日時は日本時間で12月13日です。</p>
+<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.177.4" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 ## 公式情報
@@ -73,6 +73,11 @@ action: "使えそうな機能を1つ試す"
 ## 過去のアップデート要約
 
 <!-- CODEX_UPDATE_ARCHIVE:BEGIN -->
+<!-- source-fingerprint: 4d1b145ede570be396d7019fc43ef1a3b846fbbdf0040af1319236f5d863a9ec -->
+### GPT-6.3 AstraとCLI 0.177.3の提供先
+
+実装や画面設計、音声と動画の理解に対応するGPT-6.3 AstraとPersistentモードを紹介。CLI 0.177.3では内蔵カタログとクラウド接続先の対応が更新されました。
+
 <!-- source-fingerprint: 670e7b9e5f122ff7f2e8bb949350c8e07711bf59211286b9c567e86a45d79726 -->
 ### CLI 0.176.0：会話の復元と画像の一括貼り付け
 

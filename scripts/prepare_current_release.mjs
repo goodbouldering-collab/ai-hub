@@ -87,6 +87,10 @@ export const newsInputs = [
   'site/static/img/blog-ai-agent-project-plan.webp',
   'site/static/img/blog-ai-agent-project-session.webp',
   'site/static/img/blog-ai-agent-project-repeat.webp',
+  'content/blog/2026-12-14-ai-solopreneur-hongo.md',
+  'site/static/img/ai-solopreneur-1.png',
+  'site/static/img/ai-solopreneur-2.png',
+  'site/static/img/ai-solopreneur-3.png',
   'scripts/build_artcraft_blog_release.py',
   'site/static/img/portfolio',
   'site/static/design-system/studio/focused-ux.js',
@@ -187,6 +191,11 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
           const orbitCss = await fs.readFile(path.join(source, 'deployment/home-refresh/orbit.css'), 'utf8');
           await fs.writeFile(homeFile, applyHomeOrbit(await fs.readFile(homeFile, 'utf8'), orbitCss));
         }
+      }
+      if (contract.publishedNewsShell === true && !contract.baselineAssets['blog/2026-12-14-ai-solopreneur-hongo.html']) {
+        await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
+          '--public', generated, '--hongo'], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
+        await updateCanonicalAssets(generated);
       }
       if (contract.homeSolopreneur === true) {
         const homeFile = path.join(generated, 'index.html');

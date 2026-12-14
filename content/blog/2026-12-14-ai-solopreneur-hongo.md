@@ -6,9 +6,10 @@ authorship_note: ※内容は運営者が考え、AIで整えています。
 role: ブログ / AI活用
 gen_by: 由井辰美 / AI相談
 summary: 本郷泰司選手が私のところを訪ねてくれました。練習と遠征を続けながら、自分の言葉で競技の魅力を伝え、スポンサーと出会う。選手自身がAIを活用して活動を育てる実例です。
-image: /img/ai-solopreneur-1.png
-hero_image: false
-image_alt: 競技を中心に、AIを使った発信と人の協力を組み合わせる考え方
+image: /img/editorial-hongo-hero.webp
+hero_image: true
+image_alt: トレーニング施設でそりを押す競技イメージ
+image_caption: 競技イメージ（本郷泰司選手のサイト掲載素材）
 ---
 
 <p>先日、元ラグビー選手の本郷泰司君が、私のところを訪ねてくれました。今、彼が世界一を目指しているのは、<a href="https://hyrox.com/best-hyrox-preparation/">HYROX（ハイロックス）</a>。1km走っては一つの種目に取り組む。それを8回繰り返す競技です。</p>
@@ -16,14 +17,14 @@ image_alt: 競技を中心に、AIを使った発信と人の協力を組み合�
 <p>今回、私がAIの活用をサポートしていて面白いと思ったのは、<strong>プロとして活動を続けるための仕事を、本郷君自身が動かし始めたこと</strong>です。本人の許可を得て、その取り組みを紹介します。</p>
 
 <h2>選手が自分の活動を経営する。これもAIソロプレナー</h2>
-<figure><img src="/img/ai-solopreneur-1.png" width="1200" height="540" alt="選手が目標を決め、AIに原稿整理を頼み、専門家に撮影や指導を依頼する例"><figcaption>何を目指し、誰に何を頼むか。決めるのは選手本人です。</figcaption></figure>
+<figure><img src="/img/editorial-hongo-1.webp" width="1400" height="788" alt="練習ノートと時計のそばで靴ひもを結ぶイメージ" loading="lazy" decoding="async"><figcaption>何を目指し、誰に何を頼むか。決めるのは選手本人です。</figcaption></figure>
 <p>ソロプレナーとは、従業員を雇わず、自分を中心に事業を営む人のこと。文章を整理したり、ホームページを更新したり、これまで人手のかかっていた仕事にAIを活用する人を、ここでは「AIソロプレナー」と呼びます。</p>
 <p>たとえば、海外のコーチにレース映像を見てもらうとします。練習の記録をAIに渡して、聞きたいことを三つに絞り、英語にしておく。実際の動きを見て指導してもらう時間を、少しでも有効に使えます。</p>
 <p>本郷君の場合、プロとしての活動の拠点にしたのが<a href="https://hyrox-hongo.aiclimb.workers.dev/">本郷泰司選手のホームページ</a>です。競技の説明、これまでの歩み、目標、企業がどんな形で応援できるかを、一つの場所で見られるようにしました。</p>
 <p>たとえば、本郷君と会った会社の方が「この選手を応援したい」と思ってくれたとします。翌日、社内で「どんな競技？ うちの会社と一緒に何ができるの？」と聞かれたら、どうでしょう。</p>
 <p>そんなとき、担当の方がそのまま会議に持っていけるのが、ホームページにある<a href="https://hyrox-hongo.aiclimb.workers.dev/assets/media-kit.pdf">スポンサー向けの資料（PDF）</a>です。応援したいと思ってくれた人が、次の人に説明しやすい。私が選手のホームページに持たせたいのは、こういう役割です。</p>
 <h2>レースでそりが滑らなかった。そこから何を発信するか</h2>
-<figure><img src="/img/ai-solopreneur-2.png" width="1200" height="540" alt="一つのレースを映像で見せ、文章で振り返り、SNSで次の練習を伝える例"><figcaption>同じレースでも、映像で伝わることと、本人の言葉で初めてわかることがあります。</figcaption></figure>
+<figure><img src="/img/editorial-hongo-2.webp" width="1400" height="788" alt="練習を終えてコースに座り込む選手のイメージ" loading="lazy" decoding="async"><figcaption>同じレースでも、映像で伝わることと、本人の言葉で初めてわかることがあります。</figcaption></figure>
 <p>ぜひ見てほしいのが、本郷君が12月9日の<a href="https://note.com/taijihongo13/n/nebce28da3e29">noteで紹介したYouTubeの第1話</a>です。</p>
 <p><strong><a href="https://www.youtube.com/watch?v=RivAhzzXDjg">▶ 「全力」の先に見えた未来 | HYROX世界一への挑戦 EP.01</a></strong></p>
 <p>ラグビーを引退した彼が、なぜ次にHYROXを選んだのか。映像の制作は、ラグビー時代から縁のある方にお願いしたと本人が書いています。ソロプレナーでも、こうしてプロの力を借りるわけです。</p>
@@ -33,7 +34,7 @@ image_alt: 競技を中心に、AIを使った発信と人の協力を組み合�
 <p>日々の様子は<a href="https://www.instagram.com/taijihongo13/">Instagram</a>や<a href="https://x.com/taiji915_10">X</a>で、練習で考えたことは<a href="https://note.com/taijihongo13">note</a>で追えます。ホームページが形になり、SNSの更新も続き、いよいよ<a href="https://www.youtube.com/@taijihongo13">YouTubeチャンネル</a>も動き出しました。サポートした私にとっても、うれしい展開です。</p>
 
 <h2>スポンサーの応援を、次の練習と遠征に生かす</h2>
-<figure><img src="/img/ai-solopreneur-3.png" width="1200" height="540" alt="遠征の目的を伝え、支援を受けて挑戦し、学びを報告する流れ"><figcaption>応援した人に、支援がどんな経験につながったかを届けるところまでが選手の仕事です。</figcaption></figure>
+<figure><img src="/img/editorial-hongo-3.webp" width="1400" height="788" alt="拍手を受けながらコースを歩く選手のイメージ" loading="lazy" decoding="async"><figcaption>応援した人に、支援がどんな経験につながったかを届けるところまでが選手の仕事です。</figcaption></figure>
 <p>本郷君はスポンサーを迎え、応援の輪を広げています。ここでぜひ見てほしいのが、ホームページの<a href="https://hyrox-hongo.aiclimb.workers.dev/#sponsor-value">企業と一緒にできること</a>です。</p>
 <p>社員の健康づくりに力を入れている会社なら、本郷君と一緒に運動する機会をつくる。スポーツ用品の会社なら、練習で製品を使って、どんな場面で役立ったかを写真と言葉で伝える。どちらも、サイトで提案している協賛の形です。</p>
 <p>ここでAIが役立ちます。同じ日の練習メモでも、社員向けなら「初めての人が楽しめる工夫」、用品メーカー向けなら「実際に使って気づいたこと」を拾ってもらう。最後に、本郷君自身の感覚と合っているかを確かめて、自分の言葉で届ける。私なら、こんな使い方をします。</p>

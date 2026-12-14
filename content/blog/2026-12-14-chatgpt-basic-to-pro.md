@@ -6,9 +6,9 @@ authorship_note: ※内容は運営者が考え、AIで整えています。
 role: ブログ / 受講資料
 gen_by: 由井辰美 / AI相談
 summary: 音声入力から、Chat・Work・CodexとChrome・PCアプリの使い分けまで。プロジェクトの共有、プラグイン、左メニューを図と表で学べる受講資料です。
-image: /img/chatgpt-guide-1.png
-hero_image: false
-image_alt: 音声入力で話した内容を確認してChatGPTに整理を頼む流れ
+image: /img/editorial-guide-hero.webp
+hero_image: true
+image_alt: マイクで話した内容をパソコンで整理し、準備表を作るイラスト
 ---
 
 <style>#chatgpt-guide{--line:#cadbd5;--green:#006056;--tint:#e8f4ef;overflow-wrap:anywhere}#chatgpt-guide section{border-top:1px solid var(--line);padding:26px 0;scroll-margin-top:10px}#chatgpt-guide .grid{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}#chatgpt-guide .grid>div,#chatgpt-guide blockquote,#chatgpt-guide .box,#chatgpt-guide details{margin:0;padding:12px 15px;background:white;border:1px solid var(--line);border-radius:10px}#chatgpt-guide blockquote{border-left:5px solid var(--green);margin-top:10px}#chatgpt-guide .box{background:var(--tint);margin:10px 0}#chatgpt-guide ul,#chatgpt-guide ol{padding-left:1.45em;margin:.55em 0}#chatgpt-guide li+li{margin-top:.25em}#chatgpt-guide table{border-collapse:collapse;width:100%;background:white}#chatgpt-guide th,#chatgpt-guide td{text-align:left;vertical-align:top;border:1px solid var(--line);padding:8px 10px}#chatgpt-guide thead th{background:var(--tint)}#chatgpt-guide details{margin-top:8px}#chatgpt-guide summary{cursor:pointer;font-weight:700}
@@ -20,7 +20,7 @@ image_alt: 音声入力で話した内容を確認してChatGPTに整理を頼�
 
 <section id="voice">
 <h2>音声入力は、考えがまとまる前から渡せる</h2>
-<figure><img src="/img/chatgpt-guide-1.png" alt="音声入力、話す、文字を確認、整理を頼む" width="1200" height="360"></figure>
+<figure><img src="/img/editorial-guide-1.webp" width="1200" height="675" alt="音声を文字にして日時・金額・人名を確認する" loading="lazy" decoding="async"></figure>
 <div class="grid" aria-label="入力方法の違い">
 <div><h3>キーボード</h3>考える → 言葉を選ぶ → 指で入力・変換 → 直す</div>
 <div><h3>音声入力</h3>話しながら考える → 文字起こし → 大事な箇所を確認 → 送信</div>
@@ -38,7 +38,7 @@ image_alt: 音声入力で話した内容を確認してChatGPTに整理を頼�
 
 <section id="matrix">
 <h2>仕事を選んでから、ChromeかPCアプリかを選ぶ</h2>
-<figure><img src="/img/chatgpt-guide-2.png" alt="仕事で選ぶ、Chat、Work、Codex" width="1200" height="360"></figure>
+<figure><img src="/img/editorial-guide-2.webp" width="1200" height="675" alt="Chatで相談、Workで資料作り、Codexでコード修正" loading="lazy" decoding="async"></figure>
 <div class="grid" aria-label="3つの役割を身近な場所に例える">
 <div><h3>Chatは相談席</h3>考えを整理する、聞く、短い案をつくる。</div>
 <div><h3>Workは制作机</h3>調べて、整理して、資料や表など使える形まで仕上げる。</div>
@@ -61,7 +61,7 @@ image_alt: 音声入力で話した内容を確認してChatGPTに整理を頼�
 
 <section id="projects">
 <h2>テーマが続くならプロジェクト。人と共有するなら共有先を選ぶ</h2>
-<figure><img src="/img/chatgpt-guide-3.png" alt="共有前の確認、保存先、共有する人、編集権限" width="1200" height="360"></figure>
+<figure><img src="/img/editorial-guide-3.webp" width="1200" height="675" alt="広報のプロジェクト全体と完成したページの共有範囲の違い" loading="lazy" decoding="async"></figure>
 <div class="grid" aria-label="資料と作業の置き場所">
 <div><h3>ChatGPTプロジェクト</h3>案件ごとの資料棚。同じプロジェクトのChatとWorkで、共通のファイル・指示を使う。</div>
 <div><h3>Codexのローカルプロジェクト</h3>PCの作業フォルダ。コード、設定、原稿の実ファイルを扱い、Codex側に履歴が並ぶ。</div>
@@ -80,7 +80,7 @@ image_alt: 音声入力で話した内容を確認してChatGPTに整理を頼�
 
 <section id="plugins">
 <h2>プラグインは仕事に持ち込む道具</h2>
-<figure><img src="/img/chatgpt-guide-4.png" alt="プラグイン、接続先、許可の範囲、実行内容" width="1200" height="360"></figure>
+<figure><img src="/img/editorial-guide-4.webp" width="1200" height="675" alt="プラグインの接続先と読み取り・変更・送信権限を確認" loading="lazy" decoding="async"></figure>
 <div class="box"><strong>つなぐ先 → 読める範囲 → 実行できること</strong><p>例としてGoogle Driveをつなぎ、対象フォルダの資料を探し、Workで一覧表を作る。共有する前に、資料の範囲と転記した情報を確認する。</p></div>
 <ul>
 <li><strong>プラグイン</strong>は道具セット。中には作業手順を教える「スキル」と、外部サービスを読み書きする接続機能が入ることがある。</li>
@@ -93,7 +93,7 @@ image_alt: 音声入力で話した内容を確認してChatGPTに整理を頼�
 
 <section id="menu">
 <h2>左メニューは「始める・探す・戻る」で覚える</h2>
-<figure><img src="/img/chatgpt-guide-5.png" alt="左メニュー、始める、探す、戻る" width="1200" height="360"></figure>
+<figure><img src="/img/editorial-guide-5.webp" width="1200" height="675" alt="左メニューの新規チャット・検索・プロジェクトの使い分けを示す模式図" loading="lazy" decoding="async"></figure>
 <table aria-label="よく使う左メニューと目的">
 <thead><tr><th scope="col">探しているもの</th><th scope="col">開く場所と操作</th></tr></thead>
 <tbody>
@@ -110,7 +110,7 @@ image_alt: 音声入力で話した内容を確認してChatGPTに整理を頼�
 
 <section id="ai-website">
 <h2>現在のAIの立ち位置｜HP・LPはAIで作る？ 業者に頼む？</h2>
-<figure><img src="/img/chatgpt-guide-6.png" alt="サイト改善、予約の流れ、迷う場所、修正と検証" width="1200" height="360"></figure>
+<figure><img src="/img/editorial-guide-6.webp" width="1200" height="675" alt="サイト公開後に数字を見る担当と修正範囲、費用を確認" loading="lazy" decoding="async"></figure>
 <p>UI/UXやマーケティングの視点で見ると、AIが完成品として出したページにも、見せる順番や申し込みまでの流れなど、人の手で直したいところがまだ多くあります。</p>
 <div class="grid" aria-label="HP・LPの作り方を選ぶ目安">
 <div><h3>AIを使って自分で作る</h3>自分で課題を見つけて直せるなら、AIで試作しながら制作・運用するのは合理的です。</div>
@@ -122,7 +122,7 @@ image_alt: 音声入力で話した内容を確認してChatGPTに整理を頼�
 
 <section id="practice">
 <h2>同じ用件を、基礎から実務へ進める</h2>
-<figure><img src="/img/chatgpt-guide-7.png" alt="実践練習、声で伝える、資料にする、動作確認" width="1200" height="360"></figure>
+<figure><img src="/img/editorial-guide-7.webp" width="1200" height="675" alt="教室のお知らせを声で伝え、告知文と準備表を作り、サイトを確認する練習" loading="lazy" decoding="async"></figure>
 <ol>
 <li><strong>基礎。</strong> Chatで「来週の店のお知らせを作りたい」と30秒話す。AIが整理した目的・日付・条件を読み返す。</li>
 <li><strong>応用。</strong> 過去のお知らせと店の方針をプロジェクトに置き、Workで「告知文と当日の準備表」を作る。完成した資料の置き場所を決める。</li>

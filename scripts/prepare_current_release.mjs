@@ -88,13 +88,11 @@ export const newsInputs = [
   'site/static/img/blog-ai-agent-project-session.webp',
   'site/static/img/blog-ai-agent-project-repeat.webp',
   'content/blog/2026-12-14-ai-solopreneur-hongo.md',
-  'site/static/img/ai-solopreneur-1.png',
-  'site/static/img/ai-solopreneur-2.png',
-  'site/static/img/ai-solopreneur-3.png',
   'content/blog/2026-12-14-chatgpt-basic-to-pro.md',
-  ...Array.from({length: 7}, (_, i) => 'site/static/img/chatgpt-guide-' + (i + 1) + '.png'),
   'content/blog/2026-12-14-ai-or-agency.md',
-  ...Array.from({length: 3}, (_, i) => 'site/static/img/ai-or-agency-' + (i + 1) + '.png'),
+  ...['hongo', 'guide', 'agency'].flatMap(key =>
+    ['hero', ...Array.from({length: key === 'guide' ? 7 : 3}, (_, i) => i + 1),
+      ...(key === 'hongo' ? [] : ['thumb'])].map(name => 'site/static/img/editorial-' + key + '-' + name + '.webp')),
   'scripts/build_artcraft_blog_release.py',
   'site/static/img/portfolio',
   'site/static/design-system/studio/focused-ux.js',
@@ -196,17 +194,17 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
           await fs.writeFile(homeFile, applyHomeOrbit(await fs.readFile(homeFile, 'utf8'), orbitCss));
         }
       }
-      if (contract.publishedNewsShell === true && !contract.baselineAssets['blog/2026-12-14-ai-solopreneur-hongo.html']) {
+      if (contract.publishedNewsShell === true && !contract.baselineAssets['img/editorial-hongo-hero.webp']) {
         await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
           '--public', generated, '--hongo'], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
         await updateCanonicalAssets(generated);
       }
-      if (contract.publishedNewsShell === true && !contract.baselineAssets['blog/2026-12-14-chatgpt-basic-to-pro.html']) {
+      if (contract.publishedNewsShell === true && !contract.baselineAssets['img/editorial-guide-hero.webp']) {
         await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
           '--public', generated, '--chatgpt-guide'], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
         await updateCanonicalAssets(generated);
       }
-      if (contract.publishedNewsShell === true && !contract.baselineAssets['blog/2026-12-14-ai-or-agency.html']) {
+      if (contract.publishedNewsShell === true && !contract.baselineAssets['img/editorial-agency-hero.webp']) {
         await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
           '--public', generated, '--ai-or-agency'], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
         await updateCanonicalAssets(generated);

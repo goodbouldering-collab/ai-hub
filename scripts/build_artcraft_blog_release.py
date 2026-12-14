@@ -144,17 +144,46 @@ if __name__ == '__main__':
     parser.add_argument('--chatgpt-guide', action='store_true')
     parser.add_argument('--ai-or-agency', action='store_true')
     args = parser.parse_args()
-    if args.ai_or_agency:
-        build(args.public, slug='2026-12-14-ai-or-agency',
-              prefix='img/ai-or-agency-', names=tuple(f'{i}.png' for i in range(1, 4)))
-        sys.exit(0)
-    if args.chatgpt_guide:
-        build(args.public, slug='2026-12-14-chatgpt-basic-to-pro',
-              prefix='img/chatgpt-guide-', names=tuple(f'{i}.png' for i in range(1, 8)))
-        sys.exit(0)
-    if args.hongo:
-        build(args.public, slug='2026-12-14-ai-solopreneur-hongo',
-              prefix='img/ai-solopreneur-', names=('1.png', '2.png', '3.png'))
+    posts = (
+        (args.ai_or_agency, 'ai-or-agency', 'agency', 3, 'ai-or-agency'),
+        (args.chatgpt_guide, 'chatgpt-basic-to-pro', 'guide', 7, 'chatgpt-guide'),
+        (args.hongo, 'ai-solopreneur-hongo', 'hongo', 3, 'ai-solopreneur'),
+    )
+    for selected, suffix, key, count, previous in posts:
+        if not selected:
+            continue
+        slug = '2026-12-14-' + suffix
+        prefix = f'img/editorial-{key}-'
+        names = ('hero.webp', *(f'{i}.webp' for i in range(1, count + 1)))
+        target = args.public / f'blog/{slug}.html'
+        _, header, body = (ROOT / f'content/blog/{slug}.md').read_text(encoding='utf8').split('---', 2)
+        meta = yaml.safe_load(header)
+        if not target.exists():
+            build(args.public, slug=slug, prefix=prefix, names=names)
+        else:
+            if meta['status'] != 'published' or meta['image'] != '/' + prefix + names[0]:
+                raise ValueError(f'Invalid published article: {slug}')
+            page = render_article(meta, body, slug=slug, prefix=prefix, names=names)
+            target.write_bytes(page.encode('utf8'))
+        thumb = 'hero.webp' if key == 'hongo' else 'thumb.webp'
+        for name in set(names) | {thumb}:
+            asset = prefix + name
+            source = ROOT / 'site/static' / asset
+            validate_image(source)
+            (args.public / asset).write_bytes(source.read_bytes())
+        for index in ('index.html', 'blog/index.html'):
+            path = args.public / index
+            markup = path.read_bytes().decode('utf8')
+            old = f'/img/{previous}-1.png'
+            alt = html.escape(meta['image_alt'], quote=True) if old in markup else ''
+            if old in markup:
+                markup = re.sub(re.escape(old) + '" alt="[^"]*"', f'/{prefix}{thumb}" alt="{alt}"', markup)
+            markup = markup.replace(f'src="/{prefix}hero.webp"', f'src="/{prefix}{thumb}"')
+            if key == 'hongo':
+                markup = markup.replace(f'src="/{prefix}{thumb}" alt=', f'src="/{prefix}{thumb}" style="object-position:80% center" alt=')
+            if index == 'blog/index.html' and markup.count(f'/{prefix}{thumb}') != 1:
+                raise ValueError(f'Unexpected archive card count: {slug}')
+            path.write_bytes(markup.encode('utf8'))
         sys.exit(0)
     report = build(args.public)
     print(json.dumps({key: value for key, value in report.items() if key != 'assets'}, ensure_ascii=False))

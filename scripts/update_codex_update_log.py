@@ -852,7 +852,8 @@ def resolve_linked_updates(
     """Resolve new dated teasers only; retain existing digest bytes and fingerprints.
 
     The index remains the date authority. Detail pages must be linked from its
-    dated heading, match that date, and explicitly mention Codex in the article
+    dated heading (or an H3 link under a bare dated H2), match that date,
+    and explicitly mention Codex in the article
     body. Saved enriched sources still work offline with --source-file.
     """
     heading = re.search(r"(?m)^# What's new\s*$", source_text)
@@ -874,9 +875,7 @@ def resolve_linked_updates(
         if section.start() < heading.end():
             continue
         linked = LINKED_UPDATE_HEADING.fullmatch(section.group(1).strip())
-        if not linked:
-            continue
-        period, detail_url = linked.groups()
+        period = linked.group(1) if linked else section.group(1).strip()
         try:
             period_end = parse_period_end(period)
         except ValueError:
@@ -887,23 +886,36 @@ def resolve_linked_updates(
             continue
         if period_end <= latest_inline and (previous_end is None or period_end < previous_end):
             continue
-        requests_count += 1
-        if requests_count > MAX_LINKED_UPDATES:
-            raise ValueError("公式更新詳細の取得件数が上限を超えました")
-        detail_url = detail_url.removesuffix(".md") + ".md"
-        detail = fetch_source(detail_url, requester=requester)
-        date_line = re.search(r"(?m)^" + re.escape(period) + r"[ \t]*$", detail)
-        if not re.search(r"(?m)^# [^#\n]", detail) or not date_line:
-            raise ValueError(f"公式更新詳細の日付または見出しが一致しません: {period}")
-        body = _normalized_lines(detail[date_line.end():])
-        if not re.search(r"\bCodex\b", body):
-            continue
-        if len(body) < 120:
-            raise ValueError("公式Codex更新詳細の本文が不足しています")
-        # Nest detail headings to keep its sections inside the index's date.
-        nested = re.sub(r"(?m)^(#{1,6})(?= )", lambda match: "#" * min(6, len(match[1]) + 2), body)
-        finish = headings[index + 1].start() if index + 1 < len(headings) else len(source_text)
-        additions.append((finish, f"\n[Official update detail]({detail_url})\n\n{nested}\n\n"))
+        if linked:
+            candidates = [linked.group(2)]
+        else:
+            # Only a complete linked H3 within this date is a detail candidate;
+            # ordinary links, deeper headings and adjacent dates are not crawled.
+            candidates = []
+            for subheading in re.finditer(r"(?m)^### (?!#)([^\n]+?)[ \t]*$", source_text[section.end():finish]):
+                sublink = LINKED_UPDATE_HEADING.fullmatch(subheading.group(1).strip())
+                if sublink:
+                    candidates.append(sublink.group(2))
+        detail_urls = dict.fromkeys(url.removesuffix(".md") + ".md" for url in candidates)
+        resolved: list[str] = []
+        for detail_url in detail_urls:
+            requests_count += 1
+            if requests_count > MAX_LINKED_UPDATES:
+                raise ValueError("公式更新詳細の取得件数が上限を超えました")
+            detail = fetch_source(detail_url, requester=requester)
+            date_line = re.search(r"(?m)^" + re.escape(period) + r"[ \t]*$", detail)
+            if not re.search(r"(?m)^# [^#\n]", detail) or not date_line:
+                raise ValueError(f"公式更新詳細の日付または見出しが一致しません: {period}")
+            body = _normalized_lines(detail[date_line.end():])
+            if not re.search(r"\bCodex\b", body):
+                continue
+            if len(body) < 120:
+                raise ValueError("公式Codex更新詳細の本文が不足しています")
+            # Nest detail headings to keep its sections inside the index's date.
+            nested = re.sub(r"(?m)^(#{1,6})(?= )", lambda match: "#" * min(6, len(match[1]) + 2), body)
+            resolved.append(f"\n[Official update detail]({detail_url})\n\n{nested}\n\n")
+        if resolved:
+            additions.append((finish, "".join(resolved)))
     for offset, text in reversed(additions):
         source_text = source_text[:offset] + text + source_text[offset:]
     return source_text

@@ -90,8 +90,9 @@ export const newsInputs = [
   'content/blog/2026-12-14-ai-solopreneur-hongo.md',
   'content/blog/2026-12-14-chatgpt-basic-to-pro.md',
   'content/blog/2026-12-14-ai-or-agency.md',
-  ...['hongo', 'guide', 'agency'].flatMap(key =>
-    ['hero', ...Array.from({length: key === 'guide' ? 7 : 3}, (_, i) => i + 1),
+  'content/blog/2026-12-14-codex-cloudflare.md',
+  ...['hongo', 'guide', 'agency', 'pro'].flatMap(key =>
+    ['hero', ...Array.from({length: {guide: 10, hongo: 3, agency: 6, pro: 5}[key]}, (_, i) => i + 1),
       ...(key === 'hongo' ? [] : ['thumb'])].map(name => 'site/static/img/editorial-' + key + '-' + name + '.webp')),
   'scripts/build_artcraft_blog_release.py',
   'site/static/img/portfolio',
@@ -193,6 +194,11 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
           const orbitCss = await fs.readFile(path.join(source, 'deployment/home-refresh/orbit.css'), 'utf8');
           await fs.writeFile(homeFile, applyHomeOrbit(await fs.readFile(homeFile, 'utf8'), orbitCss));
         }
+      }
+      if (contract.publishedNewsShell === true && !contract.baselineAssets['img/editorial-pro-hero.webp']) {
+        await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
+          '--public', generated, '--codex-cloudflare'], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
+        await updateCanonicalAssets(generated);
       }
       if (contract.publishedNewsShell === true && !contract.baselineAssets['img/editorial-hongo-hero.webp']) {
         await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),

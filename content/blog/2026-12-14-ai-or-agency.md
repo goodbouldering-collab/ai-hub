@@ -34,6 +34,32 @@ image_alt: ウェブサイトの画面と、発注前の疑問を表す吹き出
 <figure><img src="/img/editorial-agency-3.webp" width="1200" height="675" alt="ページ閲覧から空き枠の確認、予約完了までの流れ" loading="lazy" decoding="async"><figcaption>同じ「予約が少ない」でも、どこで止まるかによって、次に調べることは変わります。</figcaption></figure>
 <p>ページを見た人が、空き枠の確認まで進んでいない。そんなときは、ボタンの文言や位置を見直します。一方、カレンダーまでは来ているのに予約が入らないなら、まず土曜日の枠が本当に空いているか、私なら予約表を開きます。</p>
 <p>各段階を計測できるようにしておくと、<a href="https://support.google.com/analytics/answer/13012015?hl=ja">Google アナリティクスのファネルレポート</a>で、どこで人が減ったかを確認できます。理由までは数字だけでわかりません。お客様の声と照らし合わせて、一つ変えたら、予約完了まで進んだ人の割合を変更前後で比べてみます。</p>
+<p>では、どの段階で人に頼むのがいいのか。自分で作った人の話に、ヒントがありました。</p>
+
+<h2>利用者の実例｜パソコンで直したボタンが、スマホにない</h2>
+<figure><img src="/img/editorial-agency-4.webp" width="1200" height="675" alt="AIで試作したページをスマートフォンや共有先で確認する例" loading="lazy" decoding="async"></figure>
+<p>お店のページを初めて見る場所はどこでしょう。友達からLINEで送られてきたリンクの小さな画像かもしれません。そこから考えると、次の体験談の見え方が変わります。</p>
+<ul><li><a href="https://note.com/hataraku_mama483/n/n6b2c04d4a579">介護事業所のホームページを自作した方</a>は、ChatGPTに相談しながら作ったサイトをLINEで送ったら、プレビューに日の丸が出たそうです。</li><li><a href="https://x.com/_kanae_k_/status/2116847733655122097">配色切り替えボタンを足した方のX投稿</a>では、Claude Codeで直して検査も通ったのに、スマホにボタンが出ない。直した部品が、スマホ画面では使われていなかったそうです。</li><li><a href="https://x.com/revolvtech/status/2108532167059849479">ビールフェスのLPを試作した方</a>は、ChatGPTでデザインし、Codexで形にしたものの、最初の画面が崩れ、修正の途中で利用枠を使い切ったと書いています。</li></ul>
+<p>一方で、私が「ここは自分でやってみると面白い」と思った例もあります。</p>
+<ul><li><a href="https://x.com/KumagaAyumu/status/2095164170211840317">くまがあゆむさんの試作</a>では、短い指示から、小さな粒が集まって名前になる演出が生まれました。</li><li><a href="https://note.com/chickenlekkun/n/nf5b08c3463c9">建設会社の現場担当者</a>は、電話やメールのボタン、施工実績7件の見せ方を変更。作ってみて、社員や現場の写真が足りないことにも気づいています。</li><li><a href="https://note.com/nteam/n/nc0c312051ae5">飲食店の経営者</a>は、以前外注したページはきれいでも店の空気が伝わらないと感じ、今度はClaude Codeで自社サイトを制作しています。</li></ul>
+<p>いずれも本人の投稿です。失敗の多さや集客効果まではわかりません。私なら、見積もり前に一度AIで作ってみます。「うちの店は、こんなにかしこまった感じじゃないな」と言えたら、それだけでも制作会社に伝える材料になります。</p>
+
+<h2>AIと業者の分担｜便利な作業と、必ず確かめたいこと</h2>
+<figure><img src="/img/editorial-agency-5.webp" width="1200" height="675" alt="お店とAIでできることと、制作会社に任せたいことの比較" loading="lazy" decoding="async"></figure>
+<p>制作会社もAIを使えます。私が頼みたいのは、作ったものを初めてのお客様の目で試し、問題があれば原因を見つけ、直した結果まで説明してくれる人です。</p>
+<div style="overflow-x:auto"><table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:.94em;line-height:1.65"><thead><tr style="background:#e5f4ee"><th scope="col" style="width:21%;padding:8px">場面</th><th scope="col" style="padding:8px">店とAIで手早く</th><th scope="col" style="padding:8px">プロに頼むなら</th></tr></thead><tbody>
+<tr><th scope="row">企画</th><td style="padding:8px">接客メモから見出しを3案作る</td><td style="padding:8px">初めて来る人に試してもらい、迷う箇所を示す</td></tr>
+<tr style="background:#f5f8f7"><th scope="row">公開前</th><td style="padding:8px">写真や案内を差し替える</td><td style="padding:8px">LINEから実機で開き、予約と通知をテストする</td></tr>
+<tr><th scope="row">公開後</th><td style="padding:8px">今週の空き枠や質問を反映する</td><td style="padding:8px">途中で人が減る画面を調べ、修正前後を報告する</td></tr>
+<tr style="background:#f5f8f7"><th scope="row">不具合</th><td style="padding:8px">端末や発生手順を整理する</td><td style="padding:8px">原因を再現し、復旧して再発を防ぐ検査を加える</td></tr>
+</tbody></table></div>
+<p>今週の営業時間なら、私なら自分で直します。予約を受け付けたのにお店へ通知が届かない。これを自力で調べて戻せないなら、そこは先にプロに頼みます。<strong>お客様に迷惑がかかる前に、自分で異常に気づいて直せるか。</strong>ここが判断の分かれ目です。</p>
+
+<h2>費用と公開後の改善｜見積もりを同じ条件で比べる</h2>
+<figure><img src="/img/editorial-agency-6.webp" width="1200" height="675" alt="初期制作と公開後の更新・点検・改善にかかる費用を比べる考え方" loading="lazy" decoding="async"></figure>
+<p>比べる期間を、たとえば公開から半年にそろえます。自分の作業時間も、接客や営業に使えた時間です。</p>
+<ul><li><strong>自作</strong>　AI利用料と公開費用、作業時間を金額に換算した分、困ったときの修理代。</li><li><strong>外注</strong>　初期費用と半年分の保守料、範囲外の修正費、社内での確認時間。</li><li><strong>併用</strong>　原稿と更新は店で。予約の設定、公開前の検査、公開後の点検だけを見積もってもらう。</li></ul>
+<p>私なら、納品物に「スマホで予約して通知が届くまでの検査結果」と「公開1か月後に数字を見て、次に直す箇所を一つ決める打ち合わせ」を入れてもらいます。</p>
 <p>制作会社に相談するときは、見積もりを見ながら、ここまで聞いてみてください。</p>
 <ul><li>なぜこの位置に、この言葉でボタンを置くのですか？</li><li>公開後、予約完了までの数字を誰が、いつ確認しますか？</li><li>文章や写真は自分でも直せますか？ どこから追加料金がかかりますか？</li><li>こちらでAIを使って原稿を用意したら、費用や納期はどう変わりますか？</li></ul>
 <p>予約の仕組みや計測はプロに頼み、季節ごとの案内やよくある質問は自分でAIを使って更新する。そんな分け方もできます。</p>

@@ -379,6 +379,86 @@ class LinkedUpdateSourceTest(unittest.TestCase):
             self.assertEqual(archive.count(old_fp), 1)
 
 
+
+class LinkedSubheadingSourceTest(unittest.TestCase):
+    URL = "https://learn.chatgpt.com/docs/whats-new/chat-and-work.md"
+    OTHER = "https://learn.chatgpt.com/docs/whats-new/another-update.md"
+    EVIDENCE = "ChatGPT and Codex share a usage allowance for eligible accounts, and users can inspect their remaining allowance in Settings."
+    OTHER_EVIDENCE = "Codex can show a second verified change described in another official article published on the same date."
+
+    def setUp(self):
+        self.updater = _load_updater()
+        self.calls = []
+        self.detail = '# Chat and Work\n\nDecember 14, 2026\n\n' + self.EVIDENCE + '\n\n## Settings\nRead the official settings before choosing how to continue.\n'
+        self.source = "# What's new\n\n## December 14, 2026\n\n### Control a computer by voice\nRead [this guide](https://learn.chatgpt.com/docs/features/skydive).\n\n### [Chat and Work](https://learn.chatgpt.com/docs/whats-new/chat-and-work)\n\nConversations are in one place.\n\n" + SOURCE_CURRENT[SOURCE_CURRENT.index('## August'):]
+
+    def fetch(self, url, **kwargs):
+        self.calls.append(url)
+        return FakeResponse(self.detail.encode(), url=url)
+
+    def test_plain_date_linked_subheading_resolves_once_and_preserves_old_period(self):
+        resolved = self.updater.resolve_linked_updates(self.source, requester=self.fetch)
+        period, block = self.updater.extract_latest_digest(resolved)
+        self.assertEqual(period, 'December 14, 2026')
+        self.assertEqual(self.calls, [self.URL])
+        self.assertIn(self.EVIDENCE, block)
+        self.assertIn('#### Settings', block)
+        self.assertEqual(self.updater.extract_weekly_digests(resolved)[1:], self.updater.extract_weekly_digests(SOURCE_CURRENT))
+        self.assertEqual(self.updater.resolve_linked_updates(resolved, requester=lambda *_a, **_k: self.fail('already resolved')), resolved)
+
+    def test_duplicate_subheading_and_markdown_alias_are_fetched_once(self):
+        duplicate = '### [Same update](' + self.URL + ')\n\n'
+        source = self.source.replace('Conversations are in one place.', duplicate)
+        resolved = self.updater.resolve_linked_updates(source, requester=self.fetch)
+        self.assertEqual(self.calls, [self.URL])
+        self.assertEqual(resolved.count(self.EVIDENCE), 1)
+        self.assertEqual(resolved.count('[Official update detail]'), 1)
+
+    def test_other_links_deeper_headings_and_invalid_dates_are_not_candidates(self):
+        replacements = [
+            '#### [Chat and Work](https://learn.chatgpt.com/docs/whats-new/chat-and-work)',
+            '[Chat and Work](https://learn.chatgpt.com/docs/whats-new/chat-and-work)',
+            '### [Chat and Work](https://example.com/docs/whats-new/chat-and-work)',
+            '### [Chat and Work](https://learn.chatgpt.com/docs/features/chat-and-work)',
+        ]
+        original = '### [Chat and Work](https://learn.chatgpt.com/docs/whats-new/chat-and-work)'
+        sources = [self.source.replace(original, value) for value in replacements]
+        sources.append(self.source.replace('December 14, 2026', 'February 30, 2026'))
+        for source in sources:
+            with self.subTest(source=source):
+                self.assertEqual(self.updater.resolve_linked_updates(source, requester=lambda *_a, **_k: self.fail('untrusted candidate')), source)
+
+    def test_multiple_same_date_details_are_all_validated_and_keep_evidence_order(self):
+        source = self.source.replace('Conversations are in one place.', '### [Another update](' + self.OTHER + ')')
+        second = '# Another update\n\nDecember 14, 2026\n\n' + self.OTHER_EVIDENCE + '\nRead the official guidance before using this feature.\n'
+        def fetch(url, **kwargs):
+            self.calls.append(url)
+            return FakeResponse((second if url == self.OTHER else self.detail).encode(), url=url)
+        resolved = self.updater.resolve_linked_updates(source, requester=fetch)
+        self.assertEqual(self.calls, [self.URL, self.OTHER])
+        periods = self.updater.extract_weekly_digests(resolved)
+        self.assertEqual(len(periods), 2)
+        self.assertLess(periods[0][2].index(self.EVIDENCE), periods[0][2].index(self.OTHER_EVIDENCE))
+        second = second.replace('December 14, 2026', 'December 13, 2026')
+        with self.assertRaisesRegex(ValueError, '日付'):
+            self.updater.resolve_linked_updates(source, requester=fetch)
+
+    def test_unrelated_detail_cannot_supply_codex_evidence(self):
+        unrelated = '# Another update\n\nNavigation: Codex\n\nDecember 14, 2026\n\nThis unrelated update improves picture editing and general conversation.\n'
+        source = self.source.replace('Conversations are in one place.', '### [Another update](' + self.OTHER + ')')
+        def fetch(url, **kwargs):
+            return FakeResponse((unrelated if url == self.OTHER else self.detail).encode(), url=url)
+        resolved = self.updater.resolve_linked_updates(source, requester=fetch)
+        block = self.updater.extract_latest_digest(resolved)[1]
+        self.assertNotIn('This unrelated update', block)
+        with self.assertRaises(ValueError):
+            self.updater._validate_source_evidence('This unrelated update improves picture editing', block, 'source_evidence')
+
+    def test_existing_inline_codex_proof_does_not_trigger_new_fetches(self):
+        source = self.source.replace('Conversations are in one place.', self.EVIDENCE)
+        self.assertEqual(self.updater.resolve_linked_updates(source, requester=lambda *_a, **_k: self.fail('known digest')), source)
+
+
 class CodexUpdateLogUpdaterTest(unittest.TestCase):
     def test_linked_week_heading_is_newer_than_plain_week(self):
         updater = _load_updater()

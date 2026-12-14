@@ -1,10 +1,10 @@
 ---
 title: "今日のAIニュース4とCodex"
 date: "2026-08-21"
-date_modified: "2026-12-14"
+date_modified: "2026-12-15"
 content_series: codex-update-log
-source_period: "December 11, 2026"
-source_fingerprint: "2f533485be328f39ed9c2a13d5ff7ebd66c1ea3b64073e43510b1a9457f2d577"
+source_period: "December 14, 2026"
+source_fingerprint: "abeddc275ff11e8320f4a430409a10699a076a67fc2fc8ddba9f34d8b8a62d54"
 source_release_tag: "rust-v0.177.4"
 image: "/img/blog-codex-update-log-hero-20260830.png"
 image_alt: "巨大な水晶のAI脳を、10個の光るニュースホールドで登り、紙のヤギが見守る和紙の風景"
@@ -18,10 +18,10 @@ action: "使えそうな機能を1つ試す"
 ---
 
 <!-- CODEX_UPDATE_CURRENT:BEGIN -->
-<!-- source-fingerprint: 2f533485be328f39ed9c2a13d5ff7ebd66c1ea3b64073e43510b1a9457f2d577 -->
+<!-- source-fingerprint: abeddc275ff11e8320f4a430409a10699a076a67fc2fc8ddba9f34d8b8a62d54 -->
 <section class="codex-update-guide" aria-labelledby="codex-update-guide-title">
 <h2 id="codex-update-guide-title">Codex新機能と活用例</h2>
-<p class="codex-update-guide__date">更新日：<time datetime="2026-12-14">2026年12月14日</time></p>
+<p class="codex-update-guide__date">更新日：<time datetime="2026-12-15">2026年12月15日</time></p>
 </section>
 
 
@@ -30,12 +30,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">1</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-1-title" class="codex-feature-title"><span class="visually-hidden">1. </span>複雑な実装や画面設計にGPT-6.3 Astra</h2>
+<h2 id="codex-feature-1-title" class="codex-feature-title"><span class="visually-hidden">1. </span>ChatGPTのChatとWorkを一つの会話に</h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">OpenAIは、コード作成・画面設計・分析に強い新モデルを発表しました。音声や動画からも情報を読み取れます。たとえば、学校の学習案内ページを作るなら、スマホで見出しを読みやすくし、先生が更新しやすい構成に整えます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">2026年12月11日発表の順次提供です。添付できる素材や機能は利用する画面で確認してください。</p>
-<p class="update-card__source"><a href="https://learn.chatgpt.com/docs/whats-new/gpt-63-astra" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">Workタブで使っていた機能を通常の会話から使えるようになりました。デスクトップアプリのCodexは引き続き別の画面です。たとえば、学校で授業資料の下書きを会話から作るなら、相談した会話をそのまま使い、別に進めているコード作業はCodexで開きます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">ChatGPTの画面変更はWeb、デスクトップ、モバイルのPlus、Pro、Businessへ順次提供されています。</p>
+<p class="update-card__source"><a href="https://learn.chatgpt.com/docs/whats-new/chat-and-work.md" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 <section class="codex-feature-card update-card" data-update-kind="codex" data-update-index="2" aria-labelledby="codex-feature-2-title">
@@ -43,25 +43,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">2</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-2-title" class="codex-feature-title"><span class="visually-hidden">2. </span>時間をかけて試すPersistentモード</h2>
+<h2 id="codex-feature-2-title" class="codex-feature-title"><span class="visually-hidden">2. </span>ChatGPTとCodexで利用枠を共有</h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">複数の方法を試し、途中で結果を確かめながら作業できるモードが案内されました。たとえば、地域の店が新しい案内ページの試作を比べるなら、必要な表示や操作を先に決め、候補を同じ条件で検証します。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">公式案内はCodexのデスクトップアプリが対象です。トークン使用量が大きく増える場合があります。</p>
-<p class="update-card__source"><a href="https://learn.chatgpt.com/docs/whats-new/gpt-63-astra" target="_blank" rel="noopener">公式情報</a></p>
-</div></section>
-
-<section class="codex-feature-card update-card" data-update-kind="codex" data-update-index="3" aria-labelledby="codex-feature-3-title">
-<header class="update-card__header">
-<span class="update-card__rank" aria-hidden="true">3</span>
-<div class="update-card__heading">
-<p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-3-title" class="codex-feature-title"><span class="visually-hidden">3. </span>Codex CLI 0.177.4が公開</h2>
-</div></header>
-<div class="update-card__body">
-<p class="update-card__summary">OpenAIが安定版0.177.4を公開しました。公式リリースには0.177.3からの比較リンクがあり、利用者向けの変更説明は掲載されていません。たとえば、地域企業で共用PCのCodex CLIを管理するなら、利用中の版と公式リリースの日付を記録します。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">公式のCLI安定版です。公開日時は日本時間で12月13日です。</p>
-<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.177.4" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">Plus、Pro、BusinessではChatGPTとCodexが同じ利用枠を使います。Instantのテキスト返信はこの枠の対象外で、高い推論へ切り替わった処理や画像生成は対象です。たとえば、地域の事業所で案内チラシとWebページを同じ日に作るなら、画像と実装に使える利用枠を確認して、先に必要な作業を決めます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">対象はPlus、Pro、Businessです。残量とリセットはアカウントの表示で確認できます。</p>
+<p class="update-card__source"><a href="https://learn.chatgpt.com/docs/whats-new/chat-and-work.md" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 ## 公式情報
@@ -73,6 +60,11 @@ action: "使えそうな機能を1つ試す"
 ## 過去のアップデート要約
 
 <!-- CODEX_UPDATE_ARCHIVE:BEGIN -->
+<!-- source-fingerprint: 2f533485be328f39ed9c2a13d5ff7ebd66c1ea3b64073e43510b1a9457f2d577 -->
+### CLI 0.177.4の公開とGPT-6.3 Astra
+
+CLI 0.177.4の公式公開と前版との比較リンクを確認。GPT-6.3 Astraの利用とPersistentモードの公式情報も案内しました。
+
 <!-- source-fingerprint: 4d1b145ede570be396d7019fc43ef1a3b846fbbdf0040af1319236f5d863a9ec -->
 ### GPT-6.3 AstraとCLI 0.177.3の提供先
 

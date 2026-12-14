@@ -143,10 +143,12 @@ if __name__ == '__main__':
     parser.add_argument('--hongo', action='store_true')
     parser.add_argument('--chatgpt-guide', action='store_true')
     parser.add_argument('--ai-or-agency', action='store_true')
+    parser.add_argument('--codex-cloudflare', action='store_true')
     args = parser.parse_args()
     posts = (
-        (args.ai_or_agency, 'ai-or-agency', 'agency', 3, 'ai-or-agency'),
-        (args.chatgpt_guide, 'chatgpt-basic-to-pro', 'guide', 7, 'chatgpt-guide'),
+        (args.codex_cloudflare, 'codex-cloudflare', 'pro', 5, 'codex-cloudflare'),
+        (args.ai_or_agency, 'ai-or-agency', 'agency', 6, 'ai-or-agency'),
+        (args.chatgpt_guide, 'chatgpt-basic-to-pro', 'guide', 10, 'chatgpt-guide'),
         (args.hongo, 'ai-solopreneur-hongo', 'hongo', 3, 'ai-solopreneur'),
     )
     for selected, suffix, key, count, previous in posts:

@@ -6,7 +6,7 @@
   "news": {
     "href": "/ai-news/",
     "label": "AIニュース・Codex",
-    "title": "今日のAIニュース4とCodex",
+    "title": "AIニュースとコーデックス新情報",
     "summary": "AIニュース4件とCodexの更新を、仕事に役立つポイントから読む。",
     "image": "/design-system/studio/images/paper-20261014/practice.webp",
     "alt": "本から小さな階段を進み星へ届く、実践学習のペーパーアート"
@@ -56,5 +56,28 @@
       "image": "/design-system/studio/images/paper-20261014/salon.webp",
       "alt": "離れた場所の作り手が一つの星につながる、交流のペーパーアート"
     }
+  },
+  "reading_levels": {
+    "2026-12-14-chatgpt-basic-to-pro": "入門",
+    "2026-12-14-ai-solopreneur-hongo": "入門",
+    "2026-12-06-ai-booking-inquiry-reply": "入門",
+    "2026-12-01-artcraft-software-justice": "入門",
+    "2026-12-01-artcraft-service-exit": "入門",
+    "2026-08-30-switchbot-ai-mind-clip": "入門",
+    "2026-06-17-codex-ai-world": "入門",
+    "2026-12-14-ai-or-agency": "実践",
+    "2026-12-08-ai-agent-project-session": "実践",
+    "2026-10-24-recording-customer-timeline": "実践",
+    "2026-10-17-codex-prompt-suggestions": "実践",
+    "2026-10-01-codex-decision-model-jev": "実践",
+    "2026-09-28-orca-ade-ai-manager": "実践",
+    "2026-12-14-codex-cloudflare": "応用",
+    "2026-10-23-wordpress-ai-cms": "応用",
+    "2026-10-09-codex-workers-ai-workflow": "応用",
+    "2026-10-05-codex-cloud-development-environment": "応用",
+    "2026-10-03-codex-remote-collaboration-guide": "応用",
+    "2026-09-18-cloudflare-emdash-webmcp": "応用",
+    "2026-08-21-codex-environment-optimizer": "応用",
+    "2026-08-08-vercel-supabase-d1-r2-boundaries": "応用"
   }
 }

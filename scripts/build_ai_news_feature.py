@@ -34,7 +34,7 @@ from core.friendly_home import apply_public_logo
 from core.studio_design import decorate_public_tree
 from core.page_art import apply_page_art_tree
 from core.home_updates import apply_home_updates
-from core.editorial_feed import apply_blog_feed
+from core.editorial_feed import apply_blog_feed, apply_reading_levels
 from core.editorial_feed import _ElementSpans, _style
 from core.editorial_home import apply_editorial_home
 from core.compact_cards import apply_compact_cards
@@ -47,7 +47,7 @@ SEARCH_CONFIG = ROOT / "config/search-presence.json"
 
 
 def place_news_in_blog(document: str) -> str:
-    """Keep the combined daily feature pinned above the three blog articles."""
+    """Keep the combined daily feature pinned after the three blog articles."""
     from core.editorial_feed import integrate_home_news
     return integrate_home_news(document)
 
@@ -78,7 +78,7 @@ def render_feature(news: dict, label: str, modified: str | None = None) -> str:
     return (
         '<section id="ai-news" class="ai-news-feature" aria-labelledby="ai-news-feature-title">'
         '<div class="ai-news-feature__intro">'
-        '<div class="ai-news-feature__heading"><h2 id="ai-news-feature-title">今日のAIニュース4とCodex</h2>'
+        '<div class="ai-news-feature__heading"><h2 id="ai-news-feature-title">AIニュースとコーデックス新情報</h2>'
         f'<time datetime="{published}">{label}</time></div></div>'
         f'<div class="ai-news-feature__reading"><ol>{headlines}</ol>'
         '<a class="ai-news-feature__more" href="/ai-news/">もっと見る'
@@ -120,7 +120,7 @@ def build_on_published_shell(base_assets: Path, output: Path, body: str, modifie
             popup_template = (TEMPLATES / "diagnosis-popups.html").read_text(encoding="utf-8").rstrip("\n")
             document = replace_once(r"<!-- diagnosis-popups:start -->.*?<!-- diagnosis-popups:end -->",
                                     lambda _: popup_template, document)
-        results[name] = document
+        results[name] = apply_reading_levels(document)
     sitemap = (base_assets / "sitemap.xml").read_text(encoding="utf-8")
     results["sitemap.xml"] = replace_once(
         fr"(<loc>{re.escape(page_url)}</loc>\s*<lastmod>){date_pattern}(</lastmod>)",

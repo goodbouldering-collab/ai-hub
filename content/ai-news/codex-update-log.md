@@ -1,5 +1,5 @@
 ---
-title: "今日のAIニュース4とCodex"
+title: "AIニュースとコーデックス新情報"
 date: "2026-08-21"
 date_modified: "2026-12-15"
 content_series: codex-update-log

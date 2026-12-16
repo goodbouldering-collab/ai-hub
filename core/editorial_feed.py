@@ -205,7 +205,7 @@ def _style(document: str, css: str) -> str:
 
 
 def apply_home_feed(document: str, posts: Iterable[Mapping[str, str]], css: str) -> str:
-    """Put daily news first within the blog, followed by publicly listed articles."""
+    """List recent articles and pin the daily resource at the end."""
     posts = _normalise_posts(posts)
     if len(posts) < 2:
         raise ValueError('Expected at least two publicly listed blog posts')
@@ -275,7 +275,7 @@ class _ElementSpans(HTMLParser):
 
 
 def apply_blog_feed(blog_document: str, news_date: str, css: str) -> str:
-    """Pin the combined daily resource before the published blog articles."""
+    """Pin the combined daily resource after the published blog articles."""
     posts = public_posts(blog_document)
     if not posts:
         raise ValueError('Expected publicly listed blog posts')
@@ -283,15 +283,15 @@ def apply_blog_feed(blog_document: str, news_date: str, css: str) -> str:
     spans = _ElementSpans(blog_document, 'tr-grid').spans
     if len(spans) != 1:
         raise ValueError('Expected one public blog grid')
-    rows = _row(_news_post(news_date, config), config, news=True, heading_level=2)
-    rows += ''.join(_row(post, config, preserve_href=True, heading_level=2) for post in posts)
+    rows = ''.join(_row(post, config, preserve_href=True, heading_level=2) for post in posts)
+    rows += _row(_news_post(news_date, config), config, news=True, heading_level=2)
     replacement = '<ol class="tr-grid editorial-feed editorial-feed--archive editorial-feed__list">' + rows + '</ol>'
     start, end = spans[0]
     result = blog_document[:start] + replacement + blog_document[end:]
     result = re.sub(r'<title>.*?</title>', '<title>AI相談</title>', result, count=1, flags=re.S)
     result = re.sub(r'<h1>ブログ(?:・Codex情報)?</h1>',
                     lambda _: '<h1>ブログ</h1>', result, count=1)
-    return _style(result, css)
+    return apply_reading_levels(_style(result, css))
 
 
 def integrate_home_news(document: str) -> str:
@@ -309,9 +309,51 @@ def integrate_home_news(document: str) -> str:
     lists = _ElementSpans(document[start:end], 'editorial-feed__list').spans
     if len(lists) != 1:
         raise ValueError('Expected one blog list')
-    insertion = document.index('>', start + lists[0][0]) + 1
+    insertion = start + lists[0][1] - len("</ol>")
     config = _config()
     row = _row(_news_post(published, config), config, news=True, include_summary=True)
     row = row.replace('<li ', f'<li id="ai-news" data-news-date="{published}" ', 1)
     from core.home_blog_layout import compact_home_blog
-    return compact_home_blog(document[:insertion] + row + document[insertion:])
+    return compact_home_blog(apply_reading_levels(document[:insertion] + row + document[insertion:]))
+
+
+def apply_reading_levels(document: str) -> str:
+    """Update the existing blog rows without rebuilding the surrounding page."""
+    config = _config()
+    homes = _ElementSpans(document, element_id='blog').spans
+    offset, end = homes[0] if homes else (0, len(document))
+    lists = _ElementSpans(document[offset:end], 'editorial-feed__list').spans
+    if len(lists) != 1:
+        raise ValueError('Expected one editorial blog list')
+    start, finish = (offset + position for position in lists[0])
+    listing = document[start:finish]
+    items = _ElementSpans(listing, 'editorial-feed__item').spans
+    updated = []
+    news_item = None
+    for first, last in items:
+        row = listing[first:last]
+        href = re.search(r'<a\b[^>]*\bhref="([^"]+)"', row)
+        if not href:
+            raise ValueError('Expected a blog row link')
+        if href[1] == config['news']['href']:
+            if news_item is not None:
+                raise ValueError('Expected one daily resource')
+            news_item = re.sub(r'(<div class="tr-title editorial-feed__title"[^>]*>)[^<]*(</div>)',
+                               lambda match: match[1] + escape(config['news']['title']) + match[2], row)
+            continue
+        slug = Path(urlsplit(href[1]).path).stem
+        level = config['reading_levels'].get(slug, '実践')
+        row = re.sub(r'<span class="editorial-feed__level">[^<]*</span>', '', row)
+        marker = '<div class="editorial-feed__meta">'
+        updated.append(row.replace(marker, marker + f'<span class="editorial-feed__level">{escape(level)}</span>', 1))
+    if not items or news_item is None:
+        raise ValueError('Expected blog rows and a daily resource')
+    listing = listing[:items[0][0]] + ''.join(updated) + news_item + listing[items[-1][1]:]
+    document = document[:start] + listing + document[finish:]
+    style = ('<style id="editorial-reading-levels">'
+             '.editorial-feed__level{display:inline-block;padding:2px 8px;border-radius:5px;'
+             'background:#e6f4f1;color:#144943;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap}'
+             '</style>')
+    if 'id="editorial-reading-levels"' in document:
+        return document
+    return document.replace('</head>', style + '</head>', 1)

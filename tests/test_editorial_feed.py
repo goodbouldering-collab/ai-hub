@@ -57,7 +57,7 @@ class EditorialFeedTests(unittest.TestCase):
         soup = BeautifulSoup(result, 'html.parser')
         rows = soup.select('#blog .editorial-feed__row')
         self.assertEqual([row['href'] for row in rows],
-                         ['/ai-news/', '/blog/newest.html', '/blog/older.html', '/blog/oldest.html'])
+                         ['/blog/newest.html', '/blog/older.html', '/blog/oldest.html', '/ai-news/'])
         self.assertEqual(len(soup.select('#blog img')), 4)
         self.assertEqual(len(soup.select('#blog .tr-sum')), 1)
         self.assertIn('Codex', soup.select_one('#ai-news .tr-sum').get_text())
@@ -71,7 +71,7 @@ class EditorialFeedTests(unittest.TestCase):
         self.assertEqual(soup.select_one('#top').find_next_sibling()['id'], 'blog')
         self.assertIsNotNone(soup.select_one('#blog > .editorial-feed__heading + .editorial-feed__list > #ai-news'))
         self.assertEqual(soup.select_one('#ai-news img')['src'], _config()['news']['image'])
-        self.assertEqual(soup.select_one('#ai-news .tr-title').get_text(), '今日のAIニュース4とCodex')
+        self.assertEqual(soup.select_one('#ai-news .tr-title').get_text(), 'AIニュースとコーデックス新情報')
 
     def test_home_is_idempotent_and_daily_regeneration_uses_new_date(self):
         first = apply_home_feed(home_shell(), self.posts, CSS)

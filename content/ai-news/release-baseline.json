@@ -1,5 +1,5 @@
 {
-  "source_sha": "361985c729c7366c4ca8e6622fa7f7789bda65cb",
+  "source_sha": "e54bc485eb0ed93af14f3994bffb54c7bb7267fd",
   "assets": {
     ".assetsignore": "ec0958b427cb2b2027325af14449d53893184de7f77e2f2135ae6174446ebf19",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16,7 +16,7 @@
     "ai-kids/assets/parent-child-discovery.png": "6339afd5f741be5a65ae5fc0ec1690bca92303f5300f9b27ac12e84dcb3d8b5f",
     "ai-kids/index.html": "6284d93905de57718f6efb94057ccb37c71d444e5eebadecf01ea5370a6c909d",
     "ai-kids/worksheets.html": "3cc1125a967af349d5f5f32973218daa319cd90086a40945b38c63c5c35c1ffb",
-    "ai-news/index.html": "22baccce5174d8345c22bd91e386ad226b718e5c8e5c9228eea6a616d3b96ea2",
+    "ai-news/index.html": "8ff16812236cf3f36103a7d5186589e9d0685227dabccecc3e659a0715ec60fa",
     "ai-reservation/index.html": "677d5823b1eecb715a2e305e89caabd186302be559f8e3cb0067313cfc382bf3",
     "ai-shift/index.html": "71a1c8c14c72562cded8b430519796e012dad8766994207e92598efa04d97b6f",
     "android-chrome-192x192.png": "463b4c8f666f1630b21541c737247d8424e45d941295a6f86f1a40e8a811d67e",
@@ -61,7 +61,7 @@
     "blog/2026-12-14-chatgpt-basic-to-pro.html": "1b0cc16ef9b5ce940ef7f8851cba1734239da3be7edc06c8338998eefb99c970",
     "blog/2026-12-14-codex-cloudflare.html": "8e32bb3d665eeed26009072c3e6fc8d2e15332b1820f530fe36a8dd0d745c0ef",
     "blog/codex-update-log.html": "6afbaddc4cea55451a194f14844da3f43649458eeab2b877c6400c957ec4f3b2",
-    "blog/index.html": "df10f4413c881f7f84502915afcbfef71958463855db5a1dd177acc347023895",
+    "blog/index.html": "44467d9f7b2fa88d96ef75049653064975a2178f5c0bb0a576fd85555fcaa74e",
     "brand/ai-sodan-favicon-20261011.ico": "7dbf04dc30ef3563f27823b574fcefb0d30d7ae8e146580ed46945abc7e8ab44",
     "brand/ai-sodan-favicon-20261011.svg": "ed5272ab051d774b75fa2272d1f47ffebc0720308bbd7f8d1b312dfbe2ce38f5",
     "brand/ai-sodan-icon-20261011-16.png": "b3cc25fe6b464a92844f517bea4d79010be3eeb9b65c889b51868dbf4734d7ef",
@@ -647,7 +647,7 @@
     "img/wordpress-ai-cms-hero.png": "c511e036983e88c6fa2a8c7764576b78248a8cbc5fb121e5ed29cb6246bd4e49",
     "img/wordpress-ai-cms-php.png": "fbb4c4542bc29c7271c2ee371e3c58bb22fd12eaa4f3b277eb45c0cc24d761f8",
     "img/wordpress-ai-cms-workflow.png": "8e554852292e748eec78a992dfc3b1101b982ccd44e3c664a102406ec9c91ee3",
-    "index.html": "2555e43df47177778a2db5c6f7a3a0a39f9add321c7295668fb1e064d3d912c0",
+    "index.html": "d522bbb923c8ca825a0eea117002bb24e57b92760511284b99fd418fd12afad4",
     "instagram-feed.css": "8af761fabd0ea5628b6d61365aa032523909ebd80d1c6b7d3bd43e63d2bdc267",
     "instagram-feed.js": "05b8ee8356ca337a8458b955f97c2e1c4526e61f47edc00585862ebbfe2525e3",
     "instagram/DaItAHfAY4N.webp": "d377543b01239005dea38e25ee574c6a9e9c3fe61b6b58f92ddd7b97fbcccddb",

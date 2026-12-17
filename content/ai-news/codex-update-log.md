@@ -1,11 +1,11 @@
 ---
 title: "AIニュースとコーデックス新情報"
 date: "2026-08-21"
-date_modified: "2026-12-15"
+date_modified: "2026-12-17"
 content_series: codex-update-log
 source_period: "December 14, 2026"
-source_fingerprint: "abeddc275ff11e8320f4a430409a10699a076a67fc2fc8ddba9f34d8b8a62d54"
-source_release_tag: "rust-v0.177.4"
+source_fingerprint: "d47787f6d13e14c1d3e0376ae1802430b21eb4693a8d39c88195563547f9ec9e"
+source_release_tag: "rust-v0.178.0"
 image: "/img/blog-codex-update-log-hero-20260830.png"
 image_alt: "巨大な水晶のAI脳を、10個の光るニュースホールドで登り、紙のヤギが見守る和紙の風景"
 hero_image: false
@@ -18,10 +18,10 @@ action: "使えそうな機能を1つ試す"
 ---
 
 <!-- CODEX_UPDATE_CURRENT:BEGIN -->
-<!-- source-fingerprint: abeddc275ff11e8320f4a430409a10699a076a67fc2fc8ddba9f34d8b8a62d54 -->
+<!-- source-fingerprint: d47787f6d13e14c1d3e0376ae1802430b21eb4693a8d39c88195563547f9ec9e -->
 <section class="codex-update-guide" aria-labelledby="codex-update-guide-title">
 <h2 id="codex-update-guide-title">Codex新機能と活用例</h2>
-<p class="codex-update-guide__date">更新日：<time datetime="2026-12-15">2026年12月15日</time></p>
+<p class="codex-update-guide__date">更新日：<time datetime="2026-12-17">2026年12月17日</time></p>
 </section>
 
 
@@ -30,12 +30,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">1</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-1-title" class="codex-feature-title"><span class="visually-hidden">1. </span>ChatGPTのChatとWorkを一つの会話に</h2>
+<h2 id="codex-feature-1-title" class="codex-feature-title"><span class="visually-hidden">1. </span>今の会話だけでGPT-6.3 Astraを試す</h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">Workタブで使っていた機能を通常の会話から使えるようになりました。デスクトップアプリのCodexは引き続き別の画面です。たとえば、学校で授業資料の下書きを会話から作るなら、相談した会話をそのまま使い、別に進めているコード作業はCodexで開きます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">ChatGPTの画面変更はWeb、デスクトップ、モバイルのPlus、Pro、Businessへ順次提供されています。</p>
-<p class="update-card__source"><a href="https://learn.chatgpt.com/docs/whats-new/chat-and-work.md" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">モデルを指定していない対象アカウントでは、新しい会話の既定がGPT-6.3 Astraになりました。たとえば、商店の予約ページで表示崩れの原因を調べるなら、その相談だけモデルを切り替え、修正案を見比べられます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">対象の個人・法人アカウントで利用できます。</p>
+<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.178.0" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 <section class="codex-feature-card update-card" data-update-kind="codex" data-update-index="2" aria-labelledby="codex-feature-2-title">
@@ -43,12 +43,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">2</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-2-title" class="codex-feature-title"><span class="visually-hidden">2. </span>ChatGPTとCodexで利用枠を共有</h2>
+<h2 id="codex-feature-2-title" class="codex-feature-title"><span class="visually-hidden">2. </span>月の利用額を作業中に確認</h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">Plus、Pro、BusinessではChatGPTとCodexが同じ利用枠を使います。Instantのテキスト返信はこの枠の対象外で、高い推論へ切り替わった処理や画像生成は対象です。たとえば、地域の事業所で案内チラシとWebページを同じ日に作るなら、画像と実装に使える利用枠を確認して、先に必要な作業を決めます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">対象はPlus、Pro、Businessです。残量とリセットはアカウントの表示で確認できます。</p>
-<p class="update-card__source"><a href="https://learn.chatgpt.com/docs/whats-new/chat-and-work.md" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">利用上限の70％と85％に達したときに警告が出ます。たとえば、教室で来月の教材をまとめて用意するなら、追加の作業を始める前に、今月の利用額を予算と照らし合わせます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">対応するプロバイダーとゲートウェイに限ります。</p>
+<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.178.0" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 ## 公式情報
@@ -60,6 +60,11 @@ action: "使えそうな機能を1つ試す"
 ## 過去のアップデート要約
 
 <!-- CODEX_UPDATE_ARCHIVE:BEGIN -->
+<!-- source-fingerprint: abeddc275ff11e8320f4a430409a10699a076a67fc2fc8ddba9f34d8b8a62d54 -->
+### ChatGPTの会話とCodexの利用枠
+
+ChatとWorkの統合、Plus・Pro・BusinessでのChatGPTとCodexの利用枠の共有を紹介しました。
+
 <!-- source-fingerprint: 2f533485be328f39ed9c2a13d5ff7ebd66c1ea3b64073e43510b1a9457f2d577 -->
 ### CLI 0.177.4の公開とGPT-6.3 Astra
 

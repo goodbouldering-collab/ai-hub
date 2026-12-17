@@ -1,38 +1,38 @@
 {
-  "date": "2026-10-13",
-  "research_note": "日本時間2026年10月11日朝〜10月13日朝の直近48時間を調査し、公式4発表元・異なる5URLを選びました。7日間への拡大はしていません。publishedは各公式ページに表示された発表日です。F1の仕組みは4月導入の事例を10月12日に紹介したもの、Googleの運動記録拡充は今月後半の予定、StudentSimは研究段階です。日本での関係は活用を考える例で、国内導入実績や提供開始を示しません。",
+  "date": "2026-12-17",
+  "research_note": "日本時間12月15日6時〜17日6時の48時間に各社がPR TIMESで発表した5件から4件を選定。7日への拡大なし。発表時刻は候補順に15日10時、16日15時30分、16日11時、16日15時35分、15日10時。発表日と授業・研修の実施日は異なります。日本での活用例は編集部の提案です。",
   "items": [
     {
-      "title": "Microsoft、生徒の反応を再現して学習支援AIを評価",
-      "url": "https://www.microsoft.com/en-us/research/blog/simulating-student-learning-for-better-ai-tutoring/",
-      "source": "Microsoft",
-      "published": "2026-10-12",
-      "kid_summary": "Microsoftは、生徒の学習記録から反応を再現し、学習支援AIの教え方を試す研究「StudentSim」を公開しました。",
-      "japan_angle": "学校がAI教材を選ぶ際、正解を出す力だけでなく、生徒が理解できる説明かを確かめる参考になります。"
+      "title": "先生が作った問題に「スクールAI」で挑戦",
+      "url": "https://prtimes.jp/main/html/rd/p/000000195.000079497.html",
+      "source": "みんがく",
+      "published": "2026-12-15",
+      "kid_summary": "先生が作った選択式の問題を、子どもがアプリで解けるようになりました。",
+      "japan_angle": "学校では授業の最後に短いドリルを出し、次の時間にどこを復習するか考えられます。"
     },
     {
-      "title": "AWS、F1映像を普段の言葉で探す仕組みを紹介",
-      "url": "https://aws.amazon.com/blogs/media/finding-the-perfect-moment-how-formula-1-uses-aws-ai-to-search-archives-in-seconds/",
-      "source": "AWS",
-      "published": "2026-10-12",
-      "kid_summary": "AWSは、F1の映像資料を普段の言葉で検索できる事例を紹介しました。AIが依頼を既存の検索条件に変換します。",
-      "japan_angle": "地域企業や施設でも、講習動画や行事記録を探す手間を減らす設計の参考になります。"
+      "title": "介護や福祉の勤務表、AIが下書き",
+      "url": "https://prtimes.jp/main/html/rd/p/000000165.000013108.html",
+      "source": "メドレー",
+      "published": "2026-12-16",
+      "kid_summary": "ジョブメドレーアカデミーに、AIで勤務表の案を作る機能と休暇を管理する機能が加わりました。",
+      "japan_angle": "介護施設では、夜勤が同じ人に偏っていないか、希望休が取れているかを職員が確認できます。"
     },
     {
-      "title": "Google、運動の自動記録を100種以上に拡大へ",
-      "url": "https://blog.google/products-and-platforms/products/google-health/fitbit-google-health-updates/",
-      "source": "Google",
-      "published": "2026-10-12",
-      "kid_summary": "Googleは、AIが過去の運動などの文脈を使う自動記録を改善し、対象を100種以上へ広げると発表しました。",
-      "japan_angle": "運動を記録し忘れがちな人の習慣づくりを考える材料です。日本での提供条件は利用前の確認が必要です。"
+      "title": "日立、AIに仕事を任せる企業の組織づくりを提言",
+      "url": "https://prtimes.jp/main/html/rd/p/000000095.000152541.html",
+      "source": "日立製作所",
+      "published": "2026-12-16",
+      "kid_summary": "日立は、AIが業務を進めることを前提に、会社の仕組みをどう設計し運用するかを提案しました。",
+      "japan_angle": "地域のお店なら、仕入れの数量をAIが提案し、発注前に店長が確認するよう役割を決められます。"
     },
     {
-      "title": "IBM、銀行のシステム開発をAIで支える試行を報告",
-      "url": "https://mea.newsroom.ibm.com/mashreq-pilots-ibm-bob-to-advance-agentic-ai-for-integration-engineering",
-      "source": "IBM",
-      "published": "2026-10-12",
-      "kid_summary": "IBMは、銀行Mashreqが開発支援AI「IBM Bob」を試し、システム連携の設計や不具合調査に活用していると発表しました。",
-      "japan_angle": "地域企業でも、AIに渡す資料と操作権限を絞り、業務アプリの保守を支援する進め方の参考になります。"
+      "title": "宮崎県小林市の職員が住民対応での生成AI活用を学ぶ",
+      "url": "https://prtimes.jp/main/html/rd/p/000000850.000088829.html",
+      "source": "Polimill",
+      "published": "2026-12-16",
+      "kid_summary": "11月13日に小林市で開いた研修で、市職員が住民への回答などに生成AIを使う方法を学びました。",
+      "japan_angle": "窓口の案内文をやさしい言葉に書き直し、必要書類や期限が正しいか担当者が確かめる使い方があります。"
     }
   ]
 }

@@ -1,11 +1,11 @@
 ---
 title: "AIニュースとコーデックス新情報"
 date: "2026-08-21"
-date_modified: "2026-12-17"
+date_modified: "2026-12-19"
 content_series: codex-update-log
 source_period: "December 14, 2026"
-source_fingerprint: "d47787f6d13e14c1d3e0376ae1802430b21eb4693a8d39c88195563547f9ec9e"
-source_release_tag: "rust-v0.178.0"
+source_fingerprint: "724611b04195ba805ae6a242799b16bbb26ee73422e6e543db6a570fbcb80de5"
+source_release_tag: "rust-v0.179.0"
 image: "/img/blog-codex-update-log-hero-20260830.png"
 image_alt: "巨大な水晶のAI脳を、10個の光るニュースホールドで登り、紙のヤギが見守る和紙の風景"
 hero_image: false
@@ -18,10 +18,10 @@ action: "使えそうな機能を1つ試す"
 ---
 
 <!-- CODEX_UPDATE_CURRENT:BEGIN -->
-<!-- source-fingerprint: d47787f6d13e14c1d3e0376ae1802430b21eb4693a8d39c88195563547f9ec9e -->
+<!-- source-fingerprint: 724611b04195ba805ae6a242799b16bbb26ee73422e6e543db6a570fbcb80de5 -->
 <section class="codex-update-guide" aria-labelledby="codex-update-guide-title">
 <h2 id="codex-update-guide-title">Codex新機能と活用例</h2>
-<p class="codex-update-guide__date">更新日：<time datetime="2026-12-17">2026年12月17日</time></p>
+<p class="codex-update-guide__date">更新日：<time datetime="2026-12-19">2026年12月19日</time></p>
 </section>
 
 
@@ -30,12 +30,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">1</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-1-title" class="codex-feature-title"><span class="visually-hidden">1. </span>今の会話だけでGPT-6.3 Astraを試す</h2>
+<h2 id="codex-feature-1-title" class="codex-feature-title"><span class="visually-hidden">1. </span>入力中の文章を残して会話を広く表示</h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">モデルを指定していない対象アカウントでは、新しい会話の既定がGPT-6.3 Astraになりました。たとえば、商店の予約ページで表示崩れの原因を調べるなら、その相談だけモデルを切り替え、修正案を見比べられます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">対象の個人・法人アカウントで利用できます。</p>
-<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.178.0" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">Codex CLI 0.179.0では、Ctrl+Xを押してから英字のoを押すと、下書きを残したまま左右のサイドバーを隠せます。たとえば、小さなノートパソコンで学校のお知らせを直すときは、書きかけの修正依頼を残し、元の文章を広い画面で読み返せます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">Codex CLI 0.179.0の会話画面で使えます。</p>
+<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.179.0" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 <section class="codex-feature-card update-card" data-update-kind="codex" data-update-index="2" aria-labelledby="codex-feature-2-title">
@@ -43,12 +43,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">2</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-2-title" class="codex-feature-title"><span class="visually-hidden">2. </span>月の利用額を作業中に確認</h2>
+<h2 id="codex-feature-2-title" class="codex-feature-title"><span class="visually-hidden">2. </span>続きから取り組みたい作業を一覧に固定</h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">利用上限の70％と85％に達したときに警告が出ます。たとえば、教室で来月の教材をまとめて用意するなら、追加の作業を始める前に、今月の利用額を予算と照らし合わせます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">対応するプロバイダーとゲートウェイに限ります。</p>
-<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.178.0" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">エージェントの一覧で、クラウド上の作業をピン留めできるようになりました。たとえば、お店の予約ページと商品一覧を並行して直すなら、先に公開したい予約ページの作業を固定しておくと、翌朝すぐに見つけられます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">共有欄を使えない場合は、利用中の端末にピン留めできます。</p>
+<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.179.0" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 ## 公式情報
@@ -60,6 +60,11 @@ action: "使えそうな機能を1つ試す"
 ## 過去のアップデート要約
 
 <!-- CODEX_UPDATE_ARCHIVE:BEGIN -->
+<!-- source-fingerprint: d47787f6d13e14c1d3e0376ae1802430b21eb4693a8d39c88195563547f9ec9e -->
+### CLI 0.178.0でのモデルの切り替えと利用額の確認
+
+対象のアカウントで今の会話だけGPT-6.3 Astraを試す方法と、対応する接続先での月間利用額の確認を紹介しました。
+
 <!-- source-fingerprint: abeddc275ff11e8320f4a430409a10699a076a67fc2fc8ddba9f34d8b8a62d54 -->
 ### ChatGPTの会話とCodexの利用枠
 

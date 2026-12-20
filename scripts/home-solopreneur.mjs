@@ -10,8 +10,8 @@ const privateBooking = `${squareServices}NMXWR7EIKYCQLD3VF4QJPHV5`;
 const followUpBooking = `${squareServices}UOFN7LW43END4VIF7QLDLFET`;
 
 const plans = [
-  { name: '少人数レッスン', price: 5500, details: '定員4名。それぞれの課題を進め、講師が順に助言します。' },
-  { name: 'マンツーマンレッスン', price: 8800, details: '1対1で、事業や仕事に合わせて相談から試作まで進めます。' },
+  { name: 'マンツーマンレッスン', price: 8800, details: '講師と1対1で、事業や仕事の相談から試作まで進めます。' },
+  { name: '少人数レッスン', price: 5500, details: '定員4名。各自の課題に取り組み、講師が順に助言します。' },
 ];
 
 function replaceOnce(html, pattern, replacement) {
@@ -24,32 +24,41 @@ function replaceOnce(html, pattern, replacement) {
   return result;
 }
 
+function renderMenu() {
+  const options = [...plans, {
+    name: '受講後のオンライン個別フォロー（追加）',
+    details: '受講者向けの30分。画面を共有しながら、つまずいたところを一緒に確認します。',
+    price: 3300,
+  }];
+  const rows = options.map(({ name, details, price }) =>
+    `<li><strong>${name}</strong><span>${details} <b style="white-space:nowrap">${price.toLocaleString('ja-JP')}</b></span></li>`
+  ).join('');
+  return `<details class="compact-course-details" open><summary>受け方と料金（1人分・税込・円）</summary><ul>${rows}</ul><p>1回ごとのお支払い。対面・オンラインは同じ料金です。</p></details>`;
+}
+
 function renderCard(original) {
   const art = original.match(/<img\b[^>]*>/)?.[0];
   const voices = original.match(/<details\b[^>]*id=["']voice-ai-agent["'][^>]*>[\s\S]*?<\/details>/)?.[0];
   if (!art || !voices) throw new Error('Course image or legacy testimonials missing');
   const previousVoices = voices.replace('受講された方の感想を見る', '改訂前のAIエージェント講習の感想を見る');
-  const planList = plans.map((plan, index) => (
-    `<li><strong>${plan.name} ${plan.price.toLocaleString('ja-JP')}円${index === 0 ? '／人' : ''}</strong><span>${plan.details}</span></li>`
-  )).join('');
   return `<article class="compact-course-card offer-card" data-editorial-course="20261011" id="ai-solopreneur">${art}
 <div class="editorial-course-lead">
   <div class="offer-role-row offer-role-row--course"><div class="offer-role-copy"><span class="offer-role-badge">学ぶ</span><span class="offer-role-note">持ち込み実習</span></div></div>
   <div class="compact-course-heading"><h3>${name}</h3></div>
-  <div class="compact-course-meta"><strong>5,500円〜</strong><span>120分</span></div>
+  <div class="compact-course-meta"><strong>個別・少人数</strong><span>120分</span></div>
 </div>
 <div class="studio-course-body">
   <p class="course-booking-format">${title}</p>
   <p>${description}</p>
   <div class="compact-course-tail">
-    <details class="compact-course-details" open><summary>受け方と料金（税込）</summary><ul>${planList}</ul><p>1回ごとのお支払い。対面・オンラインは同じ料金です。</p></details>
+    ${renderMenu()}
     <details class="compact-course-details"><summary>120分の内容・参加方法・受講後フォロー</summary>
       <ul>
         <li><strong>一つ決める｜35分</strong><span>誰のどんな困りごとを扱うか、今日つくるものを決めます。</span></li>
         <li><strong>AIとつくる｜50分</strong><span>講師に相談しながら、自分でAIを動かして試作品を一つつくります。</span></li>
         <li><strong>次もできるようにする｜35分</strong><span>自分で直し、次に誰に見せるかと、反応を確かめる方法を決めます。</span></li>
         <li><strong>対面・オンライン</strong><span>対面は彦根のグッぼるカフェ。オンラインは画面共有で進めます。WindowsまたはMacのパソコンと相談したい仕事を一つご用意ください。AI初心者も参加できます。</span></li>
-        <li><strong>受講後7日以内のLINE相談1件付き</strong><span>当日の課題について相談できます。オンライン個別フォローは30分・3,300円（税込）で追加できます。</span></li>
+        <li><strong>受講後7日以内のLINE相談1件付き</strong><span>当日の課題について相談できます。</span></li>
       </ul>
     </details>
     ${previousVoices}
@@ -61,6 +70,9 @@ function renderCard(original) {
 
 function completeCourseCard(html) {
   return replaceOnce(html, /<article\b[^>]*id="ai-solopreneur"[^>]*>[\s\S]*?<\/article>/g, (card) => {
+    card = replaceOnce(card, /<details\b[^>]*><summary>受け方と料金[^<]*<\/summary>[\s\S]*?<\/details>/g, renderMenu);
+    card = card.replace('5,500円〜</strong>', '個別・少人数</strong>')
+      .replace('オンライン個別フォローは30分・3,300円（税込）で追加できます。', '');
     if (!card.includes(definition)) {
       const intro = `<p class="course-booking-format">${title}</p>`;
       card = replaceOnce(card, intro, intro + definition);
@@ -75,19 +87,21 @@ function completeCourseCard(html) {
 }
 
 export function applyHomeSolopreneur(html) {
-  return completeCourseCard(updateCourseCard(html));
+  return completeCourseCard(updateCourseCard(html))
+    .replace('AIソロプレナー講習</span><small>120分・5,500円〜', 'AIソロプレナー講習</span><small>120分・個別と少人数')
+    .replace("bookingMeta: '120分・5,500円〜'", "bookingMeta: '120分・個別と少人数'");
 }
 
 function updateCourseCard(html) {
   if (html.includes('id="ai-solopreneur"')) return html;
   html = replaceOnce(html, /<article\b[^>]*>(?:(?!<\/article>)[\s\S])*?id=["']voice-ai-agent["'][\s\S]*?<\/article>/g, renderCard);
   html = replaceOnce(html, /<a\b[^>]*sticky-cta-btn--agent[^>]*>[\s\S]*?<\/a>/g,
-    `<a class="sticky-cta-btn sticky-cta-btn--agent" href="${courseAnchor}"><span>AIソロプレナー講習</span><small>120分・5,500円〜</small></a>`);
+    `<a class="sticky-cta-btn sticky-cta-btn--agent" href="${courseAnchor}"><span>AIソロプレナー講習</span><small>120分・個別と少人数</small></a>`);
   html = html.replace('AI個別相談とAIエージェント講習の固定CTA', 'AI個別相談とAIソロプレナー講習の固定CTA');
   html = replaceOnce(html, /badge: 'AIエージェント講習',[\s\S]*?bookingUrl: '[^']+'/g,
     `badge: 'AIソロプレナー講習', title: '${title}',
         desc: '${description}',
-        bookingMeta: '120分・5,500円〜',
+        bookingMeta: '120分・個別と少人数',
         bookingLabel: 'AIソロプレナー講習の内容を見る',
         bookingUrl: '${courseAnchor}'`);
   html = replaceOnce(html, /<summary>AIエージェント講習では何を作りますか？<\/summary><p>[^<]*<\/p>/g,

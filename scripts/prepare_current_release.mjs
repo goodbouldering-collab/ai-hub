@@ -63,7 +63,7 @@ export async function assertLive(contract, request = fetch) {
   }
 }
 export const newsInputs = [
-  'deployment/home-refresh/orbit.css', 'scripts/home-orbit.mjs', 'scripts/archive-menu.mjs', 'core', 'config', 'site/templates/ai-news', 'scripts/build_ai_news_feature.py',
+  'site/scroll-film', 'deployment/home-refresh/orbit.css', 'scripts/home-orbit.mjs', 'scripts/archive-menu.mjs', 'core', 'config', 'site/templates/ai-news', 'scripts/build_ai_news_feature.py',
   'scripts/build_search_presence_release.py', 'scripts/verify_ai_news_feature.py',
   'content/daily-ai-news.json', 'content/ai-news', 'site/static/brand/brand.css',
   'content/blog/2026-12-01-artcraft-software-justice.md',
@@ -224,6 +224,20 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
         const archive = path.join(generated, 'blog/index.html');
         const home = await fs.readFile(path.join(generated, 'index.html'), 'utf8');
         await fs.writeFile(archive, applyArchiveHeader(home, await fs.readFile(archive, 'utf8')));
+      }
+      if (contract.scrollFilm) {
+        const dest = path.join(generated, 'scroll-film');
+        await fs.mkdir(dest, {recursive: true});
+        for (const file of ['index.html', 'scroll-film.js', 'prompt.txt', 'camera.mp4',
+                            'lake.webp', 'poster.webp', 'final.webp', 'scroll-film.zip']) {
+          const src = path.join(source, 'site/scroll-film', file);
+          const target = path.join(dest, file);
+          if (/\.(html|js|txt)$/.test(file)) {
+            await fs.writeFile(target, (await fs.readFile(src, 'utf8')).replaceAll('\r\n', '\n'));
+          } else {
+            await fs.copyFile(src, target);
+          }
+        }
       }
       candidate = await hashes(generated);
     } else {

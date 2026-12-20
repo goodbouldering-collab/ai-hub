@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ed">
+<title>一枚の写真が、動きだす。｜AI相談 スクロール動画の作例</title>
+<meta name="description" content="スクロールでカメラを回し、写真をプリント。お手持ちの画像を使って、指の動きと映像が連動するページを体験できます。">
+<link rel="canonical" href="https://aisoudan.net/scroll-film/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3ed;color:#123837;font-family:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+a{color:inherit}
+aside{background:#103d3e;color:#fffdf5;padding:clamp(52px,8vw,128px) 6vw}
+section{max-width:1120px;margin:auto;display:grid;grid-template-columns:1fr 1.15fr;gap:6vw}
+p{line-height:1.92;margin:0 0 1.4em}
+small{font:600 12px monospace;letter-spacing:.14em;color:#ffc59b}
+h2{font-size:clamp(29px,3.4vw,53px);margin:24px 0;line-height:1.45;letter-spacing:-.04em}
+h3{margin:0 0 10px;font-size:19px}
+.first{padding:15px 24px;background:#ffcf9e;color:#153837;border-radius:48px;font-weight:bold;text-decoration:none;display:inline-flex;gap:25px}
+nav{display:flex;flex-wrap:wrap;gap:18px;margin-top:25px;font-size:14px}
+aside a{text-underline-offset:5px}
+footer{display:flex;justify-content:space-between;gap:15px;max-width:1120px;margin:70px auto 0;padding-top:22px;border-top:1px solid #ffffff47;font-size:14px}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:46px}p{font-size:15px}}
+</style>
+<script defer src="./scroll-film.js"></script>
+</head>
+<body id="top">
+<main>
+<scroll-film src="./camera.mp4" poster="./poster.webp" end-image="./final.webp" camera-print controls-link="#guide" brand="AI相談" home="https://aisoudan.net/" chapters="一枚の写真が、|動きだす。;シャッターを|切る。;写真が|出てくる。;あなたの一枚、|できあがり。" alt="深緑のカメラが正面を向き、山と湖を描いた写真が出てくる">
+<noscript><img width="100%" src="./poster.webp" alt="深緑のインスタントカメラ"><a href="./camera.mp4">動画を見る</a></noscript>
+</scroll-film>
+<aside id="guide">
+<section>
+<div><small>MAKE IT YOURS　/　01</small><h2>この動きを、<br>あなたのページに。</h2>
+<a class="first" href="./scroll-film.zip" download>部品一式をダウンロード <span>↓</span></a>
+<nav><a href="./prompt.txt">制作プロンプト</a><a href="./camera.mp4" download>動画 MP4</a><a href="./lake.webp" download>作例の画像</a></nav></div>
+<div>
+<h3>01　写真を入れ替える</h3>
+<p>上の「写真を選ぶ」から画像を選ぶと、カメラから出てくる写真が変わります。画像は中央を正方形に切り取って表示します。画像はこの端末内で処理します。</p>
+<h3>02　スクロールで動きを確かめる</h3>
+<p>下に進むとプリント、上に戻すと巻き戻し。再生ボタンと下のバーでも動かせます。ダウンロードする動画は作例の絵柄です。</p>
+<h3>03　ほかのページに組み込む</h3>
+<p>部品一式には、このページの見本と組み込み手順、制作プロンプトが入っています。別の商品を見せる場合は、動画と見出しを差し替えて使えます。</p>
+</div></section>
+<footer><a href="https://aisoudan.net/">AI相談 ホームへ</a><a href="#top">最初に戻る ↑</a></footer>
+</aside></main></body></html>

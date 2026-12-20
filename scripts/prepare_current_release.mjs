@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { applyArchiveHeader } from './archive-menu.mjs';
 import { applyHomeOrbit } from './home-orbit.mjs';
 import { applyHomeSolopreneur } from './home-solopreneur.mjs';
 import { createHash } from 'node:crypto';
@@ -62,7 +63,7 @@ export async function assertLive(contract, request = fetch) {
   }
 }
 export const newsInputs = [
-  'deployment/home-refresh/orbit.css', 'scripts/home-orbit.mjs', 'core', 'config', 'site/templates/ai-news', 'scripts/build_ai_news_feature.py',
+  'deployment/home-refresh/orbit.css', 'scripts/home-orbit.mjs', 'scripts/archive-menu.mjs', 'core', 'config', 'site/templates/ai-news', 'scripts/build_ai_news_feature.py',
   'scripts/build_search_presence_release.py', 'scripts/verify_ai_news_feature.py',
   'content/daily-ai-news.json', 'content/ai-news', 'site/static/brand/brand.css',
   'content/blog/2026-12-01-artcraft-software-justice.md',
@@ -218,6 +219,11 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
       if (contract.homeSolopreneur === true) {
         const homeFile = path.join(generated, 'index.html');
         await fs.writeFile(homeFile, applyHomeSolopreneur(await fs.readFile(homeFile, 'utf8')));
+      }
+      if (contract.publishedNewsShell === true) {
+        const archive = path.join(generated, 'blog/index.html');
+        const home = await fs.readFile(path.join(generated, 'index.html'), 'utf8');
+        await fs.writeFile(archive, applyArchiveHeader(home, await fs.readFile(archive, 'utf8')));
       }
       candidate = await hashes(generated);
     } else {

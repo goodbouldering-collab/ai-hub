@@ -1756,7 +1756,15 @@
     "watch/2026-08-31.html": "e38ee31978b0d1f14f9d59201d67c232d47680317296b2f302dd222d76a07966",
     "watch/2026-09-01.html": "049b8aab3aa3dfad1058056d49b1715156cfb36b7dcc17ddffd500f9257254d9",
     "watch/archive.html": "d443d3ac22f9bde7932e9e7735716df91a2e8c40710051e9a2bb24d929ceaa59",
-    "watch/index.html": "9b6b9a8a13a7fc27e526fd1fa069487a15edc9e02f4a44a72ee42052f04790e2"
+    "watch/index.html": "9b6b9a8a13a7fc27e526fd1fa069487a15edc9e02f4a44a72ee42052f04790e2",
+    "scroll-film/camera.mp4": "6734e92a9c5e19fae381440d4b93f2e23826e5aa9ade80468a2f83a8306730dd",
+    "scroll-film/final.webp": "96488fc727e48f0816941f6f22a027b1f69052420de2e2e9092033318a87e433",
+    "scroll-film/index.html": "0d440731537b2aa02b47f6d5e577a3f43b859104af173aa9403da90707057d2f",
+    "scroll-film/lake.webp": "ccc126421df09747ed85a957a56f5e9ee50692a7169da75898efdc50702c1ea3",
+    "scroll-film/poster.webp": "4909ce57db3253c12f59437757960f7e36a11144cd8ba49548859d9aa2e9fbea",
+    "scroll-film/prompt.txt": "8dc5afb53a1cd4eae1eb07eae672a1874abe4cd975ecd4bc7f39e9243f9d5f8e",
+    "scroll-film/scroll-film.js": "d52bd10c86785692139b02257078665607eda78e05b057b07a35ff6e8a5087f5",
+    "scroll-film/scroll-film.zip": "f61420038b2b01b6405a05087d4658dfcc9dc06abef0bb4fa643982923b27fe3"
   },
   "aiNews": true,
   "previousLiveAssets": {
@@ -2619,5 +2627,6 @@
   },
   "homeOrbit": true,
   "publishedNewsShell": true,
-  "homeSolopreneur": true
+  "homeSolopreneur": true,
+  "scrollFilm": true
 }

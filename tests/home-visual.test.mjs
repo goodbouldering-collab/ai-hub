@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { applyVisualHome } from '../scripts/home-visual.mjs';
+
+const read = file => readFileSync(new URL('../deployment/home-refresh/' + file, import.meta.url), 'utf8');
+const render = html => applyVisualHome(html, read('visual.css'), read('visual.js'));
+const fixture = `<head></head><body>
+  <div class="focus-hero-copy"><h1>彦根で個別でAIを学べる</h1><div class="focus-actions"><button>診断</button></div></div>
+  <figure><figcaption>AIエージェント講習のイメージ</figcaption></figure>
+  ${Array.from({length:7}, (_, n) => `<img class="compact-course-visual" src="/${n}.webp" alt="講座${n}">`).join('')}
+  <section class='focus-block soft' id='lectures'></section>
+  <div class='focus-faq'></div><a href="#booking">予約</a></body>`;
+
+test('daily rebuild keeps one gallery, one film and the original controls', () => {
+  const html = render(fixture);
+  assert.equal(render(html), html);
+  assert.equal(html.match(/id="visual-film"/g).length, 1);
+  assert.equal(html.match(/class="visual-nav"/g).length, 1);
+  assert.ok(html.includes('<h1>彦根で個別でAIを学べる</h1>'));
+  assert.ok(html.includes('<button>診断</button>'));
+  assert.ok(html.includes('<a href="#booking">予約</a>'));
+  assert.ok(html.includes('src="/3.webp" alt="講座3"'));
+  assert.ok(html.includes('href="/scroll-film/"'));
+  assert.ok(html.includes('prefers-reduced-motion: reduce'));
+  assert.ok(html.includes('loading="lazy"'));
+});
+
+test('a change to the course count requires checking image associations', () => {
+  assert.throws(() => render(fixture.replace('compact-course-visual', 'other')), /course photographs/);
+});

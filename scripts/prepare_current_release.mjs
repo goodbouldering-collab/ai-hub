@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { applyArchiveHeader } from './archive-menu.mjs';
+import { applyVisualHome } from './home-visual.mjs';
 import { applyHomeOrbit } from './home-orbit.mjs';
 import { applyHomeSolopreneur } from './home-solopreneur.mjs';
 import { createHash } from 'node:crypto';
@@ -63,6 +64,7 @@ export async function assertLive(contract, request = fetch) {
   }
 }
 export const newsInputs = [
+  'deployment/home-refresh/visual.css', 'deployment/home-refresh/visual.js', 'scripts/home-visual.mjs',
   'site/scroll-film', 'deployment/home-refresh/orbit.css', 'scripts/home-orbit.mjs', 'scripts/archive-menu.mjs', 'core', 'config', 'site/templates/ai-news', 'scripts/build_ai_news_feature.py',
   'scripts/build_search_presence_release.py', 'scripts/verify_ai_news_feature.py',
   'content/daily-ai-news.json', 'content/ai-news', 'site/static/brand/brand.css',
@@ -238,6 +240,13 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
             await fs.copyFile(src, target);
           }
         }
+      }
+      if (contract.visualHome === true) {
+        const file = path.join(generated, 'index.html');
+        const read = async name => (await fs.readFile(path.join(source, 'deployment/home-refresh', name), 'utf8'))
+          .replaceAll('\r\n', '\n');
+        await fs.writeFile(file, applyVisualHome(await fs.readFile(file, 'utf8'),
+          await read('visual.css'), await read('visual.js')));
       }
       candidate = await hashes(generated);
     } else {

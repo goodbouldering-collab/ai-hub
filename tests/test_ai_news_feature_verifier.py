@@ -73,6 +73,28 @@ class DomainVerificationTests(unittest.TestCase):
     def test_approved_hero_without_orbit_preserves_content_order(self):
         v.verify_hero_order(soup('<p class="focus-lead">紹介</p><ul class="focus-trust"><li>仕事を持ち込めます</li></ul><div class="focus-actions">診断</div>'))
 
+    def test_visual_photos_are_scoped_to_their_course(self):
+        html = '<div id="visual-film"></div>' + ''.join(
+            f'<article id="{course}"><img class="compact-course-visual" src="/design-system/studio/images/soft-{name}.webp"></article>'
+            for course, name in [('reel-course', 'salon'), ('ai-app-site', 'hero'), ('seven-day-courses', 'support')])
+        v.verify_course_photos(soup(html))
+        for bad in (html.replace('soft-hero', 'soft-salon'), html.replace('reel-course', 'other'),
+                    html + '<img src="/soft-site.webp">', html + '<img src="/lesson-test.webp">'):
+            with self.subTest(html=bad), self.assertRaises(AssertionError):
+                v.verify_course_photos(soup(bad))
+
+    def test_grouped_intro_preserves_order_and_action_position(self):
+        lead = '<p class="focus-lead"></p>'
+        trust = '<ul class="focus-trust"></ul>'
+        actions = '<div class="focus-actions"></div>'
+        html = f'<div class="focus-hero-copy"><div class="visual-intro">{lead}{trust}</div>{actions}</div>'
+        v.verify_hero_order(soup(html))
+        for bad in (html.replace(lead, ''), html.replace(trust, ''),
+                    html.replace(lead + trust, trust + lead),
+                    html.replace(actions, '<hr>' + actions), html.replace(trust, trust + '<hr>')):
+            with self.subTest(html=bad), self.assertRaises(AssertionError):
+                v.verify_hero_order(soup(bad))
+
     def test_hero_missing_or_reordered_content_fails(self):
         lead = '<p class="focus-lead"></p>'
         trust = '<ul class="focus-trust"></ul>'

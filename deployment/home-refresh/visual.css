@@ -1,0 +1,296 @@
+/* Keep the existing fixed header and all booking / diagnosis actions. */
+#main-content {
+  --ink: #123f3a;
+  --pine: #007871;
+  --paper: #fbfaf5;
+  --gold: #f6ae51;
+  --inset: min(1390px, 100%);
+}
+#main-content #top.focus-hero {
+  position: relative !important; isolation: isolate;
+  width: var(--inset) !important; max-width: none !important; margin: 24px auto 4px !important;
+  height: auto !important; min-height: 0 !important; padding: 0 !important;
+  border: none !important; background: none !important; overflow: visible !important;
+}
+#main-content #top .focus-hero-shell {
+  display: grid !important; grid-template-columns: 41% minmax(0,1fr) !important;
+  gap: clamp(16px,2.2vw,36px) !important; grid-template-rows: auto auto !important;
+  align-items: stretch !important; width: 100% !important; margin: auto !important;
+  min-height: 0 !important; max-width: none !important; height: auto !important;
+  aspect-ratio: auto !important; box-shadow: none !important; padding: 0 !important;
+  background: transparent !important; border: none !important; overflow: visible !important;
+}
+#main-content #top .focus-hero-copy {
+  display: contents !important;
+}
+#main-content #top .focus-hero-shell::before, #main-content #top .focus-hero-shell::after,
+#main-content #top .focus-hero-copy::before, #main-content #top .focus-hero-copy::after { display:none !important }
+#main-content #top .visual-intro {
+  grid-area: 1/1; min-width: 0; align-self: center; padding: clamp(16px,2vw,32px) 0 clamp(16px,2vw,32px) 1vw;
+}
+#main-content #top .visual-intro .focus-kicker {
+  margin: 0 0 20px !important; background: transparent !important; border: 0 !important;
+  font-size: 13px !important; padding: 0 !important; color: var(--pine) !important; box-shadow: none !important;
+}
+#main-content #top .visual-intro .focus-title {
+  font-size: clamp(26px,3.42vw,52px) !important; line-height:1.28 !important;
+  padding:0 !important; margin:0 !important; letter-spacing:-.052em !important; max-width:none !important;
+}
+#main-content #top .visual-intro .focus-title br {display:none !important}
+#main-content #top .visual-intro .focus-title-first,
+#main-content #top .visual-intro .focus-title-line,
+#main-content #top .visual-intro .focus-title-line strong {
+  display:block !important; white-space:nowrap !important;
+  margin: 0 !important; padding:0 !important; font-size:inherit !important;
+  color:var(--ink) !important; letter-spacing:inherit !important; line-height:1.4 !important;
+}
+#main-content #top .visual-intro .focus-title-line strong {
+  font-size:clamp(17px,2.15vw,32px) !important; letter-spacing:-.03em !important;
+  color: var(--pine) !important; position:relative !important; width:fit-content !important; margin-top:.35em !important;
+}
+#main-content #top .visual-intro .focus-title-line strong::after {
+  content:""; position:absolute !important; inset:auto 0 -.15em !important; width:100% !important;
+  height: .15em !important; background:var(--gold) !important; border-radius: 2px; transform-origin:left;
+}
+#main-content #top .visual-intro #hero-advantage-title {margin:clamp(24px,2.4vw,40px) 0 0 !important}
+#main-content #top .visual-intro #hero-advantage-title .hero-advantage-equation strong {font-size:clamp(17px,1.55vw,22px) !important}
+#main-content #top .visual-intro #hero-advantage-title a {color:var(--pine); text-underline-offset:4px}
+#main-content #top .visual-intro .focus-lead {
+  max-width: 34em !important; margin: .7em 0 0 !important; font-size:clamp(14px,1.08vw,16px) !important;
+  line-height:1.95 !important; color:#3b5651 !important;
+}
+#main-content #top .visual-intro .focus-trust {margin-top: 16px !important; font-size:12px !important}
+#main-content #top .focus-actions { grid-area:2/1/auto/-1 !important; margin:0 !important; width:100% !important; max-width:none !important }
+#main-content #top #diagnosis-start.diagnosis-guide-row {
+  display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:clamp(10px,1.3vw,20px) !important; width:100% !important; max-width:none !important;
+}
+#main-content #top #diagnosis-start .diagnosis-action {
+  width:100% !important; max-width:none !important; box-shadow:none !important; border-radius:14px !important;
+  transition: transform .3s, background .3s !important;
+}
+#main-content #top #diagnosis-start .diagnosis-action:hover {background:#005f59 !important; transform:translateY(-3px) !important}
+#main-content #top #hero-glass-art.hero-glass-art {
+  display:block !important; position:relative !important; inset:auto !important; grid-area:1/2 !important;
+  min-height: 380px !important; width:100% !important; height:auto !important; align-self:stretch !important;
+  max-width:none !important; border-radius:28px !important; margin:0 !important; aspect-ratio:auto !important;
+  overflow:hidden !important; background:#eee7db !important; z-index:1 !important;
+  pointer-events:auto !important; isolation:isolate;
+}
+#main-content #top #hero-glass-art .hero-glass-surface,
+#main-content #top #hero-glass-art .visual-frames,
+#main-content #top #hero-glass-art .hero-glass-surface img,
+#main-content #top #hero-glass-art .visual-frames img {
+  position:absolute !important; inset:0 !important; width:100% !important; height:100% !important;
+  transform:none !important; margin:0 !important; padding:0 !important;
+  max-width:none !important; border-radius:0 !important; object-fit:cover !important;
+  object-position:85% 50% !important;
+}
+#main-content #top #hero-glass-art .visual-frames {z-index:2}
+#main-content #top #hero-glass-art .visual-frames img {
+  object-position:60% 50% !important; opacity:0 !important; transition:opacity 1s ease;
+}
+#main-content #top #hero-glass-art .visual-frames img.visual-current {opacity:1 !important}
+#main-content #top #hero-glass-art .hero-opportunity-badge {z-index:4 !important}
+#main-content #top #hero-glass-art figcaption {
+  position:absolute !important; display:block !important; inset:auto auto 20px 20px !important; z-index:4 !important;
+  padding:6px 12px !important; font-size:12px !important; color:white !important;
+  background:rgba(7,39,34,.78) !important; border:none !important; border-radius:20px !important;
+}
+#main-content #top #hero-glass-art .visual-nav:not([hidden]) {
+  display:flex; align-items:center; position:absolute; z-index:5; right:16px; bottom:14px;
+  background:rgba(255,254,249,.95); border-radius:30px; padding:2px; color:#104b43;
+  font:600 12px/1.2 system-ui; font-variant-numeric:tabular-nums; letter-spacing:.09em;
+}
+.visual-count {padding:0 6px 0 14px}
+.visual-nav button {
+  cursor:pointer; background:transparent; border:none; color:inherit; padding:10px;
+  width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
+}
+.visual-nav button:hover,.visual-nav button:focus-visible {background:#c8ede2}
+.visual-nav svg {width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+@media(max-width:950px) {
+  #main-content #top.focus-hero {margin-top:14px !important; max-width:720px !important}
+  #main-content #top .focus-hero-shell {grid-template-columns:100% !important; grid-template-rows:auto auto auto !important; gap:20px !important}
+  #main-content #top #hero-glass-art.hero-glass-art {grid-area:1/1 !important; min-height:0 !important; aspect-ratio:1.52 !important; border-radius:20px !important}
+  #main-content #top .visual-intro {grid-area:2/1; padding:6px 3vw 0}
+  #main-content #top .visual-intro .focus-kicker {display:none !important}
+  #main-content #top .visual-intro .focus-title {font-size:clamp(23px,7.6vw,44px) !important}
+  #main-content #top .visual-intro .focus-title-line strong {font-size:clamp(14px,4.85vw,28px) !important}
+  #main-content #top .visual-intro .focus-lead {max-width:none !important; line-height:1.8 !important}
+  #main-content #top .focus-actions {grid-area:3/1 !important}
+  #main-content #top #diagnosis-start.diagnosis-guide-row {grid-template-columns:1fr !important}
+  #main-content #top #hero-glass-art .visual-nav:not([hidden]) {bottom:10px;right:10px}
+  #main-content #top #hero-glass-art figcaption {inset:auto auto 16px 12px !important;font-size:10px !important;padding:5px 7px !important}
+  .visual-count {display:none}
+}
+
+@media(max-width:356px) {
+  #main-content #top #hero-glass-art figcaption {inset:auto auto 13px 6px !important; max-width:42%; line-height:1.25 !important}
+  #main-content #top #hero-glass-art .visual-nav:not([hidden]) {right:6px}
+}
+
+/* Editorial grid. Keep dates, titles and all four article links. */
+#main-content #blog.editorial-feed {
+  width:var(--inset) !important; margin:clamp(52px,6vw,96px) auto 0 !important;
+  max-width:1390px !important; padding:0 !important;
+}
+#main-content #blog #editorial-feed-title {
+  font-size: clamp(28px,3.1vw,48px) !important; font-weight:900 !important; line-height:1.32 !important;
+  letter-spacing:-.03em !important; margin:0 0 20px !important;
+}
+#main-content #blog #editorial-feed-title::before {
+  content:"●  JOURNAL"; display:block; font-size:12px; color:#825021; letter-spacing:.13em; margin-bottom:12px;
+}
+#main-content #blog .editorial-feed__list {
+  display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:clamp(14px,1.9vw,30px) !important; border:0 !important; padding:0 !important; list-style:none;
+}
+#main-content #blog :is(.editorial-feed__item,#ai-news),
+#main-content #blog :is(.editorial-feed__item,#ai-news) :is(.editorial-feed__row,.editorial-feed__body,.editorial-feed__media,.editorial-feed__title) {
+  display:block !important; width:100% !important; min-width:0 !important; max-width:none !important;
+  height:auto !important; max-height:none !important; padding:0 !important; margin:0 !important; border:0 !important;
+  overflow:visible !important; white-space:normal !important;
+}
+#main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__media {
+  aspect-ratio:1.55 !important; overflow:hidden !important; border-radius:18px !important;
+}
+#main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__media img {
+  display:block !important; width:100% !important; height:100% !important; max-width:none !important;
+  object-fit:cover !important; border-radius:0 !important;
+}
+#main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__meta {
+  margin:14px 0 8px !important; flex-wrap:wrap !important; gap:6px !important;
+}
+#main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__title {
+  font-size:clamp(16px,1.28vw,21px) !important; line-height:1.6 !important; text-wrap:pretty; overflow-wrap:anywhere;
+}
+#main-content #blog .editorial-feed__row:hover .editorial-feed__title {color:var(--pine) !important}
+@media(max-width:1000px) {
+  #main-content #blog .editorial-feed__list {grid-template-columns:repeat(2,minmax(0,1fr)) !important; row-gap:22px !important}
+}
+@media(max-width:580px) {
+  #main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__title {font-size:14px !important;line-height:1.5 !important}
+  #main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__media {border-radius:12px !important}
+  #main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__meta {margin:8px 0 4px !important;gap:4px !important}
+}
+/* The first consultation has less text so give its photo the extra room. */
+#main-content #packages #course-voices .compact-course-grid {gap:clamp(16px,2vw,32px) !important}
+#main-content #packages #course-voices .compact-course-card {
+  display:flex !important; flex-direction:column !important; border-radius:22px !important;
+  overflow:hidden !important; padding:0 !important; gap:0 !important; justify-content:flex-start !important;
+  border:1px solid #d7e1da !important; box-shadow:0 6px 22px #22473708 !important;
+}
+#main-content #packages #course-voices .compact-course-card img.compact-course-visual {
+  display:block !important; position:relative !important; width:100% !important; max-width:none !important;
+  min-height:0 !important; height:clamp(142px,15vw,222px) !important; max-height: none !important;
+  margin:0 !important; border:0 !important; box-shadow:none !important;
+  flex:0 0 auto !important; border-radius:0 !important; object-fit:cover !important; object-position:50% 35% !important;
+}
+#main-content #packages #course-voices .editorial-course-lead,
+#main-content #packages #course-voices .studio-course-body {
+  width:100% !important; padding:clamp(16px,1.75vw,26px) !important; box-sizing:border-box !important;
+}
+#main-content #packages #course-voices .compact-course-card .editorial-course-lead {margin:0 !important; padding-bottom:12px !important}
+#main-content #packages #course-voices .compact-course-card .studio-course-body {padding-top:0 !important;flex:1 !important}
+#main-content #packages #course-voices .compact-course-heading h3 {font-size:clamp(18px,1.5vw,23px) !important; line-height:1.54 !important}
+@media(min-width:901px) {
+  #main-content #packages #course-voices #individual-consultation img.compact-course-visual {
+    height:clamp(290px,29vw,460px) !important; object-position:50% 38% !important;
+  }
+  #main-content #packages #course-voices #seven-day-courses.compact-course-card {
+    grid-column:1/-1 !important; display:grid !important; grid-template-columns:40% 1fr !important;
+    grid-template-rows:auto 1fr !important;
+  }
+  #main-content #packages #course-voices #seven-day-courses img.compact-course-visual {
+    grid-area:1/1/3/2 !important; height:100% !important; position:absolute !important; inset:0 !important;
+  }
+  #main-content #packages #course-voices #seven-day-courses .editorial-course-lead {grid-area:1/2 !important}
+  #main-content #packages #course-voices #seven-day-courses .studio-course-body {grid-area:2/2 !important}
+}
+@media(max-width:900px) {
+  #main-content #packages #course-voices .compact-course-grid {grid-template-columns:minmax(0,1fr) !important}
+  #main-content #packages #course-voices .compact-course-card img.compact-course-visual {height:clamp(160px,51vw,320px) !important}
+}
+/* Ignore the legacy section entrance offset while measuring the playhead. */
+#main-content #visual-film.focus-block {
+  translate:none !important; transform:none !important; transition:none !important; animation:none !important;
+  width:var(--inset); display:grid; grid-template-columns:1fr 1fr; align-items:center;
+  background:linear-gradient(110deg,#f8f4e9,#e5f3eb) !important; padding:0 clamp(16px,5vw,90px) !important; border-radius:26px !important; overflow:hidden;
+  margin:clamp(32px,5vw,88px) auto !important; gap:5%; isolation:isolate;
+}
+#visual-film .film-stage {position:relative; aspect-ratio:1; width:100%; mix-blend-mode:multiply; mask-image:radial-gradient(ellipse 55% 57%,#000 80%,transparent 99%)}
+#visual-film .film-stage :is(img,canvas) {position:absolute; inset:0; width:100%; height:100%; object-fit:contain}
+#visual-film canvas {opacity:0}
+#visual-film.film-ready canvas {opacity:1}
+#main-content #visual-film .focus-section-head {margin:0; padding:24px 0}
+#main-content #visual-film p {font-size:clamp(14px,1.2vw,18px); line-height:2; color:#34544c; margin:1.2em 0}
+#main-content #visual-film a {
+  display:inline-flex; align-items:center; gap:24px; padding:10px 0; border-bottom:2px solid;
+  color:#00685e; font-size:16px; font-weight:800; text-decoration:none;
+}
+#main-content #visual-film a span {font-size:22px}
+#main-content #faq.focus-block {
+  display:grid !important; grid-template-columns:40% minmax(0,1fr) !important;
+  gap:24px 6% !important; width:var(--inset) !important; margin-inline:auto !important;
+  align-items:start !important;
+}
+#main-content #faq .focus-section-head {grid-area:1/1 !important; margin:0 !important}
+#main-content #faq .visual-faq {grid-area:2/1; width:100%; height:auto; aspect-ratio:1.9; object-fit:cover; border-radius:22px}
+#main-content #faq .focus-faq {grid-area:1/2/3/3 !important; margin:0 !important; width:100% !important; align-self:center}
+#main-content #contact.focus-contact {
+  background:linear-gradient(90deg,rgba(0,49,46,.98),rgba(0,49,46,.89) 40%,rgba(0,45,43,.24)),
+    url('/design-system/studio/images/soft-personal.webp') center 47% / cover !important;
+  padding-block: clamp(56px,7vw,118px) !important; border:0 !important;
+}
+#main-content #contact .focus-contact-inner {background:transparent !important}
+#main-content #contact .focus-contact-inner h2 {text-wrap:balance}
+#main-content #visual-film .film-copy {display:none}
+#main-content #visual-film.film-ready .film-copy {display:block}
+#main-content #visual-film.film-ready .film-info {display:none}
+#main-content #contact .focus-contact-inner :is(p,h2) {color:white !important; text-shadow:0 1px 4px #00383166}
+#main-content #contact .focus-contact-inner .focus-btn {background:#fff8e9 !important; color:#064a40 !important}
+#main-content #instagram .instagram-track {gap:16px !important}
+#main-content #instagram .instagram-card {flex:0 0 clamp(132px,14vw,215px) !important}
+@media(max-width:760px) {
+  #main-content #faq.focus-block,#main-content #visual-film.focus-block {display:flex !important; flex-direction:column !important; gap:16px !important}
+  #main-content #faq .visual-faq {height:clamp(130px,36vw,225px)}
+  #main-content #visual-film .film-stage {max-width:360px}
+  #main-content #visual-film.focus-block {gap:0 !important; padding:0 14px !important}
+  #main-content #visual-film .focus-section-head {padding:0 4px 30px}
+  #main-content #visual-film p {line-height:1.8}
+  #main-content #contact.focus-contact {
+    background:linear-gradient(0deg,#00312eff,#00312eda 44%,#00312e05),
+      url('/design-system/studio/images/soft-personal.webp') center top / cover !important;
+    padding:150px 22px 36px !important;
+  }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes visual-rise {from {opacity:.35; translate:0 22px} to {opacity:1; translate:0 0}}
+  @keyframes visual-accent {from {scale:0 1} to {scale:1 1}}
+  #main-content .visual-arrive {animation:visual-rise .62s cubic-bezier(.2,.73,.22,1) both !important}
+  #main-content :is(.editorial-feed__item,.focus-step,.compact-course-card).visual-arrive:nth-child(2) {animation-delay:90ms !important}
+  #main-content :is(.editorial-feed__item,.focus-step).visual-arrive:nth-child(3) {animation-delay:160ms !important}
+  #main-content .editorial-feed__item.visual-arrive:nth-child(4) {animation-delay:230ms !important}
+  #main-content #top .visual-intro .focus-title-line strong::after {animation:visual-accent .85s .2s ease both !important}
+  #main-content :is(.editorial-feed__row,.pf-card,.lecture-card,.instagram-card) img {
+    transition:scale .6s cubic-bezier(.22,.68,.2,1) !important;
+  }
+  #main-content :is(.editorial-feed__row,.pf-card,.lecture-card,.instagram-card):is(:hover,:focus-visible) img {scale:1.055}
+  #main-content :is(.compact-course-card,.focus-step,.focus-faq details) {transition:box-shadow .35s, border-color .35s !important}
+  #main-content #packages #course-voices .compact-course-card:is(:hover,:focus-within),
+  #main-content #flow .focus-step:hover,#main-content #faq details[open] {
+    box-shadow:0 14px 42px #0c49391a !important; border-color:#8bb5a6 !important;
+  }
+  #main-content #faq details[open] p {animation:visual-rise .35s ease both}
+  #main-content #visual-film a span {transition:translate .35s}
+  #main-content #visual-film a:hover span {translate:4px -4px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #main-content #top #hero-glass-art .visual-frames img {transition:none !important}
+  #main-content #visual-film.film-ready img {opacity:1}
+  #main-content #visual-film.film-ready .film-copy {display:none}
+  #main-content #visual-film.film-ready .film-info {display:block}
+  #main-content #visual-film.film-ready canvas {opacity:0}
+}

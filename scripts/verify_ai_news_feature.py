@@ -54,9 +54,30 @@ def verify_redirect(request, start, expected, allowed_targets):
     raise AssertionError("Redirect chain exceeded four hops")
 
 
+def verify_course_photos(home):
+    approved = {
+        "reel-course": "soft-salon.webp",
+        "ai-app-site": "soft-hero.webp",
+        "seven-day-courses": "soft-support.webp",
+    } if home.select_one("#visual-film") else {}
+    for img in home.select("img[src]"):
+        src = img["src"]
+        assert "/lesson-" not in src
+        if "/soft-" in src:
+            assert "compact-course-visual" in img.get("class", [])
+            assert img.parent.get("id") in approved
+            assert src == "/design-system/studio/images/" + approved.pop(img.parent["id"])
+    assert not approved, "Missing approved course photos"
+
+
 def verify_hero_order(hero):
-    # PR271 removes the orbit and toggle; lead, trust and actions are adjacent again.
-    assert hero.select_one('.focus-lead + .focus-trust + .focus-actions'), "Preserve lead, trust and actions order"
+    # PR299 groups the lead and trust list, immediately before the actions.
+    if hero.select_one('.visual-intro'):
+        assert len(hero.select('.visual-intro')) == 1
+        assert hero.select_one('.focus-hero-copy > .visual-intro + .focus-actions')
+        assert hero.select_one('.visual-intro > .focus-lead + .focus-trust:last-child')
+    else:
+        assert hero.select_one('.focus-lead + .focus-trust + .focus-actions'), "Preserve lead, trust and actions order"
     assert not hero.select('#motion-control, .home-orbit'), "Do not restore the removed hero orbit or motion control"
 
 
@@ -109,7 +130,7 @@ def verify(read, *, base=None):
     for card in home.select('.compact-course-card'):
         assert card.select_one('.editorial-course-lead .compact-course-meta strong')
         assert card.select_one(':scope > .studio-course-body .compact-course-tail')
-    assert not any('/soft-' in img.get('src', '') or '/lesson-' in img.get('src', '') for img in home.select('img'))
+    verify_course_photos(home)
     assert not home.select('a[href*="/blog/codex-update-log"]')
     assert not blog.select('a[href*="codex-update-log"]')
     assert "/blog/codex-update-log" not in sitemap

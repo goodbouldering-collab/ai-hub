@@ -51,6 +51,13 @@
   transform:none !important; object-fit:cover !important; object-position:65% center !important;
 }
 #main-content #top #hero-glass-art .visual-frames {z-index:2}
+#main-content #top #hero-glass-art .visual-frames img.tour-site {
+  box-sizing:border-box !important; object-fit:contain !important; object-position:center !important;
+  padding:20px 4% 56px 24% !important; background:var(--night);
+}
+@media(max-width:820px) {
+  #main-content #top #hero-glass-art .visual-frames img.tour-site {padding:0 !important;object-position:top center !important}
+}
 #main-content #top #hero-glass-art .visual-frames img {
   opacity:0 !important; object-position:58% center !important; transition:opacity .8s ease !important;
 }
@@ -58,6 +65,13 @@
 #main-content #top .tour-stage::after {
   content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   background:linear-gradient(90deg,var(--night) 35%,rgba(8,62,57,.95) 41%,rgba(8,62,57,.62) 49%,transparent 66%);
+}
+@media(min-width:821px) {
+  #main-content #top .tour-stage:has(.tour-site.visual-current)::after {opacity:0}
+  #main-content #top .tour-stage::after {transition:opacity .65s ease}
+}
+@media(prefers-reduced-motion:reduce) {
+  #main-content #top .tour-stage::after {transition:none}
 }
 #main-content #top .tour-pages {
   display:grid; position:relative; z-index:2; min-height:clamp(420px,37vw,516px);

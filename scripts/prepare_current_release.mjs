@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { applyArchiveHeader } from './archive-menu.mjs';
-import { applyVisualHome } from './home-visual.mjs';
+import { applyVisualHome, featureWork } from './home-visual.mjs';
 import { applyHomeOrbit } from './home-orbit.mjs';
 import { applyHomeSolopreneur } from './home-solopreneur.mjs';
 import { createHash } from 'node:crypto';
@@ -241,8 +241,23 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
         const file = path.join(generated, 'index.html');
         const read = async name => (await fs.readFile(path.join(source, 'deployment/home-refresh', name), 'utf8'))
           .replaceAll('\r\n', '\n');
-        await fs.writeFile(file, applyVisualHome(await fs.readFile(file, 'utf8'),
-          await read('visual.css'), await read('visual.js')));
+        let html = await fs.readFile(file, 'utf8');
+        let featured;
+        if (contract.featuredPortfolio) {
+          const slug = contract.featuredPortfolio;
+          const { stdout } = await run(pythonExecutable(), ['-c', `
+import json, sys, yaml
+with open(sys.argv[1], encoding='utf-8') as source:
+    [item] = [i for i in yaml.safe_load(source)['portfolio'] if i.get('slug') == sys.argv[2]]
+print(json.dumps(item))
+`, path.join(source, 'config/portfolio.yaml'), slug], { cwd: source });
+          const item = JSON.parse(stdout);
+          html = featureWork(html, item);
+          const digest = contract.assets[item.thumbnail.slice(1)];
+          featured = item.thumbnail + '?slide=' + digest.slice(0, 12);
+        }
+        await fs.writeFile(file, applyVisualHome(html,
+          await read('visual.css'), await read('visual.js'), featured));
       }
       // The picture player is shared by the public pages. Preserve article bytes
       // and include the separate kids landing page in the same release snapshot.

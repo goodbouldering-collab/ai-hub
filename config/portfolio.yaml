@@ -4,6 +4,21 @@
 # status: live の項目だけが公開トップ「すべての実績」に表示される。
 
 portfolio:
+- name: トラストゴルフラボ彦根
+  slug: trust-golf-lab-hikone
+  url: https://trustgolflab.com
+  aliases:
+  - https://trust-golf-lab-hikone.goodbouldering.chatgpt.site
+  status: live
+  category: スポーツ施設
+  tech:
+  - Next.js
+  - Cloudflare Workers
+  - D1
+  summary: 南彦根のインドアゴルフ練習場。ショット室2室とパット室の設備、練習方法、料金、体験の流れを紹介
+  since: 2026-07
+  thumbnail: /img/portfolio/trust-golf-lab-hikone.jpg
+  source: site-published-hook
 - name: みんなのWA 異業種交流会
   slug: minanowa
   url: https://minnanowa.net
@@ -174,8 +189,9 @@ portfolio:
   source_project: trusthikone
 - name: AIclimb（AI相談）彦根 AIエージェント導入
   slug: ai-hub
-  url: https://aiclimb.aiclimb.workers.dev
+  url: https://aisoudan.net
   aliases:
+  - https://aiclimb.aiclimb.workers.dev
   - https://ai-hub-red-tau.vercel.app
   status: live
   category: AI相談・講習
@@ -436,19 +452,6 @@ portfolio:
   source: vercel
   source_id: prj_qChatogWSLwrW7uB6V0xuARXdPSS
   source_project: ambassador
-- name: TRUST GOLF LAB HIKONE
-  slug: trust-golf-lab-hikone
-  url: https://trust-golf-lab-hikone.goodbouldering.chatgpt.site
-  status: live
-  category: 企業サイト
-  tech:
-  - Next.js
-  - Codex Sites
-  - D1
-  summary: 彦根で計画する24時間会員制データゴルフクラブの施設構想と利用案内を公開サイトとして見える化
-  since: 2026-07
-  thumbnail: /img/portfolio/trust-golf-lab-hikone.jpg
-  source: site-published-hook
 - name: 株式会社アド・寿
   slug: ad-kotobuki-hikone
   url: https://ad-kotobuki-hikone.goodbouldering.chatgpt.site

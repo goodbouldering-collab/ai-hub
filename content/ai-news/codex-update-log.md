@@ -1,11 +1,11 @@
 ---
 title: "AIニュースとコーデックス新情報"
 date: "2026-08-21"
-date_modified: "2026-12-19"
+date_modified: "2026-12-24"
 content_series: codex-update-log
 source_period: "December 14, 2026"
-source_fingerprint: "724611b04195ba805ae6a242799b16bbb26ee73422e6e543db6a570fbcb80de5"
-source_release_tag: "rust-v0.179.0"
+source_fingerprint: "df0f7f6efbfc5a441dbcb992ff98911b775d0ab35f7787f3d767ac66a7e99c1c"
+source_release_tag: "rust-v0.180.0"
 image: "/img/blog-codex-update-log-hero-20260830.png"
 image_alt: "巨大な水晶のAI脳を、10個の光るニュースホールドで登り、紙のヤギが見守る和紙の風景"
 hero_image: false
@@ -18,10 +18,10 @@ action: "使えそうな機能を1つ試す"
 ---
 
 <!-- CODEX_UPDATE_CURRENT:BEGIN -->
-<!-- source-fingerprint: 724611b04195ba805ae6a242799b16bbb26ee73422e6e543db6a570fbcb80de5 -->
+<!-- source-fingerprint: df0f7f6efbfc5a441dbcb992ff98911b775d0ab35f7787f3d767ac66a7e99c1c -->
 <section class="codex-update-guide" aria-labelledby="codex-update-guide-title">
 <h2 id="codex-update-guide-title">Codex新機能と活用例</h2>
-<p class="codex-update-guide__date">更新日：<time datetime="2026-12-19">2026年12月19日</time></p>
+<p class="codex-update-guide__date">更新日：<time datetime="2026-12-24">2026年12月24日</time></p>
 </section>
 
 
@@ -30,12 +30,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">1</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-1-title" class="codex-feature-title"><span class="visually-hidden">1. </span>入力中の文章を残して会話を広く表示</h2>
+<h2 id="codex-feature-1-title" class="codex-feature-title"><span class="visually-hidden">1. </span>作業の途中で別の会話を開く</h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">Codex CLI 0.179.0では、Ctrl+Xを押してから英字のoを押すと、下書きを残したまま左右のサイドバーを隠せます。たとえば、小さなノートパソコンで学校のお知らせを直すときは、書きかけの修正依頼を残し、元の文章を広い画面で読み返せます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">Codex CLI 0.179.0の会話画面で使えます。</p>
-<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.179.0" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">Codex CLI 0.180.0では、回答を待つ間に新しい会話を始めたり、前の会話を再開したりできます。たとえば、店舗のサイトでリンクの点検を頼んだ後、結果を待つ間に、年末の営業案内を書いていた会話を名前で開き、続きを相談できます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">作業中に設定画面を開くこともできます。</p>
+<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 <section class="codex-feature-card update-card" data-update-kind="codex" data-update-index="2" aria-labelledby="codex-feature-2-title">
@@ -43,12 +43,12 @@ action: "使えそうな機能を1つ試す"
 <span class="update-card__rank" aria-hidden="true">2</span>
 <div class="update-card__heading">
 <p class="update-card__eyebrow">CODEX</p>
-<h2 id="codex-feature-2-title" class="codex-feature-title"><span class="visually-hidden">2. </span>続きから取り組みたい作業を一覧に固定</h2>
+<h2 id="codex-feature-2-title" class="codex-feature-title"><span class="visually-hidden">2. </span>時間のかかる処理の進み具合を確認</h2>
 </div></header>
 <div class="update-card__body">
-<p class="update-card__summary">エージェントの一覧で、クラウド上の作業をピン留めできるようになりました。たとえば、お店の予約ページと商品一覧を並行して直すなら、先に公開したい予約ページの作業を固定しておくと、翌朝すぐに見つけられます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
-<p class="update-card__context">共有欄を使えない場合は、利用中の端末にピン留めできます。</p>
-<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.179.0" target="_blank" rel="noopener">公式情報</a></p>
+<p class="update-card__summary">Codexが外部ツールと連携する仕組み「MCP」で、時間のかかる処理を完了まで追い、途中の様子を表示できるようになりました。たとえば、学校の資料を外部ツールでまとめて変換するとき、処理がどこまで進んだかを見て、変換後の資料をいつ確認するか決められます。この機能の提供内容がOpenAI公式情報に掲載されていることを確認できます。</p>
+<p class="update-card__context">Codex CLIの対話画面と、コマンドで処理を実行する場合に対応しています。</p>
+<p class="update-card__source"><a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0" target="_blank" rel="noopener">公式情報</a></p>
 </div></section>
 
 ## 公式情報
@@ -60,6 +60,11 @@ action: "使えそうな機能を1つ試す"
 ## 過去のアップデート要約
 
 <!-- CODEX_UPDATE_ARCHIVE:BEGIN -->
+<!-- source-fingerprint: 724611b04195ba805ae6a242799b16bbb26ee73422e6e543db6a570fbcb80de5 -->
+### CLI 0.179.0で会話を広く表示し、作業を一覧に固定
+
+下書きを残して左右のサイドバーを隠す方法と、クラウド上の作業を一覧にピン留めする機能を紹介しました。
+
 <!-- source-fingerprint: d47787f6d13e14c1d3e0376ae1802430b21eb4693a8d39c88195563547f9ec9e -->
 ### CLI 0.178.0でのモデルの切り替えと利用額の確認
 

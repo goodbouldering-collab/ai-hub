@@ -98,12 +98,12 @@ function tour(heading, advantage, photo, featured) {
     <div class="tour-stage">
       ${photo.replace('<figcaption>', '<div class="visual-frames" aria-hidden="true">'+frames+'</div><figcaption>')}
       <div class="tour-pages">${slides}</div>
-      <div class="visual-nav" hidden role="group" aria-label="スライドの操作">
-        <span class="visual-count" aria-hidden="true">01 / ${String(topics.length).padStart(2,'0')}</span>
-        <button type="button" aria-label="前のスライド"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" aria-label="自動再生を一時停止"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg></button>
-        <button type="button" aria-label="次のスライド"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
+    </div>
+    <div class="visual-nav" hidden role="group" aria-label="スライドの操作">
+      <span class="visual-count" aria-hidden="true">01 / ${String(topics.length).padStart(2,'0')}</span>
+      <button type="button" aria-label="前のスライド"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" aria-label="自動再生を一時停止"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg></button>
+      <button type="button" aria-label="次のスライド"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="tour-choices" hidden role="group" aria-label="見たいスライドを選ぶ">${choices}</div>
     <span class="tour-status" role="status" aria-atomic="true"></span>

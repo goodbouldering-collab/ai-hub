@@ -246,45 +246,55 @@
 
   function position(item, top, height, viewport) {
     const progress = clamp((viewport - top) / (viewport + height));
-    const enter = smooth(clamp(1 - progress / .46));
-    const leave = smooth(clamp((progress - .55) / .45));
     const kind = item.kind;
     if (item.el.dataset.scrollPicture !== kind) item.el.dataset.scrollPicture = kind;
     if (kind === 'detail') {
-      set(item, 'background-position-y', (32 + 36 * progress).toFixed(2) + '%');
+      set(item, 'background-position-y', (12 + 76 * smooth(progress)).toFixed(2) + '%');
       return;
     }
-    if (kind === 'scene') {
-      // Move only the crop, keeping the image bounds clear of price and booking controls.
-      set(item, 'object-position', '50% ' + (12 + 58 * smooth(progress)).toFixed(2) + '%');
-    }
 
-    let scale, shift, tilt = 0;
+    // Reach the full composition early enough to read. On leaving, move in
+    // the opposite direction. Both values are zero in the reading zone.
+    const enter = smooth(clamp((.47 - progress) / .33));
+    const leave = smooth(clamp((progress - .54) / .30));
+    let scale, shift, across = 0, tilt = 0;
     if (kind === 'hero') {
-      const zoom = smooth(clamp((.24 * viewport - top) / (.24 * viewport + height)));
-      scale = 1 + .20 * zoom;
-      shift = .083 * height * zoom;
-    } else if (kind === 'thumbnail') {
-      // Cancel the old scale transition so the crop follows the scroll instantly.
+      // The hero starts above the fold. Use the first part of the scroll
+      // so the camera actually moves while the photograph is still visible.
+      const zoom = smooth(clamp(scrollY / Math.min(295, height * .94)));
+      scale = 1 + .43 * zoom;
+      shift = .17 * height * zoom;
+      across = -5 * zoom;
+    } else if (kind === 'scene' || kind === 'thumbnail') {
+      const scene = kind === 'scene';
       set(item, 'transition-property', 'filter, transform');
-      const travel = smooth(progress);
-      scale = 1.17 - .15 * travel;
-      shift = -.065 * height * (1 - travel);
+      scale = 1 + (scene ? .46 : .34) * enter + (scene ? .32 : .23) * leave;
+      shift = height * (.16 * enter - .09 * leave) * (scene ? 1 : .78);
+      across = 6 * (leave - enter);
+      if (scene) {
+        set(item, 'object-position', '50% ' + (37 - 28 * enter + 44 * leave).toFixed(2) + '%');
+        // Keep the four edges stationary even though the photograph travels.
+        // The image is also the grid item, so no extra wrappers are needed.
+        const inset = 50 * (scale - 1);
+        const crop = [inset - 100 * shift / height, inset + across,
+          inset + 100 * shift / height, inset - across];
+        const radius = item.el.classList.contains('visual-faq') ? ' round ' + (22 / scale).toFixed(2) + 'px' : '';
+        set(item, 'clip-path', 'inset(' + crop.map(v => (v / scale).toFixed(3) + '%').join(' ') + radius + ')');
+      }
     } else {
-      // The whole print stays in frame. At reading height it is flat, full size
-      // and stationary, including portrait and landscape screens with fine text.
-      const subtle = kind === 'inset';
-      const amount = (subtle ? .065 : .145) * enter + (subtle ? .035 : .085) * leave;
-      scale = 1 - amount;
-      shift = Math.min(height, 680) * (enter - leave) * (subtle ? .026 : .056);
-      if (!subtle) tilt = 12 * enter - 7 * leave;
+      const badge = kind === 'inset';
+      // Tilt a print into place without ever enlarging text beyond its frame.
+      scale = 1 - (badge ? .17 : .32) * enter - (badge ? .10 : .22) * leave;
+      shift = Math.min(height, 640) * (enter * .14 - leave * .09) * (badge ? .4 : 1);
+      if (!badge) {
+        across = 7 * (leave - enter);
+        tilt = 19 * enter - 12 * leave;
+      }
     }
     item.shift = Math.round(shift * 10) / 10;
-    set(item, 'translate', '0px ' + item.shift + 'px');
+    set(item, 'translate', Number(across.toFixed(3)) + '% ' + item.shift + 'px');
     set(item, 'scale', String(Number(scale.toFixed(4))));
-    if (kind !== 'inset' && kind !== 'thumbnail' && kind !== 'hero') {
-      set(item, 'rotate', 'x ' + Number(tilt.toFixed(2)) + 'deg');
-    }
+    if (kind === 'print' || kind === 'portrait') set(item, 'rotate', 'x ' + Number(tilt.toFixed(2)) + 'deg');
   }
 
   function draw() {

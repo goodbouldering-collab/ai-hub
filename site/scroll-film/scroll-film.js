@@ -44,6 +44,10 @@ h1 b{color:var(--accent)}
 .caption{font-size:clamp(14px,1.14vw,20px);font-weight:550;line-height:1.85;margin:0}
 .picture{position:relative;justify-self:center;width:min(100%,70vh);width:min(100%,70svh);aspect-ratio:1;max-height:100%}
 video,canvas,.fallback{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;display:block;mask-image:linear-gradient(transparent,#000 5% 95%,transparent),linear-gradient(90deg,transparent,#000 5% 95%,transparent);mask-composite:intersect}
+@media screen and (prefers-reduced-motion:no-preference){
+  .picture{overflow:clip}
+  .picture :is(canvas,video,.fallback){scale:var(--print-zoom,1)}
+}
 canvas{pointer-events:none}video:has(~canvas:not([hidden])){opacity:0}
 .fallback{object-fit:contain}
 .frame{position:absolute;inset:5% 2%;pointer-events:none}
@@ -291,6 +295,12 @@ h2{margin:.36em 0 .25em;font-size:clamp(28px,3.4vw,52px);line-height:1.45;letter
     }
     function render(value){
       progress=clamp(value);
+      // A close-up as the print clears the camera. Scale the drawn frame,
+      // keeping the element used for scroll measurements and input stationary.
+      if(camera){
+        const finish=clamp((progress-.73)/.27);
+        picture.style.setProperty('--print-zoom', (1+.19*finish*finish*(3-2*finish)).toFixed(4));
+      }
       if(!inline){
         const i=camera&&chapters.length===4?(progress<.33?0:progress<.49?1:progress<.86?2:3):Math.min(chapters.length-1,Math.floor(progress*chapters.length));
         if(i!==active){

@@ -30,3 +30,130 @@ body.studio-editorial .ux-admin-home{max-width:1120px!important;margin:0 auto!im
 @media(prefers-reduced-motion:reduce){.ux-task-card{transition:none}.ux-task-card:hover{transform:none}}
 
 [data-ux-admin-hub][hidden],.ux-original-admin[hidden]{display:none!important}
+
+
+/* The paper illustrations carry the accent colours. Keep long-form text calm. */
+body.studio-editorial:not(.studio-admin, .studio-login, .admin-page) {
+  --reading-ink: #133b38;
+  --reading-text: #294744;
+  --reading-accent: #006b63;
+  --reading-rule: #d4e4dd;
+}
+body.studio-editorial:not(.studio-admin, .studio-login, .admin-page, .studio-home) {
+  background: #f5f8f5 !important;
+  color: var(--reading-text) !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page) :is(.site-header, #site-header) {
+  background: #fff !important;
+  border-bottom: 1px solid var(--reading-rule) !important;
+  box-shadow: none !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page) :is(.site-header, #site-header) :is(.wordmark,.word-ai,.site-logo-context) {
+  color: var(--reading-accent) !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page) :is(.site-header, #site-header) :is(.mobile-toggle,.ux-launcher):not(:hover) {
+  color: var(--reading-accent) !important;
+  border: 1px solid #b8d2ca !important;
+  background: white !important;
+  box-shadow: none !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page) :is(.site-header, #site-header) .mobile-toggle:not(:hover) {
+  background: var(--reading-accent) !important;
+  border-color: transparent !important;
+  color: white !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) > .container {
+  --read-gap: clamp(18px, 3vw, 38px);
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container :is(main>header h1, header:not(.site-header)>h1, .content-wrap>h2, .content-wrap>h3) {
+  color: var(--reading-ink) !important;
+  text-wrap: pretty;
+  line-height: 1.5 !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container main:has(.content-wrap) > header h1,
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container main:has(.lecture-cover) > header h1 {
+  font-size: clamp(24px, 3vw, 42px) !important;
+  letter-spacing: -.025em !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container .content-wrap {
+  border-color: var(--reading-rule) !important;
+  box-shadow: none !important;
+  background: #fff !important;
+  line-height: 1.95 !important;
+  overflow-wrap: anywhere;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container .content-wrap > :is(p,ul,ol),
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container .content-wrap > section > :is(p,ul,ol) {
+  color: var(--reading-text) !important;
+  line-height: 1.95 !important;
+  font-size: clamp(16px,1.25vw,18px) !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container .content-wrap :is(p,li) > a:not([class]) {
+  color: var(--reading-accent) !important;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container .content-wrap :is(figure,.content-toc),
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container main figure img {
+  box-shadow: none !important;
+  border-color: var(--reading-rule) !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container main figure {
+  margin-block: clamp(22px,3.5vw,42px) !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container .content-wrap > h2,
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) #main-content .content-wrap > div > section > h2 {
+  color:var(--reading-ink) !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  line-height:1.55 !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin-block: 2em .85em !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container .content-wrap > h2::before,
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) #main-content .content-wrap > div > section > h2::before {
+  display: block !important;
+  content: "" !important;
+  position: static !important;
+  width: 38px !important;
+  height: 4px !important;
+  background: #e49a45 !important;
+  border-radius: 1px !important;
+  margin-bottom: .55em !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container :is(.editorial-feed__title,.tr-card-title,.lecture-card-title) {
+  color: var(--reading-ink) !important;
+  line-height: 1.55 !important;
+}
+
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container > header:not(.site-header):has(>h1:only-child) {
+  padding:var(--read-gap) 0 0 !important;
+  margin:0 auto var(--read-gap) !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container #main-content:has(.content-wrap) > header {
+  margin-top:var(--read-gap) !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container .content-wrap .content-toc {
+  background:#edf6f0 !important;
+  border:1px solid var(--reading-rule) !important;
+  border-radius:14px !important;
+  box-shadow:none !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container .content-wrap :is(.content-toc,blockquote) li,
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container .content-wrap > :is(ul,ol) > li {
+  color:var(--reading-text) !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container .content-wrap blockquote {
+  color:#294740 !important;
+  background:#f7f8f3 !important;
+  border:0 !important;
+  border-left:4px solid #79afa1 !important;
+  border-radius:0 10px 10px 0 !important;
+  box-shadow:none !important;
+}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container .content-wrap .article-hero:first-child {margin-top:0 !important}
+body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container :is(.back-to-top,.blog-badge) {background:#006b63 !important; color:white !important}

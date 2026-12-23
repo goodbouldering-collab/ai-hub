@@ -26,9 +26,9 @@ const topics = [
     head: '見積もりも、予約も。', accent: 'サイトから受け付ける。',
     text: 'お客様からよくある問い合わせや、毎回の見積もり。ホームページに、あなたの仕事に合うAI機能を組み込みます。',
     action: 'AIアプリの活用例を見る', href: '/ai-app-site/' },
-  { name: '制作実績', label: '実際に使われているサイト', image: 'soft-site',
-    head: 'お店の集客から、', accent: '地域の交流会まで。',
-    text: '店舗、ネットショップ、イベント。実際のサイトを開いて、訪れた人が予約や申し込みに進む流れを見てみましょう。',
+  { name: '制作実績', label: '制作実績　／　トラストゴルフラボ彦根', image: 'soft-site', portfolio: true,
+    head: '行く前にわかる、', accent: '自分に合う練習室。',
+    text: '飛距離を測りたい？　パットを磨きたい？　南彦根のゴルフ練習場のサイトでは、3室の設備と料金を見比べられます。',
     action: '制作実績を見る', href: '#all-works' },
   { name: 'ブログ', label: '仕事に生かせるAIの実例', image: 'human-build',
     head: 'AIで何ができる？', accent: '実例からヒントを。',
@@ -48,7 +48,36 @@ const topics = [
     action: 'よくある質問を読む', href: '#faq' },
 ];
 
-function tour(heading, advantage, photo) {
+// Retain the published carousel, including every other card and its order.
+// The shot URL identifies the work even after a domain or display name change.
+export function featureWork(html, item) {
+  const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;').replaceAll("'", '&#39;').replaceAll('"', '&quot;');
+  const url = new URL(item.url);
+  if (url.protocol !== 'https:' || item.status !== 'live' ||
+      !/^[a-z0-9-]+$/.test(item.slug) || item.thumbnail !== '/img/portfolio/' + item.slug + '.jpg') {
+    throw Error('Invalid featured work');
+  }
+  const cards = html.match(/<a class=['"]pf-card['"][^>]*>[\s\S]*?<\/a>/g) || [];
+  const matches = cards.filter(card => card.includes(item.thumbnail));
+  const gallery = /<div\b[^>]*\bid=['"]works-carousel['"][^>]*>/;
+  if (matches.length !== 1 || !gallery.test(html) ||
+      cards.some(c => c !== matches[0] && c.includes(item.url))) {
+    throw Error('Expected one featured work in the portfolio');
+  }
+  const shot = matches[0].match(/<img\b[^>]*>/)?.[0];
+  if (!shot || !shot.includes(item.thumbnail)) throw Error('Missing portfolio picture');
+  const name = escape(item.name);
+  const img = shot.replace(/alt=(['"])[^'"]*\1/, "alt='" + name + "のサイト画面'");
+  const tags = item.tech.map(t => "<span class='pf-chip'>" + escape(t) + '</span>').join('');
+  const card = "<a class='pf-card' href='" + escape(item.url) + "' target='_blank' rel='noopener'>" +
+    "<span class='pf-thumb is-site-shot'>" + img + "</span><div class='pf-title'>" + name +
+    "</div><div class='pf-host'>" + escape(url.hostname) + "</div><div class='pf-meta'>" +
+    "<span class='pf-chip cat'>" + escape(item.category) + '</span>' + tags + '</div></a>';
+  return html.replace(matches[0], '').replace(gallery, opening => opening + card);
+}
+
+function tour(heading, advantage, photo, featured) {
   const slides = topics.map(({name, label, head, accent, text, action, href}, index) => {
     const title = index === 0 ? heading + advantage :
       `<h2 class="tour-title">${head}<span>${accent}</span></h2>`;
@@ -59,7 +88,9 @@ function tour(heading, advantage, photo) {
       <a class="tour-link" href="${href}">${action}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </div>`;
   }).join('');
-  const frames = topics.slice(1).map(t =>
+  const frames = topics.slice(1).map(t => t.portfolio && featured
+    ? `<img class="tour-site" width="1280" height="720" decoding="async" data-src="${featured}" alt="">`
+    :
     `<img width="960" height="640" decoding="async" data-src="${images}${t.image}.webp" alt="">`).join('');
   const choices = topics.map((t,i) =>
     `<button type="button" aria-label="${t.name}" aria-pressed="${!i}">${t.short ? `<span>${t.name}</span><span>${t.short}</span>` : t.name}</button>`).join('');
@@ -79,7 +110,7 @@ function tour(heading, advantage, photo) {
   </div><!-- tour:end -->`;
 }
 
-function applyTour(html) {
+function applyTour(html, featured) {
   // Rebuild from the approved heading and responsive hero picture on every
   // release, even when the daily snapshot already contains a previous player.
   const intro = /<div class="visual-intro">([\s\S]*?)(?=<p class=['"]focus-lead['"]>|<\/div><div class=['"]focus-actions['"]>)/;
@@ -91,7 +122,7 @@ function applyTour(html) {
   const figure = (old || html).match(picture)?.[0];
   if (!heading || !figure) throw Error('Missing hero heading or artwork');
   const photo = figure.replace(/\s*<div class="visual-frames"[\s\S]*?(?=<figcaption>)/, '');
-  const player = tour(heading, advantage, photo);
+  const player = tour(heading, advantage, photo, featured);
   if (old) return html.replace(old, () => player);
   html = html.replace(figure, '').replace(/<!-- glass-hero:20261012 -->\s*<!-- \/glass-hero:20261012 -->/, '');
   html = html.replace(intro, () => '<div class="visual-intro">' + player);
@@ -120,7 +151,7 @@ const film = `<section class="focus-block" id="visual-film" aria-label="写真�
 </section>`;
 const filmScript = '<script id="visual-film-player" defer src="/scroll-film/scroll-film.js?v=20261223"></script>';
 
-export function applyVisualHome(html, css, js) {
+export function applyVisualHome(html, css, js, featured) {
   if (!html.includes('id="visual-film"')) {
     html = html.replace(/(<div class=['"]focus-hero-copy['"]>)([\s\S]*?)(<div class=['"]focus-actions['"]>)/,
       '$1<div class="visual-intro">$2</div>$3');
@@ -138,7 +169,7 @@ export function applyVisualHome(html, css, js) {
     });
     if (index !== coursePhotos.length) throw Error('Review course photographs after a course menu change');
   }
-  html = applyTour(html);
+  html = applyTour(html, featured);
   // A daily baseline may already contain the earlier read-only preview.
   const section = /<section\b[^>]*\bid="visual-film"[^>]*>[\s\S]*?<\/section>/g;
   if (html.match(section)?.length !== 1) throw Error('Expected one scroll film');

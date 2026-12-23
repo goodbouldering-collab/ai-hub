@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { applyVisualHome } from '../scripts/home-visual.mjs';
+import { applyVisualHome, featureWork } from '../scripts/home-visual.mjs';
 
 const read = file => readFileSync(new URL('../deployment/home-refresh/' + file, import.meta.url), 'utf8');
 const render = html => applyVisualHome(html, read('visual.css'), read('visual.js'));
@@ -71,4 +71,34 @@ test('upgrade an older published gallery without losing the lead, diagnoses or s
   assert.equal(html.match(/id="official-social"/g).length, 1);
   assert.ok(html.indexOf('id="official-social"') > html.indexOf('class="tour-link"'));
   assert.ok(html.includes('<p class="focus-lead">紹介</p><ul class="focus-trust"></ul></div><div class="focus-actions">'));
+});
+
+test('featured portfolio follows its slug after a domain move and preserves the other sites', () => {
+  const old = "<a class='pf-card' href='https://old.example'><img src='/img/portfolio/lab.jpg?v=abcdef' alt='Old site'></a>";
+  const other = "<a class='pf-card' href='https://other.example'>Other</a>";
+  const section = "<div id='works-carousel'>" + other + old + '</div>';
+  const item = {name: 'Golf & Lab', url: 'https://golf.example', status: 'live', slug: 'lab',
+    category: 'スポーツ施設', tech: ['Next.js', 'D1'], thumbnail: '/img/portfolio/lab.jpg'};
+  const updated = featureWork(section, item);
+  assert.equal(featureWork(updated, item), updated);
+  assert.ok(updated.startsWith("<div id='works-carousel'><a class='pf-card' href='https://golf.example'"));
+  assert.ok(updated.endsWith(other + '</div>'));
+  assert.ok(updated.includes('Golf &amp; Labのサイト画面'));
+  assert.ok(updated.includes('/img/portfolio/lab.jpg?v=abcdef'));
+  assert.ok(!updated.includes('old.example'));
+  for (const broken of [section.replace(old, ''), section + old, section.replace('other.example', 'golf.example')]) {
+    assert.throws(() => featureWork(broken, item), /Expected one/);
+  }
+  assert.throws(() => featureWork(section, {...item, status: 'hidden'}), /Invalid/);
+  assert.throws(() => featureWork(section, {...item, url: 'http://golf.example'}), /Invalid/);
+});
+
+test('the fourth slide displays the selected screenshot and leads to the full portfolio', () => {
+  const shot = '/img/portfolio/trust-golf-lab-hikone.jpg?slide=abcdef';
+  const build = source => applyVisualHome(source, read('visual.css'), read('visual.js'), shot);
+  const html = build(fixture);
+  assert.equal(build(html), html);
+  assert.equal(html.split(shot).length, 2);
+  assert.match(html, /トラストゴルフラボ彦根[\s\S]*?href="#all-works"/);
+  assert.equal(html.match(/class="tour-slide"/g).length, 8);
 });

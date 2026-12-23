@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T11:11:16.867Z",
+  "generated_at": "2026-12-23T12:09:26.308Z",
   "viewport": {
     "width": 1280,
     "height": 720
@@ -326,12 +326,12 @@
       "status": "captured"
     },
     "trust-golf-lab-hikone": {
-      "name": "TRUST GOLF LAB HIKONE",
-      "url": "https://trust-golf-lab-hikone.goodbouldering.chatgpt.site",
+      "name": "トラストゴルフラボ彦根",
+      "url": "https://trustgolflab.com",
       "path": "/img/portfolio/trust-golf-lab-hikone.jpg",
-      "captured_at": "2026-11-27T05:52:17.659837+00:00",
-      "sha256": "5e8305f63f0dbf4fae9b5e6c067b145abdc8b22c205243ee82339c1ad7831e76",
-      "bytes": 83052,
+      "captured_at": "2026-12-23T12:09:26.308Z",
+      "sha256": "091da3d40e341284b123ae8f90e75d14b15db2bcf488429b1ce97f46e9d10433",
+      "bytes": 127516,
       "width": 1280,
       "height": 720,
       "status": "captured"

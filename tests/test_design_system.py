@@ -21,7 +21,9 @@ class DesignSystemBuildTests(unittest.TestCase):
 
         self.assertLess(token_index, inline_style_index)
         self.assertIn("<main", html)
-        self.assertIn("迷ったら60秒診断をはじめる", html)
+        self.assertIn("どの講習を選べばいい？", html)
+        self.assertIn('aria-controls="diagnoseModal"', html)
+        self.assertRegex(html, r"""id=["']diagnoseModal["']""")
 
     def test_static_build_packages_the_design_reference_and_tokens(self):
         original_dist = build_site.DIST

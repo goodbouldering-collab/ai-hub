@@ -195,3 +195,140 @@
     reveal.forEach(element => { element.dataset.studioVisible = 'true'; });
   });
 })();
+
+// The reusable camera owns its own timeline. Other photographs use their position
+// in the page, so the reader can rewind by scrolling up without extra video files.
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const body = document.body;
+  if (!body.matches('.studio-theme, [data-photo-scroll]') ||
+      body.matches('.studio-admin, .admin-page, .studio-login') ||
+      /^\/(admin|ops|api)(\/|$)/.test(location.pathname)) return;
+
+  const groups = [
+    ['hero', '#hero-glass-art .hero-glass-surface, #hero-glass-art .visual-frames'],
+    ['scene', '#packages .compact-course-visual:not(#voice-memo-course img), #faq .visual-faq'],
+    ['detail', '#contact.focus-contact'],
+    ['thumbnail', '.editorial-feed__media img, .pf-thumb img, .lecture-card-media img, .tr-card-media img, .instagram-card img'],
+    ['portrait', '.speaker-art > img, #speaker .speaker-painting'],
+    ['print', 'main figure > img, .content-wrap figure > img, .hero-image > .page-paper-art, #voice-memo-course .compact-course-visual, .focus-step-visual, .course-venue-common > img'],
+    ['inset', '.container .thumb:not(.placeholder), .update-card__rank, .daily-ai-news__rank, .app-site-screen, .app-solution-outcome']
+  ];
+  const pictures = new Map();
+  for (const [kind, selector] of groups) {
+    for (const el of document.querySelectorAll(selector)) {
+      if (pictures.has(el) || el.closest('scroll-film, #visual-film, dialog, form, [hidden], [aria-hidden="true"]:not(.visual-frames, .update-card__rank, .daily-ai-news__rank)')) continue;
+      pictures.set(el, { el, kind, shift: 0, original: new Map() });
+    }
+  }
+  if (!pictures.size) return;
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const printing = matchMedia('print');
+  const active = new Set();
+  const clamp = t => Math.min(1, Math.max(0, t));
+  const smooth = t => t * t * (3 - 2 * t);
+  let raf = 0;
+  function set(item, key, value) {
+    const style = item.el.style;
+    if (!item.original.has(key)) item.original.set(key, [style.getPropertyValue(key), style.getPropertyPriority(key)]);
+    if (style.getPropertyValue(key) !== value) style.setProperty(key, value, 'important');
+  }
+  function reset(item) {
+    for (const [key, [value, priority]] of item.original) {
+      if (value) item.el.style.setProperty(key, value, priority);
+      else item.el.style.removeProperty(key);
+    }
+    item.original.clear();
+    item.shift = 0;
+    item.el.removeAttribute('data-scroll-picture');
+  }
+
+  function position(item, top, height, viewport) {
+    const progress = clamp((viewport - top) / (viewport + height));
+    const enter = smooth(clamp(1 - progress / .46));
+    const leave = smooth(clamp((progress - .55) / .45));
+    const kind = item.kind;
+    if (item.el.dataset.scrollPicture !== kind) item.el.dataset.scrollPicture = kind;
+    if (kind === 'detail') {
+      set(item, 'background-position-y', (32 + 36 * progress).toFixed(2) + '%');
+      return;
+    }
+    if (kind === 'scene') {
+      // Move only the crop, keeping the image bounds clear of price and booking controls.
+      set(item, 'object-position', '50% ' + (12 + 58 * smooth(progress)).toFixed(2) + '%');
+    }
+
+    let scale, shift, tilt = 0;
+    if (kind === 'hero') {
+      const zoom = smooth(clamp((.24 * viewport - top) / (.24 * viewport + height)));
+      scale = 1 + .20 * zoom;
+      shift = .083 * height * zoom;
+    } else if (kind === 'thumbnail') {
+      // Cancel the old scale transition so the crop follows the scroll instantly.
+      set(item, 'transition-property', 'filter, transform');
+      const travel = smooth(progress);
+      scale = 1.17 - .15 * travel;
+      shift = -.065 * height * (1 - travel);
+    } else {
+      // The whole print stays in frame. At reading height it is flat, full size
+      // and stationary, including portrait and landscape screens with fine text.
+      const subtle = kind === 'inset';
+      const amount = (subtle ? .065 : .145) * enter + (subtle ? .035 : .085) * leave;
+      scale = 1 - amount;
+      shift = Math.min(height, 680) * (enter - leave) * (subtle ? .026 : .056);
+      if (!subtle) tilt = 12 * enter - 7 * leave;
+    }
+    item.shift = Math.round(shift * 10) / 10;
+    set(item, 'translate', '0px ' + item.shift + 'px');
+    set(item, 'scale', String(Number(scale.toFixed(4))));
+    if (kind !== 'inset' && kind !== 'thumbnail' && kind !== 'hero') {
+      set(item, 'rotate', 'x ' + Number(tilt.toFixed(2)) + 'deg');
+    }
+  }
+
+  function draw() {
+    raf = 0;
+    if (reduce.matches || printing.matches || document.hidden) return;
+    const viewport = document.documentElement.clientHeight;
+    // Read before writing. Remove our previous shift to keep a given scroll
+    // position reproducible, including a stationary page after a resize.
+    const visible = [];
+    for (const item of active) {
+      const rect = item.el.getBoundingClientRect(), height = item.el.offsetHeight;
+      if (height && rect.width) visible.push([item, rect.top + (rect.height - height) / 2 - item.shift, height]);
+    }
+    for (const [item, top, height] of visible) position(item, top, height, viewport);
+  }
+  function schedule() {
+    if (!raf && active.size && !document.hidden) raf = requestAnimationFrame(draw);
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const item = pictures.get(entry.target);
+      if (entry.isIntersecting) active.add(item);
+      else { active.delete(item); reset(item); }
+    }
+    schedule();
+  }, {rootMargin:'120px 0px'});
+  function sync() {
+    observer.disconnect();
+    cancelAnimationFrame(raf);
+    raf = 0;
+    for (const item of active) reset(item);
+    active.clear();
+    if (reduce.matches || printing.matches) return;
+    for (const el of pictures.keys()) observer.observe(el);
+  }
+  reduce.addEventListener('change', sync);
+  printing.addEventListener('change', sync);
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', schedule);
+  addEventListener('pageshow', schedule);
+  document.addEventListener('visibilitychange', schedule);
+  document.addEventListener('load', schedule, true);
+  document.addEventListener('animationend', event => {
+    if (event.animationName === 'visual-rise') schedule();
+  });
+  sync();
+})();

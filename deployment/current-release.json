@@ -40,7 +40,9 @@
     "img/portfolio/yamani.jpg",
     "blog/2026-12-01-artcraft-software-justice.html",
     "blog/2026-12-01-artcraft-service-exit.html",
-    "blog/2026-12-06-ai-booking-inquiry-reply.html"
+    "blog/2026-12-06-ai-booking-inquiry-reply.html",
+    "design-system/studio/studio.js",
+    "ai-kids/index.html"
   ],
   "baselineAssets": {
     ".assetsignore": "ec0958b427cb2b2027325af14449d53893184de7f77e2f2135ae6174446ebf19",
@@ -922,7 +924,7 @@
     "ai-inquiry/index.html": "d074a92611ee56a7b682a4d8b05af3c2f92523e0c775c59b82e49f05c0683f4d",
     "ai-kids/assets/compare-and-create.png": "7d5f23d9e4ce332fd926da9acd20eff5fd59491f65c6444b374c5978b1d4354a",
     "ai-kids/assets/parent-child-discovery.png": "6339afd5f741be5a65ae5fc0ec1690bca92303f5300f9b27ac12e84dcb3d8b5f",
-    "ai-kids/index.html": "6284d93905de57718f6efb94057ccb37c71d444e5eebadecf01ea5370a6c909d",
+    "ai-kids/index.html": "39b0aa1b07ec653eaa3941f628aba9afe9e13f1df7b355248857a065fe76e399",
     "ai-kids/worksheets.html": "3cc1125a967af349d5f5f32973218daa319cd90086a40945b38c63c5c35c1ffb",
     "ai-news/index.html": "f980b13eabd7e30c730573e77eace331e8d8a95becdcbbb6d60632e72a63b33a",
     "ai-reservation/index.html": "677d5823b1eecb715a2e305e89caabd186302be559f8e3cb0067313cfc382bf3",
@@ -1221,7 +1223,7 @@
     "design-system/studio/soft-playground.css": "6d59e66a004b6bb11eabf16e2f787d854ed1eeb924646fbdbfc3f8e5fcb7a8f9",
     "design-system/studio/soft-playground.js": "ded7658f2c136cc3c476347e04c5910fc72018f20838b53640cd32ed7e5dc347",
     "design-system/studio/studio.css": "bd3ede4f7301b21ba8fb948cbf22551aa6e688482c033b5314fa3ca0b5ff7058",
-    "design-system/studio/studio.js": "1f1bee424cf3b3e94353b711f3c32525bdccb38efbe1fd4e630305592c5c55b2",
+    "design-system/studio/studio.js": "bb3c57397f98c5e39cb5b14795cfd37b5f390fffbfc30e92aa685996e2a96f57",
     "design-system/tokens.css": "cb3fb9f9e42b6e426fce8167fc37aac95569816d576661d2b18d4b68104643b0",
     "downloads/ai-site-publishing-guide-20slides-20260722.pptx": "ea2c2ee82d9a355dfd76b3fa1e6ab69fc54055942740e7f1ab30858c53c1d749",
     "downloads/ai-site-publishing-guide-7slides-20260722.pptx": "79dfbf72949077ca515690af0ffaad07ef64c6d514871572f75e950ed967651f",
@@ -2646,5 +2648,6 @@
   "publishedNewsShell": true,
   "homeSolopreneur": true,
   "scrollFilm": true,
-  "visualHome": true
+  "visualHome": true,
+  "scrollPictures": true
 }

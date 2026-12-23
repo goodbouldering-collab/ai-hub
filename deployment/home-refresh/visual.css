@@ -26,12 +26,13 @@
 #main-content #top .hero-tour {
   --night:#083e39;
   --sun:#ffc66c;
+  position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto;
   color:#fff;
   text-align:left;
   isolation:isolate;
 }
 #main-content #top .tour-stage {
-  position:relative; isolation:isolate; overflow:hidden; border-radius:24px;
+  position:relative; grid-area:1/1/2/-1; isolation:isolate; overflow:hidden; border-radius:24px;
   background:var(--night); touch-action:pan-y pinch-zoom;
 }
 #main-content #top #hero-glass-art.hero-glass-art {
@@ -51,9 +52,11 @@
   transform:none !important; object-fit:cover !important; object-position:65% center !important;
 }
 #main-content #top #hero-glass-art .visual-frames {z-index:2}
+#main-content #top #hero-glass-art .visual-frames:has(.tour-site.visual-current:not([hidden])) {background:var(--night)}
+#main-content #top .tour-stage:has(.tour-site.visual-current:not([hidden]))::after {opacity:0}
 #main-content #top #hero-glass-art .visual-frames img.tour-site {
   box-sizing:border-box !important; object-fit:contain !important; object-position:center !important;
-  padding:20px 4% 56px 24% !important; background:var(--night);
+  padding:20px 4% 20px 24% !important; background:var(--night);
 }
 @media(max-width:820px) {
   #main-content #top #hero-glass-art .visual-frames img.tour-site {padding:0 !important;object-position:top center !important}
@@ -61,13 +64,16 @@
 #main-content #top #hero-glass-art .visual-frames img {
   opacity:0 !important; object-position:58% center !important; transition:opacity .8s ease !important;
 }
-#main-content #top #hero-glass-art .visual-frames img.visual-current:not([hidden]) {opacity:1 !important}
+#main-content #top #hero-glass-art .visual-frames img.visual-current:not([hidden]) {opacity:1 !important; z-index:1}
+/* Hold the last picture until the incoming one covers it. */
+#main-content #top #hero-glass-art .visual-frames:has(img.visual-current:not([hidden])) img:not(.visual-current) {
+  transition:opacity 0s .8s !important;
+}
 #main-content #top .tour-stage::after {
   content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   background:linear-gradient(90deg,var(--night) 35%,rgba(8,62,57,.95) 41%,rgba(8,62,57,.62) 49%,transparent 66%);
 }
 @media(min-width:821px) {
-  #main-content #top .tour-stage:has(.tour-site.visual-current)::after {opacity:0}
   #main-content #top .tour-stage::after {transition:opacity .65s ease}
 }
 @media(prefers-reduced-motion:reduce) {
@@ -145,38 +151,49 @@
 }
 #main-content #top .hero-tour a.tour-link:hover {background:#ffda91 !important}
 #main-content #top .hero-tour svg {display:block;width:21px;height:21px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+/* Controls occupy their own space, never covering the photograph or the site preview. */
 #main-content #top .visual-nav:not([hidden]) {
-  display:flex; align-items:center; position:absolute; z-index:3; right:22px; bottom:20px;
-  padding:2px 4px; border-radius:30px; background:rgba(5,38,35,.88); color:white;
+  grid-area:2/2; display:flex; align-items:center; align-self:center; position:relative;
+  margin:8px 0 0 14px; padding:2px 4px 2px 16px; box-sizing:border-box;
+  background:linear-gradient(120deg,rgba(255,255,255,.72),rgba(183,226,215,.38));
+  border:1px solid rgba(14,87,75,.19); border-radius:30px; color:#074b43;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 3px 10px rgba(13,61,49,.06);
+  -webkit-backdrop-filter:blur(14px) saturate(145%); backdrop-filter:blur(14px) saturate(145%);
 }
-#main-content #top .visual-count {font:600 13px/1.2 system-ui; font-variant-numeric:tabular-nums; letter-spacing:.07em;padding:0 10px 0 16px}
+#main-content #top .visual-count {
+  font:650 13px/1.2 system-ui; font-variant-numeric:tabular-nums;
+  letter-spacing:.05em; white-space:nowrap; margin-right:6px;
+}
 #main-content #top .hero-tour button {cursor:pointer; font:inherit; border:0; background:none; color:inherit}
 #main-content #top .visual-nav button {
   display:grid; place-items:center; width:44px; height:44px; padding:0; border-radius:50%;
 }
-#main-content #top .visual-nav button:hover {color:var(--night);background:white}
+#main-content #top .visual-nav button:nth-of-type(2) {background:#046c61;color:white}
+#main-content #top .visual-nav button:hover {background:#053f39;color:white}
+#main-content #top .visual-nav button:focus-visible {outline:3px solid currentColor;outline-offset:-4px}
 #main-content #top .tour-stage :is(a,button):focus-visible {outline:3px solid white !important;outline-offset:2px}
 #main-content #top .tour-choices:not([hidden]) {
-  display:flex; width:100%; position:relative; align-items:stretch; padding:0; margin:8px auto 0;
+  grid-area:2/1; display:flex; width:100%; min-width:0; position:relative; align-items:stretch; padding:0; margin:8px auto 0;
   overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none;
   border-bottom:1px solid #cdded7;
 }
 #main-content #top .tour-choices::-webkit-scrollbar {display:none}
 #main-content #top .tour-choices button span + span {display:none}
 #main-content #top .tour-choices button {
-  position:relative; flex:1 0 auto; min-height:56px; padding:0 12px;
+  position:relative; flex:1 0 auto; min-height:56px; padding:0 clamp(4px,.58vw,10px);
   font-weight:650; color:#45605a; font-size:clamp(13px,1.04vw,16px); white-space:nowrap;
 }
 #main-content #top .tour-choices button:is(:hover,[aria-pressed="true"]) {color:#00594f; font-weight:800}
 #main-content #top .tour-choices button:focus-visible {outline:2px solid #006b63; outline-offset:-4px}
 #main-content #top .tour-choices button[aria-pressed="true"]::before,
-#main-content #top .tour-running .tour-choices button[aria-pressed="true"]::after {
+#main-content #top .tour-choices button[aria-pressed="true"]::after {
   content:""; position:absolute; inset:auto 5% 0; height:4px; background:#00756b; border-radius:4px;
 }
 #main-content #top .tour-running .tour-choices button[aria-pressed="true"]::before {background:#c2e0d7}
-#main-content #top .tour-running .tour-choices button[aria-pressed="true"]::after {
-  transform-origin:left; animation:tour-elapsed var(--tour-duration) linear both;
+#main-content #top .tour-choices button[aria-pressed="true"]::after {
+  transform-origin:left; animation:tour-elapsed var(--tour-duration) linear both paused;
 }
+#main-content #top .tour-running .tour-choices button[aria-pressed="true"]::after {animation-play-state:running}
 @keyframes tour-elapsed {from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .tour-status {position:absolute; width:1px; height:1px; overflow:hidden;clip-path:inset(50%)}
 #main-content #top .visual-intro .focus-lead {
@@ -196,17 +213,43 @@
 @media(max-width:950px) {
   #main-content #top #diagnosis-start.diagnosis-guide-row {grid-template-columns:1fr !important}
 }
+@media(max-width:1100px) {
+  #main-content #top .tour-choices button span:first-child {display:none}
+  #main-content #top .tour-choices button span + span {display:inline}
+}
 @media(max-width:820px) {
   #main-content #top.focus-hero {margin-top:10px !important}
-  #main-content #top .tour-stage {border-radius:18px;--photo-height:clamp(180px,55vw,330px)}
+  #main-content #top .tour-stage {border-radius:18px}
   #main-content #top #hero-glass-art.hero-glass-art {inset:0 0 auto !important;width:100% !important;height:var(--photo-height) !important}
   #main-content #top .tour-stage::after {
     height:var(--photo-height);
-    background:linear-gradient(0deg,var(--night),rgba(8,62,57,.18) 24%,transparent 52%);
+    background:linear-gradient(0deg,var(--night),rgba(8,62,57,.13) 11%,transparent 22%);
   }
   #main-content #top .tour-pages {min-height:0; width:100%; padding:calc(var(--photo-height) + 4px) clamp(18px,5.6vw,38px) 26px}
-  #main-content #top .visual-nav:not([hidden]) {bottom:auto;top:calc(var(--photo-height) - 60px);right:10px;padding:0 2px}
-  #main-content #top .visual-count {font-size:12px; padding:0 4px 0 12px}
+  #main-content #top .hero-tour {
+    display:block; --photo-height:clamp(180px,55vw,330px); --gutter:clamp(18px,5.6vw,38px);
+  }
+  #main-content #top .hero-tour:has(.visual-nav:not([hidden])) .tour-pages {
+    padding-top:calc(var(--photo-height) + 62px);
+  }
+  #main-content #top .visual-nav:not([hidden]) {
+    position:absolute; z-index:3; top:calc(var(--photo-height) + 4px); inset-inline:var(--gutter);
+    margin:0; padding:0; background:none; color:#ebfffa; box-shadow:none; border:0;
+    -webkit-backdrop-filter:none; backdrop-filter:none; isolation:isolate;
+  }
+  #main-content #top .visual-nav::before {
+    content:""; position:absolute; z-index:-1; inset:0 0 0 auto; width:132px;
+    border-radius:24px; border:1px solid rgba(255,255,255,.28);
+    background:linear-gradient(130deg,rgba(255,255,255,.18),rgba(205,255,245,.06));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  }
+  #main-content #top .visual-nav button:nth-of-type(2) {background:#ffffff26}
+  #main-content #top .visual-nav button:hover {background:#ffffff38}
+  #main-content #top .visual-count {
+    font-size:12px; display:flex; flex:1; align-items:center; gap:12px; margin-right:18px;
+  }
+  #main-content #top .visual-count::after {content:"";height:1px;flex:1;background:#ffffff4a}
   #main-content #top .hero-tour .tour-label {margin-bottom:12px !important; font-size:12px !important; gap:9px}
   #main-content #top .tour-label::before {width:20px}
   #main-content #top .tour-slide .tour-label {letter-spacing:0}
@@ -227,13 +270,18 @@
   #main-content #top .tour-choices button {min-height:45px; padding:0 1px; font-size:clamp(12px,3.36vw,15px)}
   #main-content #top .tour-choices button:nth-child(n+5) {border-top:1px solid #dce8e1}
   #main-content #top .tour-choices button[aria-pressed="true"] {background:#e3f3ec}
-  #main-content #top .tour-choices button span:first-child {display:none}
-  #main-content #top .tour-choices button span + span {display:inline}
   #main-content #top .visual-intro .focus-lead {text-align:left !important; padding:0 5px; text-wrap:pretty}
   #main-content #top .visual-intro .focus-trust {font-size:12px !important; gap:5px 10px !important}
 }
+@media(min-width:640px) and (max-width:820px) {
+  #main-content #top #hero-glass-art .hero-glass-surface img {object-position:65% 22% !important}
+  #main-content #top .tour-choices:not([hidden]) {display:flex}
+  #main-content #top .tour-choices button {padding:0 4px;font-size:13px;border-top:none}
+  #main-content #top .tour-choices button:nth-child(n+5) {border-top:none}
+}
 @media(prefers-reduced-motion:reduce) {
-  #main-content #top .hero-tour :is(.tour-slide,.visual-frames img) {transition:none !important}
+  #main-content #top .hero-tour :is(.tour-slide,.visual-frames img),
+  #main-content #top #hero-glass-art .visual-frames:has(img.visual-current:not([hidden])) img:not(.visual-current) {transition:none !important}
   #main-content #top .tour-running .tour-choices button[aria-pressed="true"]::after {animation:none}
 }
 

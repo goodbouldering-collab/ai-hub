@@ -19,15 +19,55 @@
     const frame = frames[index];
     if (frame.dataset.src && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
   }
+  // The scroll effect moves the outer surface. Animate only the photograph
+  // inside it, and leave the outgoing frame at its last pose as it fades.
+  const shots = [
+    [[1.01, 0, 0], [1.18, -6.5, 2]],
+    [[1.17, 2, 5], [1.02, 0, 0]],
+    [[1.16, -6, 1], [1.16, 6, -1]],
+    [[.87, 0, 0], [1, 0, 0]],
+    [[1.03, 0, 0], [1.20, 5, 7]],
+    [[1.19, -5, -2], [1.01, 0, 0]],
+    [[1.15, 5, 1], [1.15, -5, -1]],
+    [[1.01, 0, 0], [1.18, -4, 3]],
+  ];
+  const cameras = new Map();
+  function syncCamera(running) {
+    const frame = frames[active];
+    const camera = cameras.get(frame);
+    if (!running) {
+      camera?.pause();
+      return;
+    }
+    if (motion.matches || lite || !frame.animate) return;
+    if (camera) {
+      camera.play();
+      return;
+    }
+    const poses = shots[active] || shots[0];
+    const keyframes = poses.map(([zoom, x, y]) => ({
+      scale: String(zoom), translate: x + '% ' + y + '%',
+    }));
+    cameras.set(frame, frame.animate(keyframes, {
+      duration: interval, easing: 'cubic-bezier(.28,.1,.65,.96)', fill: 'both',
+    }));
+  }
+  let remaining = interval, started;
   function schedule() {
-    clearTimeout(timer);
+    if (timer !== undefined) {
+      clearTimeout(timer);
+      remaining = Math.max(0, remaining - (performance.now() - started));
+      timer = undefined;
+    }
     toggle.setAttribute('aria-label', playing ? '自動再生を一時停止' : '自動再生を開始');
     toggle.querySelector('path').setAttribute('d', playing ? 'M9 5v14m6-14v14' : 'M8 5l10 7-10 7Z');
     const running = playing && visible && !document.hidden && !reading;
     tour.classList.toggle('tour-running', running);
+    syncCamera(running);
     if (running) {
       load((active + 1) % pages.length);
-      timer = setTimeout(() => show(active + 1, false), interval);
+      started = performance.now();
+      timer = setTimeout(() => show(active + 1, false), remaining);
     }
   }
   function pause() {
@@ -38,6 +78,12 @@
     if (manual) playing = false;
     const index = (to + pages.length) % pages.length;
     if (index !== active) {
+      clearTimeout(timer);
+      timer = undefined;
+      remaining = interval;
+      cameras.get(frames[active])?.pause();
+      cameras.get(frames[index])?.cancel();
+      cameras.delete(frames[index]);
       load(index);
       const old = pages[active];
       old.setAttribute('inert', '');
@@ -108,7 +154,12 @@
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) show(active + (dx < 0 ? 1 : -1));
   }, {passive:true});
   stage.addEventListener('touchcancel', () => { startTouch = null; });
-  motion.addEventListener('change', () => { if (motion.matches) pause(); });
+  motion.addEventListener('change', () => {
+    if (!motion.matches) return;
+    pause();
+    for (const camera of cameras.values()) camera.cancel();
+    cameras.clear();
+  });
   document.addEventListener('visibilitychange', schedule);
   nav.hidden = choices.hidden = false;
   schedule();

@@ -6,6 +6,37 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const root = path.resolve(process.argv[2] || '.current-release/public');
 
+async function checkTour(page) {
+  const art = page.locator('#hero-glass-art');
+  const controls = page.locator('.visual-nav');
+  const a = await art.boundingBox(), c = await controls.boundingBox();
+  assert.ok(c.y >= a.y + a.height - .5, 'controls must be below the picture');
+  const targets = await controls.locator('button').evaluateAll(nodes =>
+    nodes.map(el => Math.min(el.offsetWidth, el.offsetHeight)));
+  assert.equal(targets.length, 3);
+  assert.ok(targets.every(size => size >= 44), 'keep the full touch targets');
+  const image = art.locator('.hero-glass-surface img');
+  const zoom = () => image.evaluate(el => parseFloat(getComputedStyle(el).scale));
+  const before = await zoom();
+  await page.waitForTimeout(1000);
+  assert.ok(await zoom() > before + .012, 'first shot should move without scrolling');
+  const toggle = controls.locator('button').nth(1);
+  await toggle.click();
+  await page.waitForTimeout(100);
+  const still = await zoom();
+  await page.waitForTimeout(300);
+  assert.equal(await zoom(), still, 'pause must also stop the camera');
+  await toggle.click();
+  await page.waitForTimeout(450);
+  assert.ok(await zoom() > still, 'camera resumes from the paused frame');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForFunction(() => document.querySelector('.visual-nav button:nth-of-type(2)')
+    .getAttribute('aria-label') === '自動再生を開始', null, { timeout: 3000 });
+  assert.equal(await image.evaluate(el => el.getAnimations().some(a =>
+    a.effect.getKeyframes().some(k => k.scale))), false);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+}
+
 async function check(browser, file, width, selector) {
   const page = await browser.newPage({ viewport: { width, height: 844 }, offline: true, reducedMotion: 'no-preference' });
   const errors = [];
@@ -21,6 +52,7 @@ async function check(browser, file, width, selector) {
     const source = fs.readFileSync(path.join(root, file), 'utf8');
     const base = new URL(file, 'https://fixture.test/').href;
     await page.setContent(source.replace(/<head>/i, '<head><base href="' + base + '">'));
+    if (selector === '.hero-glass-surface') await checkTour(page);
     const picture = page.locator(selector).first();
     const scaleAt = async top => {
       await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), top);

@@ -231,7 +231,7 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
         const dest = path.join(generated, 'scroll-film');
         await fs.mkdir(dest, {recursive: true});
         for (const file of ['index.html', 'scroll-film.js', 'prompt.txt', 'camera.mp4',
-                            'lake.webp', 'poster.webp', 'final.webp', 'scroll-film.zip']) {
+                            'lake.webp', 'poster.webp', 'final.webp', 'frames.webp', 'scroll-film.zip']) {
           const src = path.join(source, 'site/scroll-film', file);
           const target = path.join(dest, file);
           if (/\.(html|js|txt)$/.test(file)) {

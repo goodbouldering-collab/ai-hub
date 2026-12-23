@@ -26,19 +26,19 @@ const gallery = `
   <button type="button" aria-label="次の写真"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>`;
 
-const film = `<section class="focus-block" id="visual-film" aria-labelledby="film-heading">
-  <div class="film-stage">
-    <img src="/scroll-film/poster.webp" width="960" height="960" alt="インスタントカメラから写真が出てくるスクロール動画の見本" loading="lazy">
-    <canvas width="960" height="960" aria-hidden="true"></canvas>
-  </div>
-  <div class="focus-section-head">
-    <small>SCROLL FILM</small>
-    <h2 id="film-heading">写真が、動き出す。</h2>
-    <p class="film-info">スクロールに合わせて、カメラから写真が一枚。<br>自分の写真に差し替えて試せます。</p>
-    <p class="film-copy">ページを下に送ると、カメラが回って写真が一枚。<br>上に戻すと、写真もカメラの中へ。</p>
-    <a href="/scroll-film/">自分の写真で試す <span aria-hidden="true">↗</span></a>
-  </div>
+const film = `<section class="focus-block" id="visual-film" aria-label="写真を選んでスクロールフィルムを体験">
+  <scroll-film inline camera-print src="/scroll-film/camera.mp4" poster="/scroll-film/poster.webp"
+    end-image="/scroll-film/final.webp" frames="/scroll-film/frames.webp"
+    photo="${images}hero-workshop-800.webp"
+    samples="${images}hero-workshop-800.webp|${images}human-hero.webp|${images}soft-site.webp"
+    labels="講習|個別相談|サイト制作" controls-link="/scroll-film/"
+    alt="カメラが回り、選んだ写真をプリントする様子">
+    <img src="/scroll-film/poster.webp" width="480" height="480" alt="深緑のインスタントカメラ" loading="lazy">
+    <h2>写真が、動き出す。</h2>
+    <a href="/scroll-film/">スクロールフィルムの作り方</a>
+  </scroll-film>
 </section>`;
+const filmScript = '<script id="visual-film-player" defer src="/scroll-film/scroll-film.js?v=20261223"></script>';
 
 export function applyVisualHome(html, css, js) {
   if (!html.includes('id="visual-film"')) {
@@ -59,8 +59,13 @@ export function applyVisualHome(html, css, js) {
     });
     if (index !== coursePhotos.length) throw Error('Review course photographs after a course menu change');
   }
+  // A daily baseline may already contain the earlier read-only preview.
+  const section = /<section\b[^>]*\bid="visual-film"[^>]*>[\s\S]*?<\/section>/g;
+  if (html.match(section)?.length !== 1) throw Error('Expected one scroll film');
+  html = html.replace(section, () => film)
+    .replace(/<script id="visual-film-player"[^>]*><\/script>/, '');
   html = html.replace(/<style id="visual-home-css">[\s\S]*?<\/style>/, '')
     .replace(/<script id="visual-home-js">[\s\S]*?<\/script>/, '');
-  html = insert(html, '</head>', '<style id="visual-home-css">' + css.trim() + '</style>');
+  html = insert(html, '</head>', filmScript + '<style id="visual-home-css">' + css.trim() + '</style>');
   return insert(html, '</body>', '<script id="visual-home-js">' + js.trim() + '</script>');
 }

@@ -29,3 +29,18 @@ test('daily rebuild keeps one gallery, one film and the original controls', () =
 test('a change to the course count requires checking image associations', () => {
   assert.throws(() => render(fixture.replace('compact-course-visual', 'other')), /course photographs/);
 });
+
+test('replace the previous fixed preview on a published baseline without duplicating the player', () => {
+  const old = render(fixture)
+    .replace(/<section class="focus-block" id="visual-film"[\s\S]*?<\/section>/,
+      '<section id="visual-film"><canvas id="old-player"></canvas></section>')
+    .replace(/<script id="visual-film-player"[^>]*><\/script>/, '');
+  const html = render(old);
+  assert.equal(render(html), html);
+  assert.equal(html.match(/<scroll-film inline camera-print/g).length, 1);
+  assert.equal(html.match(/src="\/scroll-film\/scroll-film.js/g).length, 1);
+  assert.ok(html.includes('labels="講習|個別相談|サイト制作"'));
+  assert.ok(html.includes('frames="/scroll-film/frames.webp"'));
+  assert.ok(html.includes('photo="/design-system/studio/images/hero-workshop-800.webp"'));
+  assert.ok(!html.includes('old-player'));
+});

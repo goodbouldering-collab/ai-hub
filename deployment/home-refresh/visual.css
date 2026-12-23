@@ -215,21 +215,12 @@
 /* Ignore the legacy section entrance offset while measuring the playhead. */
 #main-content #visual-film.focus-block {
   translate:none !important; transform:none !important; transition:none !important; animation:none !important;
-  width:var(--inset); display:grid; grid-template-columns:1fr 1fr; align-items:center;
-  background:linear-gradient(110deg,#f8f4e9,#e5f3eb) !important; padding:0 clamp(16px,5vw,90px) !important; border-radius:26px !important; overflow:hidden;
-  margin:clamp(32px,5vw,88px) auto !important; gap:5%; isolation:isolate;
+  display:block !important; width:var(--inset) !important; padding:0 !important;
+  margin:clamp(32px,5vw,88px) auto !important; scroll-margin-top:90px;
+  background:#f5f3ed !important; border-radius:26px !important; overflow:hidden;
 }
-#visual-film .film-stage {position:relative; aspect-ratio:1; width:100%; mix-blend-mode:multiply; mask-image:radial-gradient(ellipse 55% 57%,#000 80%,transparent 99%)}
-#visual-film .film-stage :is(img,canvas) {position:absolute; inset:0; width:100%; height:100%; object-fit:contain}
-#visual-film canvas {opacity:0}
-#visual-film.film-ready canvas {opacity:1}
-#main-content #visual-film .focus-section-head {margin:0; padding:24px 0}
-#main-content #visual-film p {font-size:clamp(14px,1.2vw,18px); line-height:2; color:#34544c; margin:1.2em 0}
-#main-content #visual-film a {
-  display:inline-flex; align-items:center; gap:24px; padding:10px 0; border-bottom:2px solid;
-  color:#00685e; font-size:16px; font-weight:800; text-decoration:none;
-}
-#main-content #visual-film a span {font-size:22px}
+#visual-film scroll-film:not(:defined) {display:block; padding:28px; text-align:center}
+#visual-film scroll-film:not(:defined) img {display:block; max-width:80%; height:auto; margin:auto}
 #main-content #faq.focus-block {
   display:grid !important; grid-template-columns:40% minmax(0,1fr) !important;
   gap:24px 6% !important; width:var(--inset) !important; margin-inline:auto !important;
@@ -245,20 +236,13 @@
 }
 #main-content #contact .focus-contact-inner {background:transparent !important}
 #main-content #contact .focus-contact-inner h2 {text-wrap:balance}
-#main-content #visual-film .film-copy {display:none}
-#main-content #visual-film.film-ready .film-copy {display:block}
-#main-content #visual-film.film-ready .film-info {display:none}
 #main-content #contact .focus-contact-inner :is(p,h2) {color:white !important; text-shadow:0 1px 4px #00383166}
 #main-content #contact .focus-contact-inner .focus-btn {background:#fff8e9 !important; color:#064a40 !important}
 #main-content #instagram .instagram-track {gap:16px !important}
 #main-content #instagram .instagram-card {flex:0 0 clamp(132px,14vw,215px) !important}
 @media(max-width:760px) {
-  #main-content #faq.focus-block,#main-content #visual-film.focus-block {display:flex !important; flex-direction:column !important; gap:16px !important}
+  #main-content #faq.focus-block {display:flex !important; flex-direction:column !important; gap:16px !important}
   #main-content #faq .visual-faq {height:clamp(130px,36vw,225px)}
-  #main-content #visual-film .film-stage {max-width:360px}
-  #main-content #visual-film.focus-block {gap:0 !important; padding:0 14px !important}
-  #main-content #visual-film .focus-section-head {padding:0 4px 30px}
-  #main-content #visual-film p {line-height:1.8}
   #main-content #contact.focus-contact {
     background:linear-gradient(0deg,#00312eff,#00312eda 44%,#00312e05),
       url('/design-system/studio/images/soft-personal.webp') center top / cover !important;
@@ -284,13 +268,7 @@
     box-shadow:0 14px 42px #0c49391a !important; border-color:#8bb5a6 !important;
   }
   #main-content #faq details[open] p {animation:visual-rise .35s ease both}
-  #main-content #visual-film a span {transition:translate .35s}
-  #main-content #visual-film a:hover span {translate:4px -4px}
 }
 @media(prefers-reduced-motion:reduce) {
   #main-content #top #hero-glass-art .visual-frames img {transition:none !important}
-  #main-content #visual-film.film-ready img {opacity:1}
-  #main-content #visual-film.film-ready .film-copy {display:none}
-  #main-content #visual-film.film-ready .film-info {display:block}
-  #main-content #visual-film.film-ready canvas {opacity:0}
 }

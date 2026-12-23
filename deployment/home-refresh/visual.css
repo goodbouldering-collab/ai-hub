@@ -251,7 +251,7 @@
 }
 
 @media(prefers-reduced-motion:no-preference) {
-  @keyframes visual-rise {from {opacity:.35; translate:0 22px} to {opacity:1; translate:0 0}}
+  @keyframes visual-rise {from {opacity:.72; translate:0 0} to {opacity:1; translate:0 0}}
   @keyframes visual-accent {from {scale:0 1} to {scale:1 1}}
   #main-content .visual-arrive {animation:visual-rise .62s cubic-bezier(.2,.73,.22,1) both !important}
   #main-content :is(.editorial-feed__item,.focus-step,.compact-course-card).visual-arrive:nth-child(2) {animation-delay:90ms !important}
@@ -271,4 +271,145 @@
 }
 @media(prefers-reduced-motion:reduce) {
   #main-content #top #hero-glass-art .visual-frames img {transition:none !important}
+}
+
+
+/* One action colour, soft neutral surfaces and a quiet social strip. */
+body.studio-home.studio-editorial {
+  background: #f8faf6 !important;
+  color: #233f3b !important;
+}
+body.studio-home #main-content {
+  --pine: #006e64;
+  --ink: #103a36;
+  --gold: #efaa4d;
+  --paper: #f8faf6;
+  --rule: #d2e2da;
+  --inset: min(1320px, 100%);
+}
+body.studio-home #main-content #official-social {
+  padding: 0 !important;
+  margin: 0 auto !important;
+  width: var(--inset) !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#main-content #official-social .social-links {
+  display:flex !important; flex-wrap:nowrap !important;
+  width:100% !important; flex:1 1 100% !important;
+  justify-content:flex-end !important;
+  gap:clamp(6px,1.35vw,26px) !important;
+  max-width:none !important; padding:2px 0 !important; margin:0 !important;
+}
+#main-content #official-social .social-links a {
+  background:none !important; border:0 !important; box-shadow:none !important;
+  flex-direction:row !important; width:auto !important; min-width:0 !important;
+  height:44px !important; min-height:44px !important; gap:6px !important;
+  padding:0 3px !important; color:#41645e !important; border-radius:6px !important;
+}
+#main-content #official-social .social-links a :is(span,svg) {color:inherit !important}
+#main-content #official-social .social-links a span {font-size:12px !important; font-weight:600 !important}
+#main-content #official-social .social-links a svg {width:16px !important; height:16px !important}
+#main-content #official-social .social-links a:hover {color:var(--pine) !important; background:#e3f2ea !important}
+#main-content #top.focus-hero {margin-top:clamp(8px,1vw,16px) !important}
+#main-content #top .visual-intro {padding-inline:0 !important}
+#main-content #top .visual-intro .focus-title-first {letter-spacing:-.047em !important}
+#main-content #top .visual-intro .focus-title-line strong {margin-top:.42em !important}
+#main-content #top .visual-intro #hero-advantage-title {margin-top:clamp(24px,2.4vw,32px) !important}
+#main-content #top .visual-intro #hero-advantage-title .hero-advantage-equation strong {
+  color:var(--ink) !important; font-weight:800 !important;
+}
+#main-content #top .visual-intro #hero-advantage-title .hero-advantage-outcome {
+  color:#2d514b !important; font-size:clamp(14px,1.1vw,17px) !important; margin-top:6px !important;
+}
+#main-content #top .visual-intro .focus-lead {
+  font-size:clamp(15px,1.14vw,17px) !important;
+  color:#344f4a !important; line-height:1.85 !important; text-align:left !important;
+}
+#main-content #top .visual-intro .focus-trust {
+  color:#2f544e !important; font-size:13px !important;
+  gap:6px 14px !important; flex-wrap:wrap !important;
+}
+#main-content #top #hero-glass-art.hero-glass-art {border-radius:20px !important; box-shadow:none !important}
+#main-content #top #hero-glass-art :is(figcaption,.hero-opportunity-badge) {box-shadow:none !important}
+#main-content #top #diagnosis-start .diagnosis-action {
+  background:#fff !important; border:1px solid #b5d2c8 !important;
+  color:var(--pine) !important; text-align:left !important; border-radius:12px !important;
+  min-height:84px !important; padding:16px clamp(14px,1.6vw,25px) !important;
+}
+#main-content #top #diagnosis-start .diagnosis-action :is(strong,small,svg,b,.diagnosis-label) {
+  color:inherit !important; opacity:1 !important;
+}
+#main-content #top #diagnosis-start .diagnosis-action small {font-weight:500 !important; font-size:13px !important}
+#main-content #top #diagnosis-start .diagnosis-action strong {font-size:clamp(17px,1.42vw,21px) !important}
+#main-content #top #diagnosis-start .diagnosis-action--flow {
+  background:var(--pine) !important; border-color:var(--pine) !important; color:white !important;
+}
+#main-content #top #diagnosis-start .diagnosis-action:is(:hover,:focus-visible) {
+  background:#004d46 !important; color:white !important;
+}
+#main-content #blog.editorial-feed,
+#main-content :is(#packages,#all-works,#lectures,#flow,#faq).focus-block {
+  padding-top:clamp(24px,3vw,44px) !important;
+  border-top:1px solid var(--rule) !important;
+  margin-top:clamp(40px,5vw,76px) !important;
+}
+#main-content :is(#packages,#all-works,#lectures,#flow,#faq) .focus-section-head h2,
+#main-content #blog #editorial-feed-title {
+  color:var(--ink) !important; font-weight:850 !important; line-height:1.35 !important;
+  font-size:clamp(26px,2.75vw,40px) !important; letter-spacing:-.025em !important;
+}
+#main-content :is(#packages,#all-works,#lectures,#flow,#faq) .focus-section-head small,
+#main-content #blog #editorial-feed-title::before {
+  color:var(--pine) !important; letter-spacing:.12em !important;
+}
+#main-content #packages #course-voices .compact-course-card,
+#main-content :is(#all-works,#lectures,#flow,#faq) :is(.pf-card,.lecture-card,.focus-step,details) {
+  background:#fff !important; box-shadow:none !important;
+  border:1px solid var(--rule) !important; border-radius:16px !important;
+}
+#main-content #packages #course-voices .compact-course-card .compact-course-heading h3 {
+  color:var(--ink) !important; font-size:clamp(19px,1.55vw,24px) !important;
+  line-height:1.5 !important; text-wrap:balance;
+}
+#main-content #packages #course-voices .studio-course-body > p {
+  color:#344f4a !important; font-size:clamp(15px,1.1vw,17px) !important; line-height:1.85 !important;
+}
+#main-content #packages #course-voices .compact-course-card .compact-course-meta {
+  color:var(--pine) !important;
+}
+#main-content #all-works .pf-card .pf-chip {
+  background:#f0f5f2 !important; border:none !important; color:#344f4a !important;
+  border-radius:5px !important; box-shadow:none !important;
+}
+#main-content #packages #course-voices .compact-course-card .offer-role-row {
+  margin-bottom:10px !important;
+}
+#main-content #top .visual-intro .focus-trust li {
+  font-size:inherit !important; line-height:1.55 !important; color:#32564d !important;
+}
+body.studio-home #sticky-cta.sticky-cta {background:white !important; box-shadow:0 -3px 14px #113a3510 !important}
+body.studio-home #sticky-cta .sticky-cta-btn {
+  border-radius:12px !important; border:1px solid #bad3cd !important;
+  color:var(--pine,#006e64) !important; background:white !important; box-shadow:none !important;
+}
+body.studio-home #sticky-cta .sticky-cta-btn--consult {
+  color:white !important; background:#006e64 !important; border-color:#006e64 !important;
+}
+body.studio-home #sticky-cta .sticky-cta-btn * {color:inherit !important}
+@media(max-width:950px) {
+  #main-content #official-social .social-links {display:grid !important; grid-template-columns:repeat(7,minmax(0,1fr)) !important; justify-items:center !important; gap:0 !important}
+  #main-content #official-social .social-links a {
+    width:100% !important; max-width:56px !important; justify-content:center !important;
+  }
+  #main-content #official-social .social-links a span {display:none !important}
+  #main-content #official-social .social-links a svg {width:19px !important; height:19px !important}
+  #main-content #top .visual-intro {padding:6px 2vw 0 !important}
+  #main-content #top .visual-intro .focus-trust {font-size:12px !important; gap:5px 10px !important}
+  #main-content #top #diagnosis-start .diagnosis-action {min-height:76px !important; padding:12px 18px !important}
+}
+@media(max-width:375px) {
+  #main-content #top .visual-intro .focus-title {font-size:7.25vw !important}
+  #main-content #top .visual-intro .focus-title-line strong {font-size:4.45vw !important}
 }

@@ -33,7 +33,16 @@ async function check(browser, file, width, selector) {
     const y = await picture.evaluate(el => Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - 600)));
     const first = await scaleAt(y);
     const middle = await scaleAt(y + 215);
-    assert.ok(Math.abs(first - middle) > 0.001, 'scroll must change ' + selector);
+    const delta = Math.abs(first - middle);
+    if (selector === '.hero-glass-surface') {
+      assert.ok(middle - first >= .25, 'the hero should visibly zoom within the first 215px');
+    } else if (selector.includes('compact-course')) {
+      assert.ok(first - middle >= .14, 'the course scene should pull back to reveal the photo');
+      assert.match(await picture.evaluate(el => getComputedStyle(el).clipPath), /^inset/);
+    } else {
+      assert.ok(delta > .001, 'scroll must change ' + selector);
+      assert.ok(Math.max(first, middle) <= 1, 'never crop a diagram');
+    }
     assert.ok(Math.abs(first - await scaleAt(y)) < 0.002, 'reverse must restore ' + selector);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     assert.equal(await page.locator('header [data-scroll-picture], form [data-scroll-picture], scroll-film [data-scroll-picture]').count(), 0);

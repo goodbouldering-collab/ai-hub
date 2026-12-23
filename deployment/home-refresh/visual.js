@@ -1,49 +1,122 @@
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const lite = navigator.connection?.saveData;
-  const art = document.querySelector('#hero-glass-art');
-  const nav = art.querySelector('.visual-nav');
+  const tour = document.querySelector('#top .hero-tour');
+  if (!tour) return;
+  const stage = tour.querySelector('.tour-stage');
+  const pages = [...tour.querySelectorAll('.tour-slide')];
+  const frames = [...stage.querySelectorAll('.hero-glass-surface img, .visual-frames img')];
+  const choices = tour.querySelector('.tour-choices');
+  const buttons = [...choices.querySelectorAll('button')];
+  const nav = tour.querySelector('.visual-nav');
   const [back, toggle, next] = nav.querySelectorAll('button');
-  const frames = [art.querySelector('.hero-glass-surface img'), ...art.querySelectorAll('.visual-frames img')];
-  const labels = ['AIエージェント講習のイメージ', '個別相談のイメージ', 'サイト制作のイメージ'];
-  let active = 0, requested = 0, playing = !motion.matches && !lite, visible = true, timer;
+  const status = tour.querySelector('.tour-status');
+  const interval = 6500;
+  let active = 0, playing = !motion.matches && !lite;
+  let visible = true, reading = false, timer, startTouch;
+  tour.style.setProperty('--tour-duration', interval + 'ms');
+  function load(index) {
+    const frame = frames[index];
+    if (frame.dataset.src && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
+  }
   function schedule() {
     clearTimeout(timer);
-    const action = playing ? '停止' : '再生';
-    toggle.setAttribute('aria-label', '写真の自動切り替えを' + action);
+    toggle.setAttribute('aria-label', playing ? '自動再生を一時停止' : '自動再生を開始');
     toggle.querySelector('path').setAttribute('d', playing ? 'M9 5v14m6-14v14' : 'M8 5l10 7-10 7Z');
-    if (playing && visible && !document.hidden) timer = setTimeout(() => change(1), 6800);
+    const running = playing && visible && !document.hidden && !reading;
+    tour.classList.toggle('tour-running', running);
+    if (running) {
+      load((active + 1) % pages.length);
+      timer = setTimeout(() => show(active + 1, false), interval);
+    }
   }
-  async function change(step, manual = false) {
-    if (manual) playing = false;
-    requested = (requested + step + frames.length) % frames.length;
-    const frame = frames[requested];
+  function pause() {
+    playing = false;
     schedule();
-    if (!frame.src) frame.src = frame.dataset.src;
-    try { await frame.decode(); } catch { if (!frame.naturalWidth) return; }
-    if (frames[requested] !== frame) return;
-    frames[active].classList.remove('visual-current');
-    active = requested;
-    frame.classList.add('visual-current');
-    frames[0].setAttribute('aria-hidden', String(active !== 0));
-    art.querySelector('figcaption').textContent = labels[active];
-    nav.querySelector('.visual-count').textContent = '0' + (active + 1) + ' / 03';
   }
-  back.addEventListener('click', () => change(-1, true));
-  next.addEventListener('click', () => change(1, true));
-  toggle.addEventListener('click', () => { playing = !playing; schedule(); });
-  document.addEventListener('visibilitychange', schedule);
-  nav.hidden = false;
-  schedule();
+  function show(to, manual = true) {
+    if (manual) playing = false;
+    const index = (to + pages.length) % pages.length;
+    if (index !== active) {
+      load(index);
+      const old = pages[active];
+      old.setAttribute('inert', '');
+      old.setAttribute('aria-hidden', 'true');
+      frames[active].classList.remove('visual-current');
+      buttons[active].setAttribute('aria-pressed', 'false');
+      active = index;
+      const page = pages[index], button = buttons[index];
+      page.removeAttribute('inert');
+      page.removeAttribute('aria-hidden');
+      frames[index].classList.add('visual-current');
+      buttons[index].setAttribute('aria-pressed', 'true');
+      nav.querySelector('.visual-count').textContent =
+        String(index + 1).padStart(2,'0') + ' / ' + String(pages.length).padStart(2,'0');
+      if (manual) status.textContent = page.getAttribute('aria-label');
+      if (choices.scrollWidth > choices.clientWidth + 1) {
+        choices.scrollTo({left: button.offsetLeft + (button.offsetWidth - choices.clientWidth) / 2,
+          behavior: motion.matches ? 'instant' : 'smooth'});
+      }
+    }
+    schedule();
+  }
 
-  motion.addEventListener('change', () => {
-    if (motion.matches) { playing = false; schedule(); }
+  // The base picture stays under the others if a later image is unavailable.
+  for (const frame of frames.slice(1)) {
+    frame.addEventListener('error', () => { frame.hidden = true; });
+  }
+  frames[0].setAttribute('aria-hidden', 'true');
+  back.addEventListener('click', () => show(active - 1));
+  next.addEventListener('click', () => show(active + 1));
+  toggle.addEventListener('click', () => { playing = !playing; schedule(); });
+  buttons.forEach((button, index) => button.addEventListener('click', () => show(index)));
+  tour.addEventListener('keydown', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    const shift = event.key === 'ArrowLeft' ? -1 : 1;
+    const index = event.key === 'Home' ? 0 : event.key === 'End' ? pages.length - 1 : active + shift;
+    const moveFocus = choices.contains(event.target) || event.target.closest('.tour-link');
+    show(index);
+    if (moveFocus) buttons[active].focus({preventScroll:true});
   });
+  tour.addEventListener('focusin', event => {
+    if (event.target !== toggle || event.target.matches(':focus-visible')) pause();
+  });
+  // Let a visitor read a destination before following it, without changing
+  // the link under their pointer. Explicit pause and manual choices persist.
+  stage.addEventListener('pointerover', event => {
+    if (!reading && event.pointerType === 'mouse' && event.target.closest('.tour-link')) {
+      reading = true;
+      schedule();
+    }
+  });
+  stage.addEventListener('pointerout', event => {
+    if (reading && !event.relatedTarget?.closest?.('.tour-link')) {
+      reading = false;
+      schedule();
+    }
+  });
+  stage.addEventListener('touchstart', event => {
+    startTouch = event.touches.length === 1 && !event.target.closest('a,button') ? event.touches[0] : null;
+  }, {passive:true});
+  stage.addEventListener('touchend', event => {
+    if (!startTouch) return;
+    const dx = event.changedTouches[0].clientX - startTouch.clientX;
+    const dy = event.changedTouches[0].clientY - startTouch.clientY;
+    startTouch = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) show(active + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+  stage.addEventListener('touchcancel', () => { startTouch = null; });
+  motion.addEventListener('change', () => { if (motion.matches) pause(); });
+  document.addEventListener('visibilitychange', schedule);
+  nav.hidden = choices.hidden = false;
+  schedule();
   if (!('IntersectionObserver' in window)) return;
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     schedule();
-  }).observe(art);
+  }).observe(stage);
   const appear = new IntersectionObserver(entries => {
     for (const item of entries) {
       if (!item.isIntersecting) continue;

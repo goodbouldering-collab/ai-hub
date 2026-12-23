@@ -14,17 +14,97 @@ function insert(html, anchor, fragment) {
   return html.replace(anchor, () => fragment + anchor);
 }
 
-const gallery = `
-<div class="visual-frames" aria-hidden="true">
-  <img width="960" height="640" decoding="async" data-src="${images}human-hero.webp" alt="">
-  <img width="960" height="640" decoding="async" data-src="${images}soft-site.webp" alt="">
-</div>
-<div class="visual-nav" hidden role="group" aria-label="メイン写真の切り替え">
-  <span class="visual-count" aria-hidden="true">01 / 03</span>
-  <button type="button" aria-label="前の写真"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button type="button" aria-label="写真の自動切り替えを停止"><svg viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg></button>
-  <button type="button" aria-label="次の写真"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-</div>`;
+// Each public destination has one picture, one benefit and one obvious next step.
+const topics = [
+  { name: 'AI個別相談', label: 'AI個別相談　／　1対1・120分',
+    action: '個別相談の内容・料金を見る', href: '#individual-consultation' },
+  { name: '講習コース', label: '目的で選ぶ講習・相談コース', image: 'human-learn',
+    head: 'あなたの仕事が、', accent: 'そのまま教材に。',
+    text: 'ひとりで始める事業、SNSの動画投稿、録音からの顧客メモ作成。仕事の目的に合う講習を選べます。',
+    action: '講習・相談コースを選ぶ', href: '#packages' },
+  { name: 'AIアプリサイト', short: 'AIサイト', label: 'AIアプリサイト制作', image: 'soft-code',
+    head: '見積もりも、予約も。', accent: 'サイトから受け付ける。',
+    text: 'お客様からよくある問い合わせや、毎回の見積もり。ホームページに、あなたの仕事に合うAI機能を組み込みます。',
+    action: 'AIアプリの活用例を見る', href: '/ai-app-site/' },
+  { name: '制作実績', label: '実際に使われているサイト', image: 'soft-site',
+    head: 'お店の集客から、', accent: '地域の交流会まで。',
+    text: '店舗、ネットショップ、イベント。実際のサイトを開いて、訪れた人が予約や申し込みに進む流れを見てみましょう。',
+    action: '制作実績を見る', href: '#all-works' },
+  { name: 'ブログ', label: '仕事に生かせるAIの実例', image: 'human-build',
+    head: 'AIで何ができる？', accent: '実例からヒントを。',
+    text: 'ChatGPTの音声入力から、スポーツ選手の情報発信まで。身近な使い方と、仕事での工夫を紹介します。',
+    action: 'ブログを読む', href: '/blog/' },
+  { name: '受講資料', label: '予習と復習に使える受講資料', image: 'lesson-site',
+    head: '習ったことを、', accent: 'もう一度、自分で。',
+    text: 'AIへの頼み方、答えの確かめ方、次に使う手順の残し方。図解を見ながら、自分のペースで試せます。',
+    action: '受講資料を開く', href: '/lectures/' },
+  { name: 'オンラインサロン', short: 'サロン', label: 'AIオンラインサロン　／　仮運用中', image: 'soft-salon',
+    head: '新しいAIの中から、', accent: '今、使うものを選ぶ。',
+    text: '毎週火曜の夜、画面を見ながら仕事に役立つ機能を試します。現在は仮運用中です。参加方法はご相談ください。',
+    action: 'サロンの参加方法を見る', href: '#seven-day-courses' },
+  { name: 'よくある質問', short: 'FAQ', label: '受講前によくある質問', image: 'human-hero',
+    head: '初めてでも大丈夫？', accent: '受講前の疑問を解決。',
+    text: '必要なパソコンは？　オンラインでも学べる？　申し込む前に知りたい準備や受講方法をまとめました。',
+    action: 'よくある質問を読む', href: '#faq' },
+];
+
+function tour(heading, advantage, photo) {
+  const slides = topics.map(({name, label, head, accent, text, action, href}, index) => {
+    const title = index === 0 ? heading + advantage :
+      `<h2 class="tour-title">${head}<span>${accent}</span></h2>`;
+    return `<div class="tour-slide" role="group" aria-roledescription="スライド" aria-label="${index+1} / ${topics.length}　${name}"${index ? ' inert aria-hidden="true"' : ''}>
+      <p class="tour-label">${label}</p>
+      ${title}
+      ${text ? `<p class="tour-summary">${text}</p>` : ''}
+      <a class="tour-link" href="${href}">${action}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>`;
+  }).join('');
+  const frames = topics.slice(1).map(t =>
+    `<img width="960" height="640" decoding="async" data-src="${images}${t.image}.webp" alt="">`).join('');
+  const choices = topics.map((t,i) =>
+    `<button type="button" aria-label="${t.name}" aria-pressed="${!i}">${t.short ? `<span>${t.name}</span><span>${t.short}</span>` : t.name}</button>`).join('');
+  return `<!-- tour:start --><div class="hero-tour" role="region" aria-roledescription="カルーセル" aria-label="AI相談のご案内">
+    <div class="tour-stage">
+      ${photo.replace('<figcaption>', '<div class="visual-frames" aria-hidden="true">'+frames+'</div><figcaption>')}
+      <div class="tour-pages">${slides}</div>
+      <div class="visual-nav" hidden role="group" aria-label="スライドの操作">
+        <span class="visual-count" aria-hidden="true">01 / ${String(topics.length).padStart(2,'0')}</span>
+        <button type="button" aria-label="前のスライド"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" aria-label="自動再生を一時停止"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg></button>
+        <button type="button" aria-label="次のスライド"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="tour-choices" hidden role="group" aria-label="見たいスライドを選ぶ">${choices}</div>
+    <span class="tour-status" role="status" aria-atomic="true"></span>
+  </div><!-- tour:end -->`;
+}
+
+function applyTour(html) {
+  // Rebuild from the approved heading and responsive hero picture on every
+  // release, even when the daily snapshot already contains a previous player.
+  const intro = /<div class="visual-intro">([\s\S]*?)(?=<p class=['"]focus-lead['"]>|<\/div><div class=['"]focus-actions['"]>)/;
+  const old = html.match(/<!-- tour:start -->[\s\S]*?<!-- tour:end -->/)?.[0];
+  const part = old || html.match(intro)?.[1];
+  const heading = part?.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0];
+  const advantage = part?.match(/<p id="hero-advantage-title">[\s\S]*?<\/p>/)?.[0] || '';
+  const picture = /<figure\b[^>]*>(?:(?!<\/figure>)[\s\S])*?<figcaption>AIエージェント講習のイメージ<\/figcaption><\/figure>/;
+  const figure = (old || html).match(picture)?.[0];
+  if (!heading || !figure) throw Error('Missing hero heading or artwork');
+  const photo = figure.replace(/\s*<div class="visual-frames"[\s\S]*?(?=<figcaption>)/, '');
+  const player = tour(heading, advantage, photo);
+  if (old) return html.replace(old, () => player);
+  html = html.replace(figure, '').replace(/<!-- glass-hero:20261012 -->\s*<!-- \/glass-hero:20261012 -->/, '');
+  html = html.replace(intro, () => '<div class="visual-intro">' + player);
+  // The service introduction comes before outbound social links.
+  const social = /<nav\b[^>]*id=['"]official-social['"][^>]*>[\s\S]*?<\/nav>/;
+  const links = html.match(social)?.[0];
+  if (links) {
+    const home = /<section\b[^>]*id=['"]top['"][^>]*>[\s\S]*?<\/section>/;
+    if (!home.test(html)) throw Error('Missing top section');
+    html = html.replace(links, '').replace(home, section => section + links);
+  }
+  return html;
+}
 
 const film = `<section class="focus-block" id="visual-film" aria-label="写真を選んでスクロールフィルムを体験">
   <scroll-film inline camera-print src="/scroll-film/camera.mp4" poster="/scroll-film/poster.webp"
@@ -45,7 +125,6 @@ export function applyVisualHome(html, css, js) {
     html = html.replace(/(<div class=['"]focus-hero-copy['"]>)([\s\S]*?)(<div class=['"]focus-actions['"]>)/,
       '$1<div class="visual-intro">$2</div>$3');
     if (!html.includes('class="visual-intro"')) throw Error('Cannot group the existing intro');
-    html = insert(html, '<figcaption>AIエージェント講習のイメージ</figcaption>', gallery);
     html = insert(html, "<section class='focus-block soft' id='lectures'>", film);
     html = insert(html, "<div class='focus-faq'>",
       `<img class="visual-faq" src="${images}human-practice.webp" alt="" width="960" height="640" decoding="async" loading="lazy">`);
@@ -59,6 +138,7 @@ export function applyVisualHome(html, css, js) {
     });
     if (index !== coursePhotos.length) throw Error('Review course photographs after a course menu change');
   }
+  html = applyTour(html);
   // A daily baseline may already contain the earlier read-only preview.
   const section = /<section\b[^>]*\bid="visual-film"[^>]*>[\s\S]*?<\/section>/g;
   if (html.match(section)?.length !== 1) throw Error('Expected one scroll film');

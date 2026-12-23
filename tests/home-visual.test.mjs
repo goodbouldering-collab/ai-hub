@@ -44,3 +44,31 @@ test('replace the previous fixed preview on a published baseline without duplica
   assert.ok(html.includes('photo="/design-system/studio/images/hero-workshop-800.webp"'));
   assert.ok(!html.includes('old-player'));
 });
+
+test('topic slides keep the primary service first and each action attached to its destination', () => {
+  const start = fixture.replace('<figure>', '<figure id="hero-glass-art"><div class="hero-glass-surface"><img src="/hero.webp"></div>');
+  const first = render(start);
+  assert.equal(render(first), first);
+  assert.equal(first.match(/class="hero-tour"/g).length, 1);
+  assert.equal(first.match(/class="tour-slide"/g).length, 8);
+  assert.equal(first.match(/inert aria-hidden="true"/g).length, 7);
+  assert.equal(first.match(/data-src="[^"]+\.webp"/g).length, 7);
+  assert.deepEqual([...first.matchAll(/class="tour-link" href="([^"]+)"/g)].map(m => m[1]),
+    ['#individual-consultation', '#packages', '/ai-app-site/', '#all-works',
+      '/blog/', '/lectures/', '#seven-day-courses', '#faq']);
+  assert.ok(first.includes('仮運用中'));
+  assert.ok(first.includes('src="/hero.webp"'));
+});
+
+test('upgrade an older published gallery without losing the lead, diagnoses or social navigation', () => {
+  const input = fixture.replace('<div class="focus-hero-copy">', '<nav id="official-social"><a href="/social">SNS</a></nav><section id="top"><div class="focus-hero-copy">')
+    .replace('<div class="focus-actions">', '<p class="focus-lead">紹介</p><ul class="focus-trust"></ul><div class="focus-actions">')
+    .replace('<figure>', '<figure><div class="visual-frames"><img data-src="old.webp"></div><div class="visual-nav">old</div>')
+    .replace('</figure>', '</figure></section>');
+  const html = render(input);
+  assert.equal(render(html), html);
+  assert.ok(!html.includes('old.webp'));
+  assert.equal(html.match(/id="official-social"/g).length, 1);
+  assert.ok(html.indexOf('id="official-social"') > html.indexOf('class="tour-link"'));
+  assert.ok(html.includes('<p class="focus-lead">紹介</p><ul class="focus-trust"></ul></div><div class="focus-actions">'));
+});

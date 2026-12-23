@@ -36,68 +36,14 @@
   nav.hidden = false;
   schedule();
 
-  const film = document.querySelector('#visual-film');
-  const canvas = film.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
-  const video = document.createElement('video');
-  video.playsInline = true;
-  video.muted = true;
-  let inView = false, queued = false, target = 0, fetching = false;
-  function seek() {
-    if (video.readyState >= 2 && !video.seeking && Math.abs(video.currentTime - target) > .001) {
-      video.currentTime = target;
-    }
-  }
-  function paint() {
-    if (!inView || motion.matches || video.seeking || video.readyState < 2) return;
-    // The decoder may not expose the first frame on loadeddata. Keep the poster underneath.
-    if (target === 0) ctx.clearRect(0, 0, canvas.width, canvas.height);
-    else ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-    film.classList.add('film-ready');
-    seek();
-  }
-  video.addEventListener('loadeddata', paint);
-  video.addEventListener('seeked', paint);
-  function track() {
-    if (!inView || queued || motion.matches || lite) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
-      const box = canvas.getBoundingClientRect();
-      const progress = (innerHeight * .84 - box.top) / (innerHeight * .70);
-      target = Math.round(Math.min(1, Math.max(0, progress)) * 120) / 24;
-      if (!film.classList.contains('film-ready')) paint();
-      else seek();
-    });
-  }
-  async function loadFilm() {
-    if (!inView || lite || motion.matches || !ctx || !video.canPlayType('video/mp4')) return;
-    track();
-    if (fetching) return;
-    fetching = true;
-    try {
-      const reply = await fetch('/scroll-film/camera.mp4');
-      if (!reply.ok) return;
-      video.src = URL.createObjectURL(await reply.blob());
-      video.load();
-    } catch { /* Keep the still image and the direct link to the interactive demo. */ }
-  }
   motion.addEventListener('change', () => {
     if (motion.matches) { playing = false; schedule(); }
-    else loadFilm();
   });
   if (!('IntersectionObserver' in window)) return;
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     schedule();
   }).observe(art);
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    loadFilm();
-  }, { rootMargin: '550px 0px' }).observe(film);
-  addEventListener('scroll', track, { passive: true });
-  addEventListener('resize', track);
-
   const appear = new IntersectionObserver(entries => {
     for (const item of entries) {
       if (!item.isIntersecting) continue;
@@ -107,6 +53,6 @@
   }, {threshold: 0.04});
   document.querySelectorAll('#blog .editorial-feed__item, #packages .compact-course-card, .course-venue-common, ' +
     '#speaker .focus-split, #all-works .pf-carousel-wrap, #lectures .lecture-carousel-wrap, #flow .focus-step, ' +
-    '#faq .visual-faq, #visual-film .focus-section-head, #contact .focus-contact-inner, #instagram .instagram-track')
+    '#faq .visual-faq, #contact .focus-contact-inner, #instagram .instagram-track')
     .forEach(el => appear.observe(el));
 })();

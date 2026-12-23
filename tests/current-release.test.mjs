@@ -6,7 +6,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 const execute = promisify(execFile);
-import { assertLive, assertManifest, hash, hashes, patchPortfolio, prepare, newsInputs, snapshotCommittedSource } from '../scripts/prepare_current_release.mjs';
+import { refreshPortfolioImage, assertLive, assertManifest, hash, hashes, patchPortfolio, prepare, newsInputs, snapshotCommittedSource } from '../scripts/prepare_current_release.mjs';
 
 test('refuse missing, additional or changed baseline assets', () => {
   for (const actual of [{}, { a: 'x', b: 'y' }, { a: 'y' }]) assert.throws(() => assertManifest(actual, { a: 'x' }));
@@ -177,5 +177,15 @@ with zipfile.ZipFile(sys.argv[1], 'w') as z:
     };
     await assert.rejects(snapshotCommittedSource(fixture.root, directory, 'HEAD', run), /Unsafe archive path|Unsupported archive entry/);
     await assert.rejects(fs.access(path.join(directory, 'escaped')), { code: 'ENOENT' });
+  }
+});
+
+test('published shell updates only the existing portfolio picture and rejects stale references', () => {
+  const name = 'img/portfolio/minanowa.jpg';
+  const from = hash('old'), to = hash('new');
+  const before = 'latest news /' + name + '?v=' + from.slice(0, 12) + ' /another.jpg';
+  assert.equal(refreshPortfolioImage(before, name, from, to), before.replace(from.slice(0, 12), to.slice(0, 12)));
+  for (const html of [before + before, 'other', before.replace(from.slice(0, 12), 'different')]) {
+    assert.throws(() => refreshPortfolioImage(html, name, from, to), /exactly one/);
   }
 });

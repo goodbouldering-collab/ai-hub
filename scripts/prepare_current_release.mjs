@@ -63,6 +63,15 @@ export async function assertLive(contract, request = fetch) {
     }
   }
 }
+export function refreshPortfolioImage(html, name, before, after) {
+  const prefix = '/' + name + '?v=';
+  const oldURL = prefix + before.slice(0, 12);
+  const updatedURL = prefix + after.slice(0, 12);
+  if (html.split(oldURL).length !== 2 || html.includes(updatedURL)) {
+    throw Error('Expected exactly one published card for ' + name);
+  }
+  return html.replace(oldURL, updatedURL);
+}
 export const newsInputs = [
   'site/static/design-system/studio/studio.js', 'site/static/design-system/studio/focused-ux.css', 'site/static/ai-kids/index.html',
   'deployment/home-refresh/visual.css', 'deployment/home-refresh/visual.js', 'scripts/home-visual.mjs',
@@ -178,20 +187,6 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
         }
         if (hasArtCraftArticle) await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
           '--public', generated], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
-        // Only replace portfolio files whose content changed in this release.
-        // Other images stay byte-identical to the verified production baseline.
-        for (const [name, digest] of Object.entries(contract.assets)) {
-          if (/^img\/portfolio\/(?:[a-z0-9-]+\.jpg|manifest\.json)$/.test(name)
-            && digest !== contract.baselineAssets[name]) {
-            const input = path.join(source, 'site/static', name);
-            const target = path.join(generated, name);
-            if (name.endsWith('.json')) {
-              await fs.writeFile(target, (await fs.readFile(input, 'utf8')).replaceAll('\r\n', '\n'));
-            } else {
-              await fs.copyFile(input, target);
-            }
-          }
-        }
         if (contract.url === 'https://aisoudan.net') await updateCanonicalAssets(generated);
         if (contract.homeOrbit === true) {
           const homeFile = path.join(generated, 'index.html');
@@ -255,6 +250,25 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
         for (const name of ['design-system/studio/studio.js', 'design-system/studio/focused-ux.css', 'ai-kids/index.html']) {
           const content = await fs.readFile(path.join(source, 'site/static', name), 'utf8');
           await fs.writeFile(path.join(generated, name), content.replaceAll('\r\n', '\n'));
+        }
+      }
+      // Only replace portfolio files whose content changed in this release.
+      // Other images stay byte-identical to the verified production baseline.
+      for (const [name, digest] of Object.entries(contract.assets)) {
+        if (/^img\/portfolio\/(?:[a-z0-9-]+\.jpg|manifest\.json)$/.test(name)
+          && digest !== contract.baselineAssets[name]) {
+          const input = path.join(source, 'site/static', name);
+          const target = path.join(generated, name);
+          if (name.endsWith('.json')) {
+            await fs.writeFile(target, (await fs.readFile(input, 'utf8')).replaceAll('\r\n', '\n'));
+          } else {
+            await fs.copyFile(input, target);
+            if (contract.publishedNewsShell === true) {
+              const homepage = path.join(generated, 'index.html');
+              const html = await fs.readFile(homepage, 'utf8');
+              await fs.writeFile(homepage, refreshPortfolioImage(html, name, contract.baselineAssets[name], digest));
+            }
+          }
         }
       }
       candidate = await hashes(generated);

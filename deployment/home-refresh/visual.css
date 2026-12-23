@@ -551,3 +551,25 @@ body.studio-home #sticky-cta .sticky-cta-btn * {color:inherit !important}
 #footer-social a[href*="facebook.com/"] svg {color:#0866ff}
 #footer-social a[href*="youtube.com/"] svg {color:#ff0033}
 #footer-social a[href*="tiktok.com/"] svg {filter:drop-shadow(-1px -1px #25f4ee) drop-shadow(1px 1px #fe2c55)}
+
+/* Public navigation — keep slide selection separate from the main action. */
+#site-header .site-nav .nav-link {min-height:44px;display:inline-flex;align-items:center;padding-inline:clamp(7px,.8vw,14px);border-radius:8px}
+#site-header .site-nav a:is(:hover,:focus-visible,[aria-current="page"]) {background:#e1f2ed;color:#073e37}
+#site-header .mobile-public-links {display:grid;gap:7px}
+#site-header #mobile-nav .mobile-public-links>a {display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:11px 16px;border-radius:10px;background:#fff;border:1px solid #cadfd8;color:#123e36}
+#site-header #mobile-nav .mobile-public-links>a:is(:hover,:focus-visible){background:#e6f5ef;border-color:#12695d}
+#site-header #mobile-nav .mobile-nav-panel--public {overscroll-behavior:contain;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+#site-header :focus-visible,#top .hero-tour :focus-visible {outline:3px solid #c36a22;outline-offset:2px}
+#main-content #top .hero-tour .tour-choices:not([hidden]) {gap:6px;padding:10px 0;background:transparent;box-shadow:none}
+#main-content #top .hero-tour .tour-choices:not([hidden]) button {border-radius:8px;border:1px solid #cadbd7;min-height:46px;background:white;color:#164a42;box-shadow:none;line-height:1.35;white-space:normal}
+#main-content #top .hero-tour .tour-choices:not([hidden]) button[aria-pressed=true]{background:#084d44;border-color:#084d44;color:#fff;box-shadow:inset 0 -3px #ffc668}
+#main-content #top .hero-tour .tour-choices:not([hidden]) button:hover:not([aria-pressed=true]){background:#edf7f3;border-color:#407c70}
+#main-content #top .hero-tour .tour-choices:not([hidden]) button[aria-pressed=true] span {color:#fff}
+#main-content #top .visual-nav button {min-width:44px;min-height:44px}
+@media(max-width:740px){
+ #main-content #top .hero-tour .tour-choices:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ #main-content #top .hero-tour .tour-choices:not([hidden]) button{padding:8px 1px;font-size:clamp(11px,3.3vw,14px);letter-spacing:0}
+ #top .tour-slide .tour-link{min-height:50px}
+ #site-header .ux-launcher {min-width:52px;min-height:44px}
+}
+@media(max-width:359px){#main-content #top .hero-tour .tour-choices:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}#main-content #top .hero-tour .tour-choices:not([hidden]) button{font-size:14px}}

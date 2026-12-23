@@ -170,6 +170,13 @@ export function applyVisualHome(html, css, js, featured) {
     if (index !== coursePhotos.length) throw Error('Review course photographs after a course menu change');
   }
   html = applyTour(html, featured);
+  // Mirror the verified navigation, preserving the existing links above the fold.
+  html = html.replace(/<nav id="footer-social"[\s\S]*?<\/nav>/, '');
+  const channels = html.match(/<nav\b[^>]*id=['"]official-social['"][^>]*>([\s\S]*?)<\/nav>/);
+  if (channels && html.includes("<footer")) {
+    const footer = '<nav id="footer-social" aria-label="AI相談の公式SNS（フッター）">' + channels[1] + '</nav>';
+    html = insert(html, "<div class='footer-copy'>", footer);
+  }
   // A daily baseline may already contain the earlier read-only preview.
   const section = /<section\b[^>]*\bid="visual-film"[^>]*>[\s\S]*?<\/section>/g;
   if (html.match(section)?.length !== 1) throw Error('Expected one scroll film');

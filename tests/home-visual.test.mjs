@@ -102,3 +102,12 @@ test('the fourth slide displays the selected screenshot and leads to the full po
   assert.match(html, /トラストゴルフラボ彦根[\s\S]*?href="#all-works"/);
   assert.equal(html.match(/class="tour-slide"/g).length, 8);
 });
+test('home footer mirrors only official links once across daily builds', () => {
+  const links = "<div class='social-links'><a href='https://x.com/example'>X</a></div>";
+  const homepage = fixture.replace("<body>", "<body><section id='top'></section><nav id='official-social'>" + links + "</nav>")
+    .replace("</body>", "<footer><div class='footer-copy'>©</div></footer></body>");
+  const output = render(homepage);
+  assert.equal(render(output), output);
+  assert.equal(output.split(links).length, 3);
+  assert.equal(output.match(/<footer><nav id="footer-social"[^>]+>(.*?)<\/nav>/)?.[1], links);
+});

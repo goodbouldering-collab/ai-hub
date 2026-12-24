@@ -1,5 +1,5 @@
 {
-  "source_sha": "ceba73194a8066350d9c62d497eb74b2aa9f9255",
+  "source_sha": "242a6a827d33f5ea18fe0a592355b61eb92d78fc",
   "assets": {
     ".assetsignore": "ec0958b427cb2b2027325af14449d53893184de7f77e2f2135ae6174446ebf19",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16,7 +16,7 @@
     "ai-kids/assets/parent-child-discovery.png": "6339afd5f741be5a65ae5fc0ec1690bca92303f5300f9b27ac12e84dcb3d8b5f",
     "ai-kids/index.html": "39b0aa1b07ec653eaa3941f628aba9afe9e13f1df7b355248857a065fe76e399",
     "ai-kids/worksheets.html": "3cc1125a967af349d5f5f32973218daa319cd90086a40945b38c63c5c35c1ffb",
-    "ai-news/index.html": "f980b13eabd7e30c730573e77eace331e8d8a95becdcbbb6d60632e72a63b33a",
+    "ai-news/index.html": "d6ba670bb96feb1ebf0ebc92223852364a94f0b1cbc99369bd2734c7810cb5fb",
     "ai-reservation/index.html": "677d5823b1eecb715a2e305e89caabd186302be559f8e3cb0067313cfc382bf3",
     "ai-shift/index.html": "71a1c8c14c72562cded8b430519796e012dad8766994207e92598efa04d97b6f",
     "android-chrome-192x192.png": "463b4c8f666f1630b21541c737247d8424e45d941295a6f86f1a40e8a811d67e",
@@ -61,7 +61,7 @@
     "blog/2026-12-14-chatgpt-basic-to-pro.html": "1b0cc16ef9b5ce940ef7f8851cba1734239da3be7edc06c8338998eefb99c970",
     "blog/2026-12-14-codex-cloudflare.html": "8e32bb3d665eeed26009072c3e6fc8d2e15332b1820f530fe36a8dd0d745c0ef",
     "blog/codex-update-log.html": "6afbaddc4cea55451a194f14844da3f43649458eeab2b877c6400c957ec4f3b2",
-    "blog/index.html": "1b90060b7469f225603004a82773d430338d12e7b53f9a7efd985133d256ec47",
+    "blog/index.html": "f21a5816854bee257b0715093b6813b9f489e531b6173272bd26bbafdb4e5a7d",
     "brand/ai-sodan-favicon-20261011.ico": "7dbf04dc30ef3563f27823b574fcefb0d30d7ae8e146580ed46945abc7e8ab44",
     "brand/ai-sodan-favicon-20261011.svg": "ed5272ab051d774b75fa2272d1f47ffebc0720308bbd7f8d1b312dfbe2ce38f5",
     "brand/ai-sodan-icon-20261011-16.png": "b3cc25fe6b464a92844f517bea4d79010be3eeb9b65c889b51868dbf4734d7ef",
@@ -647,7 +647,7 @@
     "img/wordpress-ai-cms-hero.png": "c511e036983e88c6fa2a8c7764576b78248a8cbc5fb121e5ed29cb6246bd4e49",
     "img/wordpress-ai-cms-php.png": "fbb4c4542bc29c7271c2ee371e3c58bb22fd12eaa4f3b277eb45c0cc24d761f8",
     "img/wordpress-ai-cms-workflow.png": "8e554852292e748eec78a992dfc3b1101b982ccd44e3c664a102406ec9c91ee3",
-    "index.html": "626fcf331cba2c47b0f83265e4e6d61c7b253b437f4e6d7fb495b83c305d4b2a",
+    "index.html": "85bcde9e6e4795428c4321d8a629d50c59b8de29002ca5aba6bb1ee20099dced",
     "instagram-feed.css": "8af761fabd0ea5628b6d61365aa032523909ebd80d1c6b7d3bd43e63d2bdc267",
     "instagram-feed.js": "05b8ee8356ca337a8458b955f97c2e1c4526e61f47edc00585862ebbfe2525e3",
     "instagram/DaItAHfAY4N.webp": "d377543b01239005dea38e25ee574c6a9e9c3fe61b6b58f92ddd7b97fbcccddb",
@@ -702,6 +702,7 @@
     "robots.txt": "efc289b6b03857403b32c90964bbbaa9aeeac9bd7b194e40253255dd8ed56dba",
     "scroll-film/camera.mp4": "6734e92a9c5e19fae381440d4b93f2e23826e5aa9ade80468a2f83a8306730dd",
     "scroll-film/final.webp": "96488fc727e48f0816941f6f22a027b1f69052420de2e2e9092033318a87e433",
+    "scroll-film/frames.webp": "97a9537e993cf9279d4912939269441cdc04446108ae28581c50cc9578833d5e",
     "scroll-film/index.html": "5d52eadefc057474818cfccf185732b2006a87ea04314d5cc43454a910e36ce8",
     "scroll-film/lake.webp": "ccc126421df09747ed85a957a56f5e9ee50692a7169da75898efdc50702c1ea3",
     "scroll-film/poster.webp": "4909ce57db3253c12f59437757960f7e36a11144cd8ba49548859d9aa2e9fbea",
@@ -714,7 +715,7 @@
     "seo-llmo-diagnosis/styles.css": "126cebb0a2a5b91ff10bb399fbc692e8b3187534c5b8abc971a3e807295cffeb",
     "site-20260725.webmanifest": "3b09017f46ce72c106e10d8b04c3aa75006f4eb3f3c07062d97eafb53e83c778",
     "site.webmanifest": "06e515b21ed10f1817777a63ea62f9e0d77f3382fe7469c43d918b91a1ef34ca",
-    "sitemap.xml": "32ae9d18b67b863253e2167757395163eef89ba7625c6d96cd5b218681cf7ac2",
+    "sitemap.xml": "56dc853f3cc03a849f05364511d94c6a8f50102ec34ff010b3507f27d369630f",
     "slides/climbing-history-1.pdf": "26b70307dfae49778053589a63c36c4eced8f4f0898cb0e688c5213ac1423d29",
     "slides/climbing-history-2.pdf": "8bb176e46b709dcb1cc935ecf1d40b9fcb6bcdb31ffd39fb428b20ea70f2b9ab",
     "speaker.html": "af4f4b7274c88bb448516f18a4c4af8687fa18491dad9a05462c92a0b8d0d893",
@@ -865,7 +866,13 @@
     "watch/2026-09-01.html": "049b8aab3aa3dfad1058056d49b1715156cfb36b7dcc17ddffd500f9257254d9",
     "watch/archive.html": "d443d3ac22f9bde7932e9e7735716df91a2e8c40710051e9a2bb24d929ceaa59",
     "watch/index.html": "9b6b9a8a13a7fc27e526fd1fa069487a15edc9e02f4a44a72ee42052f04790e2",
-    "scroll-film/frames.webp": "97a9537e993cf9279d4912939269441cdc04446108ae28581c50cc9578833d5e"
+    "img/editorial-muse-1.webp": "4d661a9b22dfd603592baf31fdd26a6f4ca04ce8f60b0614dec89e5bf01f4f2a",
+    "img/editorial-muse-2.webp": "a80a1c1f9aae94e2036a44bb672134e9c08bfdeeb3ff39ced302be2ad928dc6d",
+    "img/editorial-muse-3.webp": "a6f05eb8dd4847e9de4da119f1b5cb8ad50c6c7598b2000b07556ace0d1458ff",
+    "img/editorial-muse-4.webp": "d5d32f56b276974d47f14db438517163b35e25726f7e2c050f7e69833b462f10",
+    "img/editorial-muse-5.webp": "e06ca61dde7c56a0cd99d6d7cbafa95549c3595ae8cb5e979ae7d5e3d75a8b6c",
+    "img/editorial-muse-hero.webp": "cd905268892b80dc4c3a0fb34723fea87c1e37922306ec4cacfba02cb2b1fe83",
+    "blog/2026-12-24-meta-muse.html": "422617e73bf82180b992c293785fefae3255f1d6551b3488910cd03c09fb8acb"
   },
   "url": "https://aisoudan.net"
 }

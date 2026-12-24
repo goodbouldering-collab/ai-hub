@@ -144,7 +144,12 @@ if __name__ == '__main__':
     parser.add_argument('--chatgpt-guide', action='store_true')
     parser.add_argument('--ai-or-agency', action='store_true')
     parser.add_argument('--codex-cloudflare', action='store_true')
+    parser.add_argument('--meta-muse', action='store_true')
     args = parser.parse_args()
+    if args.meta_muse:
+        build(args.public, slug='2026-12-24-meta-muse', prefix='img/editorial-muse-',
+              names=('hero.webp', '1.webp', '2.webp', '3.webp', '4.webp', '5.webp'))
+        sys.exit(0)
     posts = (
         (args.codex_cloudflare, 'codex-cloudflare', 'pro', 5, 'codex-cloudflare'),
         (args.ai_or_agency, 'ai-or-agency', 'agency', 6, 'ai-or-agency'),

@@ -104,6 +104,8 @@ export const newsInputs = [
   'content/blog/2026-12-14-chatgpt-basic-to-pro.md',
   'content/blog/2026-12-14-ai-or-agency.md',
   'content/blog/2026-12-14-codex-cloudflare.md',
+  'content/blog/2026-12-24-meta-muse.md',
+  ...['hero', 1, 2, 3, 4, 5].map(id => 'site/static/img/editorial-muse-' + id + '.webp'),
   ...['hongo', 'guide', 'agency', 'pro'].flatMap(key =>
     ['hero', ...Array.from({length: {guide: 10, hongo: 3, agency: 6, pro: 5}[key]}, (_, i) => i + 1),
       ...(key === 'hongo' ? [] : ['thumb'])].map(name => 'site/static/img/editorial-' + key + '-' + name + '.webp')),
@@ -212,6 +214,11 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
       if (contract.publishedNewsShell === true && !contract.baselineAssets['img/editorial-agency-hero.webp']) {
         await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
           '--public', generated, '--ai-or-agency'], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
+        await updateCanonicalAssets(generated);
+      }
+      if (contract.publishedNewsShell === true && !contract.baselineAssets['blog/2026-12-24-meta-muse.html']) {
+        await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
+          '--public', generated, '--meta-muse'], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
         await updateCanonicalAssets(generated);
       }
       if (contract.homeSolopreneur === true) {

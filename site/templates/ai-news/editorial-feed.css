@@ -100,6 +100,13 @@ body.studio-theme.studio-editorial.studio-home main > #ai-news.editorial-feed-ho
   object-position: center;
   transform: none;
 }
+/* Preserve the lettering on illustrated covers in the compact rows. */
+body.studio-editorial .editorial-feed .editorial-feed__media:has(img[src*="/img/editorial-"]) {
+  background: #f9f6ed;
+}
+body.studio-editorial .editorial-feed .editorial-feed__media img[src*="/img/editorial-"] {
+  object-fit: contain !important;
+}
 .editorial-feed .editorial-feed__body { min-width: 0; padding: 0; }
 .editorial-feed .editorial-feed__meta {
   display: flex;

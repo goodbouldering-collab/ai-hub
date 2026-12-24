@@ -297,38 +297,8 @@
 #main-content #blog #editorial-feed-title::before {
   content:"●  JOURNAL"; display:block; font-size:12px; color:#825021; letter-spacing:.13em; margin-bottom:12px;
 }
-#main-content #blog .editorial-feed__list {
-  display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important;
-  gap:clamp(14px,1.9vw,30px) !important; border:0 !important; padding:0 !important; list-style:none;
-}
-#main-content #blog :is(.editorial-feed__item,#ai-news),
-#main-content #blog :is(.editorial-feed__item,#ai-news) :is(.editorial-feed__row,.editorial-feed__body,.editorial-feed__media,.editorial-feed__title) {
-  display:block !important; width:100% !important; min-width:0 !important; max-width:none !important;
-  height:auto !important; max-height:none !important; padding:0 !important; margin:0 !important; border:0 !important;
-  overflow:visible !important; white-space:normal !important;
-}
-#main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__media {
-  aspect-ratio:1.55 !important; overflow:hidden !important; border-radius:18px !important;
-}
-#main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__media img {
-  display:block !important; width:100% !important; height:100% !important; max-width:none !important;
-  object-fit:cover !important; border-radius:0 !important;
-}
-#main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__meta {
-  margin:14px 0 8px !important; flex-wrap:wrap !important; gap:6px !important;
-}
-#main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__title {
-  font-size:clamp(16px,1.28vw,21px) !important; line-height:1.6 !important; text-wrap:pretty; overflow-wrap:anywhere;
-}
+/* Keep the shared one-column editorial feed, including the AI news row. */
 #main-content #blog .editorial-feed__row:hover .editorial-feed__title {color:var(--pine) !important}
-@media(max-width:1000px) {
-  #main-content #blog .editorial-feed__list {grid-template-columns:repeat(2,minmax(0,1fr)) !important; row-gap:22px !important}
-}
-@media(max-width:580px) {
-  #main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__title {font-size:14px !important;line-height:1.5 !important}
-  #main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__media {border-radius:12px !important}
-  #main-content #blog :is(.editorial-feed__item,#ai-news) .editorial-feed__meta {margin:8px 0 4px !important;gap:4px !important}
-}
 /* The first consultation has less text so give its photo the extra room. */
 #main-content #packages #course-voices .compact-course-grid {gap:clamp(16px,2vw,32px) !important}
 #main-content #packages #course-voices .compact-course-card {

@@ -1,0 +1,77 @@
+@media (min-width:901px) and (max-width:1024px) {
+  #site-header .site-logo-context {display:none!important}
+  #site-header .site-logo {flex:none!important;white-space:nowrap}
+  #site-header .site-nav {gap:5px!important}
+  #site-header .site-header-inner {padding-inline:14px!important;gap:8px!important}
+}
+/* Course guide */
+/* Existing mint palette, with scoped styles for the booking links and dialog. */
+#top .consult-choices {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:12px auto 6px;
+}
+#top .consult-choices a {
+  display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:2px 10px; padding:10px 18px; min-height:48px; box-sizing:border-box;
+  font-weight:750; font-size:16px; color:#075b55; background:white;
+  border:1px solid #08736c; border-radius:12px; line-height:1.5; text-decoration:none;
+}
+#top .consult-choices a:first-child {background:#086a61;color:#fff}
+#top .consult-choices a span {font-size:14px;font-weight:650;color:inherit}
+#top .consult-choices a:hover {text-decoration:underline;text-underline-offset:4px}
+#main-content :is(#packages, #contact, #packages .compact-course-card) {scroll-margin-top:16px!important}
+#packages p.booking-note {
+  margin:0 auto 22px; max-width:48em; line-height:1.75; font-size:14px;
+  color:#3b5552; text-align:center; text-wrap:pretty;
+}
+#contact .consult-options {margin:10px 0 0;font-size:14px;line-height:1.75}
+#contact .consult-options a {display:inline-block;padding:5px;color:inherit!important;text-decoration:underline;text-underline-offset:3px}
+body:has(#diagnoseModal.open) {overflow:hidden}
+#diagnoseModal {z-index:2147483600}
+#diagnoseModal .diagnose-box {
+  background:#fff; color:#153c37; border-radius:18px; max-height:calc(100dvh - 38px);
+  overflow:auto; overscroll-behavior:contain; box-sizing:border-box;
+}
+#diagnoseModal .diagnose-close {top:4px;right:5px;min-height:44px;min-width:44px;color:#324e48}
+#diagnoseModal .diagnose-head {padding-right:24px}
+#diagnoseModal .diag-opt {color:#163d37;background:#fff;border:1px solid #94bbb4;min-height:46px;line-height:1.6}
+#diagnoseModal .diag-opt:hover {background:#edf9f6}
+#diagnoseModal :is(.diag-back,.diag-free,.diag-restart) {
+  display:inline-block; background:none; border:0; padding:10px 12px; min-height:44px;
+  font:inherit; font-size:14px; font-weight:650; color:#09655f; text-decoration:underline;
+  text-underline-offset:4px; cursor:pointer;
+}
+#diagnoseModal .diag-result-badge {margin:0;color:#075d55;background:#edf9f6;line-height:1.6;font-size:17px;letter-spacing:0!important;text-wrap:balance}
+#diagnoseModal .diag-result-meta {margin:8px 0 16px;color:#075d55;font-size:15px}
+#diagnoseModal .diag-result-desc {text-align:left;font-size:15px;color:#223d37}
+#diagnoseModal .diag-result .btn-primary {background:#086a61!important;color:#fff!important;border-color:#086a61!important;box-shadow:none!important;white-space:normal;line-height:1.6;box-sizing:border-box}
+:is(.consult-choices,#diagnoseModal,.consult-next,.consult-more) :is(a,button,summary):focus-visible {outline:3px solid #be6506;outline-offset:2px}
+@media(max-width:600px){
+  #top .consult-choices {display:grid; grid-template-columns:1fr 1fr; gap:7px}
+  #top .consult-choices a {font-size:15px;flex-direction:column; padding:9px 1px}
+  #top .consult-choices a span {font-size:13px}
+  #packages p.booking-note {text-align:left}
+  #diagnoseModal {padding:12px}
+  #diagnoseModal .diagnose-box {padding:20px 16px}
+  #diagnoseModal .diag-opt {font-size:15px;padding:10px}
+}
+/* Reading pages */
+body .tr-section a.consult-index {display:inline-block;color:#08665d;padding:8px 0;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+body :is(aside.consult-next,details.consult-more) {
+  box-sizing:border-box; display:block; margin:32px auto 16px; max-width:48rem;
+  border:1px solid #bfdcd4; border-radius:14px; padding:16px 20px;
+  background:#f2faf7; color:#163d37; font-size:16px; line-height:1.75;
+}
+body :is(.consult-next,.consult-more) p {margin:0 0 6px;font:inherit;color:inherit}
+body :is(.consult-next,.consult-more) a {
+  color:#06625a; padding:9px 0; text-decoration:underline; text-underline-offset:4px;
+  text-decoration-thickness:1px; font-weight:700;
+}
+body .consult-next a {display:inline-block;max-width:100%;margin-right:1.2em}
+body .consult-more summary {cursor:pointer;color:#075d55;font-weight:700}
+body .consult-more ul {margin:8px 0 0;padding:0;list-style:none}
+body .consult-more li a {display:block;overflow-wrap:anywhere}
+body .consult-more[open] summary {margin-bottom:14px}
+@media(max-width:600px){
+  body .consult-next a {margin-right:0;display:block}
+  body :is(aside.consult-next,details.consult-more) {padding:14px;font-size:15px}
+}

@@ -1,0 +1,262 @@
+"""Maintain consultation paths on the verified public snapshot without reserializing articles."""
+from html import escape
+from pathlib import Path
+import re
+import sys
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
+
+from bs4 import BeautifulSoup
+
+ORIGIN = "https://aisoudan.net"
+SOURCE = Path(__file__).resolve().parents[1] / "deployment/home-refresh"
+HOME_DESCRIPTION = ("滋賀県彦根市とオンラインで、AIの使い方を個別に学べます。"
+                    "ChatGPTの基本から集客、業務の効率化、AIを使うサイトの制作まで。"
+                    "準備相談は20分無料、個別相談は120分8,800円です。")
+BLOG_DESCRIPTION = ("彦根のAI相談で扱う、仕事に役立つAIの実例と手順。"
+                    "ChatGPTの使い方、Codexでの開発、集客や予約の工夫を紹介します。")
+OLD_BLOG = "AIハブのブログ一覧。Codex、Claude Code、生成AI活用、AIコーディングの実践記録。"
+OLD_HOME = ("AI相談は、彦根・滋賀の事業者のためのAI相談・業務改善・伴走支援です。"
+            "AI個別相談とAIコーディング講習で、相談から実装・公開・運用まで一段ずつ進めます。")
+
+# Only these generated blocks are replaced on subsequent daily builds.
+BLOCK = re.compile(r'<!-- consultation:[\w-]+ -->.*?<!-- /consultation -->', re.S)
+COURSES = {"packages", "individual-consultation", "ai-solopreneur", "voice-memo-course",
+           "business-consultation", "contact", "ai-app-site", "seven-day-courses", "salon-status"}
+
+
+def block(key, markup):
+    return f"<!-- consultation:{key} -->{markup}<!-- /consultation -->"
+
+
+def insert_before(html, marker, part):
+    if html.count(marker) != 1:
+        raise ValueError(f"Expected one {marker} for consultation guide")
+    return html.replace(marker, part + marker)
+
+
+def path_key(url):
+    path = urlsplit(url).path.lstrip("/")
+    if not path or path.endswith("/"):
+        return path + "index.html"
+    return path if Path(path).suffix else path + ".html"
+
+
+def pages(root):
+    for entry in ElementTree.parse(root / "sitemap.xml").iter():
+        if entry.tag.rsplit("}", 1)[-1] != "loc":
+            continue
+        url = entry.text
+        if not url.startswith(ORIGIN + "/") or ".." in url:
+            raise ValueError("Unexpected sitemap entry")
+        yield path_key(url), url
+
+
+def menu(html):
+    # The logo already links to the homepage. Reuse its duplicate navigation slot.
+    html = re.sub(r"""(class=['"]word-ai['"]>)AIclimb</span>""", r"\1AI相談</span>", html)
+    html = html.replace("AIclimb（AI相談）トップへ", "AI相談トップへ")
+    html = html.replace("href='/#packages'>講習</a>", "href='/#packages'>講習・料金</a>")
+    return re.sub(r"""href=(['"])/#top\1>(<span>)?ホーム(?=</)""",
+                  r"href=\1/#packages\1>\2講習・料金", html)
+
+
+def homepage(html):
+    html = html.replace(OLD_HOME, HOME_DESCRIPTION)
+    html = re.sub(r"  // ---- 迷ったら60秒診断.*?(?=  /\* スクロールで要素を)", "", html, flags=re.S)
+    guide = (SOURCE / "course-guide.mjs").read_text(encoding="utf-8")
+    html = insert_before(html, "</body>", block("guide", f'<script type="module">{guide}</script>'))
+    html = html.replace("id='diagnose-title'>メニュー選択フロー", "id='diagnose-title'>あなたに合う講習・相談")
+    html = html.replace("いまの仕事に合う入口を、3つの質問で整理します。", "3つの質問で、相談先と伝え方がわかります。")
+    html = html.replace("「AI学習」の始め方がわかる", "3問で、相談先がわかる")
+    html = html.replace("「URL入力だけ」3秒でわかる", "サイトのURLで調べる")
+    html = html.replace("「AI使えてるレベル」がわかる", "10問で、次の課題がわかる")
+    intro = ('<p class=\'focus-lead\'>「予約の返信を楽にしたい」「SNSからお客さまを増やしたい」。'
+             '今の仕事を題材に、AIの使い方を一緒に試します。</p>')
+    html = re.sub(r"<p class='focus-lead'>.*?</p>", intro, html, count=1, flags=re.S)
+    html = html.replace("<li>対面・オンライン可</li>", "<li>彦根・オンライン可</li>")
+    choices = ('<div class="consult-choices"><a href="#contact">まず相談する<span>20分・無料</span></a>'
+               '<a href="#individual-consultation">個別に学ぶ<span>120分・8,800円</span></a></div>')
+    html = insert_before(html, "<p class='focus-lead'>", block("choices", choices))
+    # Keep the Square links in the course cards as the only checkout destinations for this guide.
+    notice = ('<p class="booking-note">予約はSquareで受け付けます。'
+              '共通の予約画面には「Notエステ彦根」と表示されます。講座名と料金をご確認ください。</p>')
+    html = insert_before(html, "<div class='course-menu-unified'", block("notice", notice))
+    html = re.sub(r'(<article class="compact-course-card offer-card" data-editorial-course="20261011")>'
+                  r'(?=[^<]*<img [^>]*チームでの打ち合わせ)', r'\1 id="business-consultation">', html)
+    html = html.replace("AI録音講座を予約 →", "録音講座を予約（AI音声メモ講座） →")
+
+    html = html.replace("Squareで制作相談を申し込む →", "制作の相談を予約する（20分無料） →")
+    html = html.replace("似た課題を相談する</a>", "似た課題を相談する（20分無料）</a>")
+    html = html.replace("AIコーディング講習 120分</span>", "AIコーディングの実践資料</span>")
+    html = html.replace("順番に学ぶAIコーディング講習。", "順番に学べる資料です。")
+    html = html.replace("<div class='pf-host'>aiclimb.aiclimb.workers.dev</div>", "<div class='pf-host'>aisoudan.net</div>")
+    html = re.sub(r"(<div class='pf-host'>aisoudan.net</div>[^<]*<div class='pf-meta'><span[^>]*>[^<]+</span>"
+                  r"<span class='pf-chip'>)Vercel</span>", r"\1Cloudflare</span>", html)
+    html = html.replace("困っている仕事を聞かせてください。</h2>", "まずは20分、無料で相談</h2>")
+    html = html.replace("AI相談で、今の仕事に合う題材と進め方を一緒に整理します。</p>",
+                        "困っている仕事を一つお聞かせください。何から試すか、どの講習が合うかを一緒に整理します。</p>")
+    details = ('<p class="consult-options">彦根のグッぼる、またはオンライン（LINE通話）を選べます。'
+               '予約画面の店舗名は「Notエステ彦根」です。'
+               '<br>日程が合わない方は<a href="mailto:goodbouldering@gmail.com">メールで問い合わせる</a></p>')
+    html = insert_before(html, "</div><a class='focus-btn' href='https://book.squareup.com", block("contact", details))
+    html = html.replace("AI無料準備相談20分を予約する</a>", "無料相談の空き日時を見る →</a>")
+    # Avoid covering a course's own buttons with a different paid offer on small screens.
+    html = html.replace("var show = y > 520;", """var courseList = document.getElementById('packages').getBoundingClientRect();
+      var show = y > 520 && !(courseList.top < window.innerHeight && courseList.bottom > 0);""")
+    return html
+
+
+def service_page(html):
+    for old, new in {
+        "AIアプリサイト制作を無料相談する": "制作を相談する（20分無料）",
+        "この作業を無料相談する": "この作業を相談する（20分無料）",
+        "無料相談の日程を見る": "無料相談の空き日時を見る（20分）",
+        "無料相談で話してみる": "無料相談を予約する（20分）",
+        "AIアプリサイトを無料相談する": "制作を相談する（20分無料）",
+    }.items():
+        html = html.replace(old + " <span", new + " <span")
+    note = block("square", '<p><small>予約にはSquareを使います。店舗名は「Notエステ彦根」と表示されます。</small></p>')
+    return re.sub(r"(<div class='app-site-actions'>.*?</div>)", lambda m: m.group(0) + note,
+                  html, count=1, flags=re.S)
+
+
+def fix_links(html):
+    html = html.replace("href='/#courses'", "href='/#packages'").replace(
+        "href='/portfolio.html'", "href='/#all-works'")
+    html = re.sub(r'<a href="https://goodbouldering\.com/\?pid=188553378"[^>]*>AIエージェント講習を予約する</a>',
+                  '<a href="/#ai-solopreneur">現在の講習内容・料金を見る</a>', html)
+    html = re.sub(r'<a class="btn primary" href="https://book\.squareup\.com/[^"]+/S7GERYVDIPRV76DKXCC3WJWH"'
+                  r'[^>]*>AIコーディング講習を予約する</a>',
+                  '<a class="btn primary" href="/#contact">学び方を相談する（20分無料）</a>', html)
+    html = re.sub(r'<li><a href="/slides/climbing-history-\d.html">[^<]+・ブラウザ版</a></li>\n?', '', html)
+    html = re.sub(r'(/slides/climbing-history-[12])\.html', r'\1.pdf', html)
+    html = html.replace("投影用HTML", "PDF").replace("AIコーディング講習 120分</div>", "AIコーディングの実践資料</div>")
+    html = html.replace("AIコーディング講習を見る", "AIコーディングの資料を見る")
+    html = html.replace("順番に学ぶAIコーディング講習。", "順番に学べる資料です。")
+    html = html.replace("AI相談へ相談する</a>", "20分の無料相談へ</a>")
+    return html.replace("最初はブラウザ版を画面で見て、配布や書き込みが必要なときだけPDFを使います。",
+                        "スライドはPDFで開けます。画面での投影や、配布、書き込みにお使いください。")
+
+
+def has_route(doc, url):
+    main = doc.find("main") or doc.find(class_="content-wrap")
+    if main is None:
+        raise ValueError(f"No reading area in {url}")
+    for link in main.select("a[href]"):
+        target = urlsplit(urljoin(url, link["href"]))
+        if target.netloc == "aisoudan.net" and path_key(target.geturl()) == "index.html" and target.fragment in COURSES:
+            return True
+        if target.netloc == "book.squareup.com":
+            return True
+    return False
+
+
+def invitation(key):
+    if "solopreneur-hongo" in key:
+        prompt = "選手や個人で活動する方へ。応援してくれる人に、どんな発信を届けたいですか？"
+        target, action = "ai-solopreneur", "AIソロプレナー講習の内容・料金を見る"
+    elif "chatgpt-basic" in key:
+        prompt = "自分のパソコンで、音声入力やプロジェクトの使い分けを試しませんか？"
+        target, action = "individual-consultation", "AI個別相談の内容・料金を見る"
+    elif any(word in key for word in ("rag-design", "business-system")):
+        prompt = "社内の資料検索や、毎日の事務をAIで楽にしたい方へ。"
+        target, action = "business-consultation", "事業向けの相談を見る（初回30分無料）"
+    elif any(word in key for word in ("wordpress", "emdash", "site-publishing")):
+        prompt = "今のサイトで、問い合わせや予約をもっと簡単にしたい方へ。"
+        target, action = "ai-app-site", "サイト制作の内容・料金を見る"
+    elif "lectures/index" in key or "ai-news/index" in key:
+        prompt = "どこから学ぶか迷ったら、今の仕事で試したいことから選べます。"
+        target, action = "packages", "講習・相談の内容と料金を見る"
+    elif any(word in key for word in ("codex", "ai-agent", "ai-manager")):
+        prompt = "自分の仕事を一つ持ち込んで、AIと一緒に試作品を作りませんか？"
+        target, action = "ai-solopreneur", "AIソロプレナー講習の内容・料金を見る"
+    else:
+        prompt = "ご自身の仕事で試したいことを、講師と一緒に進められます。"
+        target, action = "individual-consultation", "AI個別相談の内容・料金を見る"
+    return block("next", '<aside class="consult-next" aria-label="相談と講習の案内">'
+                 f'<p>{prompt}</p><a href="/#{target}">{action} →</a>'
+                 '<a href="/#contact">まずは20分、無料で相談する →</a></aside>')
+
+
+def archive(html, catalog):
+    html = html.replace(OLD_BLOG, BLOG_DESCRIPTION).replace(
+        "AIハブのブログです。講習・制作・AI活用の現場から、実際に使える視点を残していきます。",
+        '実際の仕事でAIを試した記録と、手順をまとめました。'
+        '<a class="consult-index" href="/#packages">講習と料金を見る →</a>')
+    html = html.replace("AIハブ初のブログ。", "AI相談の最初の記事。")
+    html = html.replace('content="ブログ"', 'content="AI相談のブログ｜仕事で試せるAIの使い方"')
+    visible = {path_key(urljoin(ORIGIN + "/blog/", href)) for href in
+               re.findall(r'<a [^>]*href=["\x27]([^"\x27]+)["\x27]', html)}
+    older = [f'<li><a href="{escape(url)}">{escape(title)}</a></li>'
+             for page, (url, title, _) in sorted(catalog.items(), reverse=True)
+             if page.startswith("blog/20") and page not in visible]
+    if older:
+        more = ('<details class="consult-more"><summary>過去の記事も読む（' + str(len(older)) + '本）</summary>'
+                '<p>掲載当時の内容です。講習の料金や日程は、<a href="/#packages">今の案内</a>をご覧ください。</p>'
+                '<ul>' + "".join(older) + '</ul></details>')
+        html = insert_before(html, "</div></div><footer>", block("more", more))
+    return html
+
+
+def build(root):
+    targets = dict(pages(root))
+    catalog = {}
+    style = (SOURCE / "consultation.css").read_text(encoding="utf-8")
+    common, content = style.split("/* Course guide */")
+    home_css, reading_css = content.split("/* Reading pages */")
+    # Index the approved public URLs only. Never discover local drafts from the filesystem.
+    for key in [k for k in targets if k != "blog/index.html"] + ["blog/index.html"]:
+        page = root / key
+        original = page.read_text(encoding="utf-8")
+        html = BLOCK.sub("", original)
+        if key == "index.html":
+            html = homepage(html)
+        elif key == "blog/index.html":
+            html = archive(html, catalog)
+        elif "app-site-actions" in html and "AW5O5XSBHLEHYUBHLZUGFKYE" in html:
+            html = service_page(html)
+        elif key.startswith(("lectures/", "blog/")) or key == "programming-map.html":
+            html = fix_links(html)
+            if key.startswith("blog/2026-06-17-"):
+                html = html.replace("content='AIハブ初のブログ。", "content='AI相談の最初の記事。")
+                html = html.replace('content="AIハブ初のブログ。', 'content="AI相談の最初の記事。')
+            if key == "programming-map.html":
+                html = html.replace("AIコーディング講習｜Codex・Claude Code実践", "AIコーディングの資料｜Codex・Claude Code実践")
+                html = html.replace("順番に学べる、彦根のAIコーディング講習。", "順番に学べる実践資料です。")
+                html = html.replace("次に増やすとよい内容", "実習で用意するもの").replace(
+                    "実際の受講者ワーク、修正前後のスクリーンショット、失敗例の差分、講師のレビュー例、Codexで作った教材の更新履歴を追加すると、受講資料としてさらに強くなります。",
+                    "直したい画面と、どう変えたいかを書いたメモがあると始めやすくなります。お客さまの名前や連絡先は、架空の例に置き換えてください。")
+        html = menu(html)
+        doc = BeautifulSoup(html, "html.parser")
+        title = doc.select_one('meta[property="og:title"]')["content"]
+        description = doc.select_one('meta[name="description"]')["content"]
+        catalog[key] = (targets[key], title, description)
+        if key.startswith(("blog/20", "lectures/", "ai-news/")):
+            # The home/admin pair keeps its common title. Match existing article tabs.
+            if key.startswith(("blog/", "lectures/")):
+                html = html.replace("<title>AI相談</title>", f"<title>{escape(title)} | AI相談</title>")
+            if not has_route(doc, targets[key]):
+                html = insert_before(html, "</main>", invitation(key))
+        scoped = common
+        if key == "index.html":
+            scoped += home_css
+        elif "<!-- consultation:next -->" in html or key == "blog/index.html":
+            scoped += reading_css
+        html = insert_before(html, "</head>", block("style", f"<style>{scoped}</style>"))
+        if original != html:
+            page.write_text(html, encoding="utf-8", newline="\n")
+
+    short = root / "llms.txt"
+    summary = short.read_text(encoding="utf-8").replace("https://aiclimb.aiclimb.workers.dev", ORIGIN)
+    summary = summary.replace("[AIコーディング講習]", "[AIコーディングの実践資料]")
+    short.write_text(summary, encoding="utf-8", newline="\n")
+    full = root / "llms-full.txt"
+    introduction = full.read_text(encoding="utf-8").split("\n## ", 1)[0].rstrip()
+    entries = [f"## {title}\n\n{url}\n\n{description}" for url, title, description in
+               (catalog[key] for key in targets)]
+    full.write_text(introduction + "\n\n" + "\n\n".join(entries) + "\n", encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    build(Path(sys.argv[1]))

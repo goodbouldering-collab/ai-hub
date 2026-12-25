@@ -1,4 +1,4 @@
-"""Build the combined news resource and its pinned home-blog entry.
+"""Build the combined news resource and its standalone morning teaser.
 
 The templates preserve the verified public layout during the Cloudflare migration.
 Use --base-assets only with the immutable release manifest; never use dirty public/.
@@ -28,6 +28,7 @@ from core.soft_studio import remove_soft_playground
 from core.instagram_feed import apply_instagram_feed
 from core.hero_copy import apply_hero_copy
 from core.diagnosis_copy import apply_diagnosis_copy
+from core.daily_spotlight import SPOT, decorate
 from core.daily_news import normalize_daily_ai_news, render_daily_ai_news
 from core.news_images import strip_news_images
 from core.friendly_home import apply_public_logo
@@ -86,7 +87,7 @@ def render_feature(news: dict, label: str, modified: str | None = None) -> str:
     )
 
 
-def build_on_published_shell(base_assets: Path, output: Path, body: str, modified: str, label: str) -> dict:
+def build_on_published_shell(base_assets: Path, output: Path, body: str, modified: str, label: str, edition: dict) -> dict:
     """Refresh dates and article content without reapplying unrelated presentation."""
     manifest = json.loads((ROOT / "content/ai-news/release-baseline.json").read_text(encoding="utf-8"))
     actual = {p.relative_to(base_assets).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -107,20 +108,19 @@ def build_on_published_shell(base_assets: Path, output: Path, body: str, modifie
         if article.count(marker) != 1:
             raise ValueError("Expected one article shell marker: " + marker)
         article = article.replace(marker, value)
-    results = {"ai-news/index.html": article}
+    results = {"ai-news/index.html": decorate(article, "ai-news/index.html", edition)}
     for name in ("index.html", "blog/index.html"):
         document = (base_assets / name).read_text(encoding="utf-8")
         entry = r'(<a class="editorial-feed__row editorial-feed__news" href="/ai-news/">.*?</a>)'
         stamp = fr'<time datetime="({date_pattern})">\1</time>'
-        document = replace_once(entry, lambda row: replace_once(
-            stamp, lambda _: f'<time datetime="{modified}">{modified}</time>', row[0]), document)
+        if SPOT not in document:
+            document = replace_once(entry, lambda row: replace_once(
+                stamp, lambda _: f'<time datetime="{modified}">{modified}</time>', row[0]), document)
         if name == "index.html":
-            document = replace_once(fr'(<li id="ai-news" data-news-date="){date_pattern}(")',
-                                    lambda row: row[1] + modified + row[2], document)
             popup_template = (TEMPLATES / "diagnosis-popups.html").read_text(encoding="utf-8").rstrip("\n")
             document = replace_once(r"<!-- diagnosis-popups:start -->.*?<!-- diagnosis-popups:end -->",
                                     lambda _: popup_template, document)
-        results[name] = apply_reading_levels(document)
+        results[name] = decorate(apply_reading_levels(document), name, edition)
     sitemap = (base_assets / "sitemap.xml").read_text(encoding="utf-8")
     results["sitemap.xml"] = replace_once(
         fr"(<loc>{re.escape(page_url)}</loc>\s*<lastmod>){date_pattern}(</lastmod>)",
@@ -158,7 +158,7 @@ def build(output: Path, base_assets: Path | None = None, *, preserve_baseline_pr
     if published_shell:
         if base_assets is None:
             raise ValueError("The published shell requires a verified asset baseline")
-        return build_on_published_shell(base_assets, output, news_html + codex_html, modified, label)
+        return build_on_published_shell(base_assets, output, news_html + codex_html, modified, label, original_news)
     article = (TEMPLATES / "page.html").read_text(encoding="utf-8")
     article = article.replace("{{NEWS_AND_CODEX}}", news_html + codex_html).replace("{{UPDATE_LABEL}}", label).replace("{{UPDATE_DATE}}", modified)
     compact_css = (TEMPLATES / "compact.css").read_text(encoding="utf-8")

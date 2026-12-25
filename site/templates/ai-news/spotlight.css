@@ -1,0 +1,35 @@
+.daily-spotlight{box-sizing:border-box;scroll-margin-top:100px;margin:18px auto 24px;width:min(1140px,calc(100% - 64px));padding:0}
+.tr-section .daily-spotlight{width:100%;margin:18px 0}
+body .daily-spotlight+#blog{margin-top:0!important;padding-top:12px!important}
+.daily-spotlight>a,.morning-quiz{border:1px solid #badad2;border-radius:16px;background:linear-gradient(105deg,#fff6dc 0%,#f9fbf6 32%,#e7f7f1 100%);color:#153b38!important}
+.daily-spotlight>a{display:flex;gap:14px;align-items:center;text-decoration:none!important;padding:8px 14px 8px 9px;line-height:1.45;box-sizing:border-box}
+.daily-spotlight>a:hover,.daily-spotlight>a:focus-visible{border-color:#087365;box-shadow:0 3px 12px #0a5d501a}
+.daily-spotlight a>img{display:block;object-fit:cover;width:56px;height:52px;border-radius:10px}
+.morning-brand{font-size:18px;font-weight:800;white-space:nowrap}
+.daily-spotlight time{color:#3c6059;font-weight:650;font-size:14px;white-space:nowrap}
+.morning-question{display:flex;flex:1;align-items:center;gap:12px;min-width:0;font-size:16px}
+.morning-question em,.morning-quiz summary span{color:#744208;background:#ffe4a1;white-space:nowrap;font-size:13px;font-weight:750;padding:4px 9px;border-radius:7px;font-style:normal}
+.morning-open,.morning-quiz summary b{white-space:nowrap;background:#07685e;color:white;border-radius:22px;padding:9px 15px;font-size:14px;font-weight:700}
+.morning-quiz{margin:10px 0 5px;overflow:hidden}
+.morning-quiz details{margin:0!important;padding:0!important;background:none!important;border:0!important}
+body .morning-quiz summary{display:flex;align-items:center;gap:12px;padding:12px;list-style:none;font-size:16px;color:#153b38;cursor:pointer;line-height:1.55}
+.morning-quiz summary::-webkit-details-marker{display:none}
+.morning-quiz summary strong{flex:1;color:#153b38}
+.morning-quiz summary b:after{content:"答えを見る ＋"}
+.morning-quiz details[open] summary b:after{content:"閉じる －"}
+.morning-answer,.morning-note{display:block;padding:0 14px 12px;font-size:15px;line-height:1.75}
+.morning-quiz a{color:#075a50!important;text-decoration:underline;white-space:nowrap}
+.daily-ai-news__item[id]{scroll-margin-top:100px}
+@media(max-width:820px){
+.daily-spotlight{width:calc(100% - 32px);margin:12px auto}
+.daily-spotlight>a{display:grid;grid-template-columns:34px auto 1fr auto;gap:6px 8px;padding:9px 11px}
+.daily-spotlight a>img{width:34px;height:34px;border-radius:8px}
+.morning-brand{font-size:15px}.daily-spotlight time{font-size:12px}
+.morning-question{grid-column:1/-1;gap:7px;font-size:14px;line-height:1.5;align-items:baseline}
+.morning-open,.morning-quiz summary b{font-size:12px;padding:7px 10px}
+.morning-question em,.morning-quiz summary span{padding:3px 6px;font-size:12px}
+body .morning-quiz summary{display:grid;grid-template-columns:auto 1fr;gap:6px;font-size:15px}
+.morning-quiz summary b{justify-self:end;grid-area:1/2}
+.morning-quiz summary strong{grid-column:1/-1}
+}
+@media(max-width:365px){.daily-spotlight a>img{display:none}.daily-spotlight>a{grid-template-columns:auto 1fr auto}.morning-open{padding:6px}}

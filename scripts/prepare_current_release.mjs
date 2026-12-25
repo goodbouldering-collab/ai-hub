@@ -73,6 +73,7 @@ export function refreshPortfolioImage(html, name, before, after) {
   return html.replace(oldURL, updatedURL);
 }
 export const newsInputs = [
+  'scripts/build_contact_paths.py', 'deployment/home-refresh/course-guide.mjs', 'deployment/home-refresh/consultation.css',
   'site/static/design-system/studio/studio.js', 'site/static/design-system/studio/focused-ux.css', 'site/static/ai-kids/index.html',
   'deployment/home-refresh/visual.css', 'deployment/home-refresh/visual.js', 'scripts/home-visual.mjs',
   'site/scroll-film', 'deployment/home-refresh/orbit.css', 'scripts/home-orbit.mjs', 'scripts/archive-menu.mjs', 'core', 'config', 'site/templates/ai-news', 'scripts/build_ai_news_feature.py',
@@ -292,6 +293,10 @@ print(json.dumps(item))
             }
           }
         }
+      }
+      if (contract.visualHome === true && contract.url === 'https://aisoudan.net') {
+        await run(pythonExecutable(), [path.join(source, 'scripts/build_contact_paths.py'), generated],
+          {cwd: source, maxBuffer: 10 * 1024 * 1024});
       }
       candidate = await hashes(generated);
     } else {

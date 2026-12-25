@@ -661,3 +661,24 @@ body.studio-home #site-header.site-header .site-header-inner {background:transpa
 @media(max-width:359px){
   #main-content #top .hero-tour .tour-choices:not([hidden]) button{font-size:14px}
 }
+
+/* An open fixed menu needs the viewport as its containing block. */
+body.studio-home.mobile-menu-open #site-header.site-header {
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background:#fbfcfa!important;
+  transform:none!important;
+  filter:none!important;
+  transition:none!important;
+}
+body.studio-home.mobile-menu-open #site-header #mobile-nav.open {
+  height:calc(100vh - 74px)!important;
+  height:calc(100dvh - 74px)!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:740px){
+  body.studio-home.mobile-menu-open #site-header #mobile-nav.open {
+    height:calc(100vh - 64px)!important;
+    height:calc(100dvh - 64px)!important;
+  }
+}

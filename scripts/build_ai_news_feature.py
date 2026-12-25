@@ -29,6 +29,7 @@ from core.instagram_feed import apply_instagram_feed
 from core.hero_copy import apply_hero_copy
 from core.diagnosis_copy import apply_diagnosis_copy
 from core.edition_art import illustrate
+from core.news_archive import attach_history
 from core.daily_spotlight import SPOT, decorate
 from core.daily_news import normalize_daily_ai_news, render_daily_ai_news
 from core.news_images import strip_news_images
@@ -128,6 +129,7 @@ def build_on_published_shell(base_assets: Path, output: Path, body: str, modifie
         lambda row: row[1] + modified + row[2], sitemap)
     shutil.copytree(base_assets, output)
     results["ai-news/index.html"] = illustrate(ROOT, output, results["ai-news/index.html"], edition)
+    attach_history(ROOT, output, results, edition)
     for name, value in results.items():
         ending = "\r\n" if b"\r\n" in (base_assets / name).read_bytes() else "\n"
         (output / name).write_text(value, encoding="utf-8", newline=ending)

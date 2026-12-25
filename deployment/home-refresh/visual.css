@@ -543,3 +543,60 @@ body.studio-home #sticky-cta .sticky-cta-btn * {color:inherit !important}
  #site-header .ux-launcher {min-width:52px;min-height:44px}
 }
 @media(max-width:359px){#main-content #top .hero-tour .tour-choices:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}#main-content #top .hero-tour .tour-choices:not([hidden]) button{font-size:14px}}
+
+/* Quiet section colours keep the existing photography and the green actions primary. */
+body.studio-home #main-content > :is(#blog,#lectures,#faq) {
+  --wash:#fff5df; --section-ink:#734913; --hairline:#e6d7b8;
+}
+body.studio-home #main-content > :is(#packages,#flow) {
+  --wash:#e2f4ec; --section-ink:#175549; --hairline:#badacf;
+}
+body.studio-home #main-content > :is(#speaker,#all-works) {
+  --wash:#e7f2fa; --section-ink:#235474; --hairline:#c6dce9;
+}
+body.studio-theme.studio-editorial.studio-home main#main-content > :is(#blog,#packages,#all-works,#lectures,#flow,#faq) {
+  background:var(--wash)!important;
+  background:linear-gradient(115deg,var(--wash),color-mix(in srgb,var(--wash) 54%,white))!important;
+  border-top:0!important;
+  border-radius:clamp(18px,2.2vw,32px)!important;
+  box-sizing:border-box!important;
+  padding:clamp(18px,2.4vw,36px)!important;
+  margin-block:clamp(24px,3.4vw,48px)!important;
+}
+body.studio-theme.studio-editorial.studio-home main#main-content > #blog.editorial-feed {
+  margin-top:14px!important;
+}
+body.studio-home #main-content > #speaker {padding-block:0!important}
+body.studio-home #main-content > #speaker .focus-split {
+  box-sizing:border-box!important;
+  padding:clamp(8px,1.6vw,24px)!important;
+  background:linear-gradient(120deg,#f8fbfd,var(--wash))!important;
+  border:1px solid var(--hairline)!important;
+  border-radius:24px!important;
+}
+body.studio-home #main-content > :is(#packages,#speaker,#all-works,#lectures,#flow,#faq) :is(.focus-section-head,.focus-split) :is(h2,small),
+body.studio-home #main-content > #blog #editorial-feed-title,
+body.studio-home #main-content > #blog #editorial-feed-title::before {
+  color:var(--section-ink)!important;
+}
+body.studio-home #main-content > #blog .editorial-feed__item {
+  border-color:var(--hairline)!important;
+}
+body.studio-home #main-content > #blog .editorial-feed__row {
+  background:transparent!important;
+}
+body.studio-home #main-content > #blog .editorial-feed__row:is(:hover,:focus-visible) {
+  background:#fffaf1!important;
+}
+body.studio-home #main-content > #packages #course-voices .compact-course-card,
+body.studio-home #main-content > :is(#all-works,#lectures,#flow,#faq) :is(.pf-card,.lecture-card,.focus-step,details) {
+  border-color:var(--hairline)!important;
+}
+body.studio-home #main-content > #faq details[open] {border-color:#a78147!important}
+@media(max-width:680px){
+  body.studio-theme.studio-editorial.studio-home main#main-content > :is(#blog,#packages,#all-works,#lectures,#flow,#faq) {
+    padding:18px 12px!important;
+    width:100%!important;
+    max-width:100%!important;
+  }
+}

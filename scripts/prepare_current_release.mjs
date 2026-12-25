@@ -74,7 +74,8 @@ export function refreshPortfolioImage(html, name, before, after) {
 }
 export const newsInputs = [
   'scripts/build_contact_paths.py', 'deployment/home-refresh/course-guide.mjs', 'deployment/home-refresh/consultation.css',
-  'site/static/design-system/studio/studio.js', 'site/static/design-system/studio/focused-ux.css', 'site/static/ai-kids/index.html',
+  'site/static/design-system/studio/studio.js', 'site/static/design-system/studio/focused-ux.css',
+  'site/static/design-system/studio/editorial.css', 'site/static/ai-kids/index.html',
   'deployment/home-refresh/visual.css', 'deployment/home-refresh/visual.js', 'scripts/home-visual.mjs',
   'site/scroll-film', 'deployment/home-refresh/orbit.css', 'scripts/home-orbit.mjs', 'scripts/archive-menu.mjs', 'core', 'config', 'site/templates/ai-news', 'scripts/build_ai_news_feature.py',
   'scripts/build_search_presence_release.py', 'scripts/verify_ai_news_feature.py',
@@ -270,7 +271,7 @@ print(json.dumps(item))
       // The picture player is shared by the public pages. Preserve article bytes
       // and include the separate kids landing page in the same release snapshot.
       if (contract.scrollPictures === true) {
-        for (const name of ['design-system/studio/studio.js', 'design-system/studio/focused-ux.css', 'ai-kids/index.html']) {
+        for (const name of ['design-system/studio/studio.js', 'design-system/studio/focused-ux.css', 'design-system/studio/editorial.css', 'ai-kids/index.html']) {
           const content = await fs.readFile(path.join(source, 'site/static', name), 'utf8');
           await fs.writeFile(path.join(generated, name), content.replaceAll('\r\n', '\n'));
         }

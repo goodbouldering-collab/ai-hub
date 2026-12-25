@@ -103,6 +103,10 @@ body.studio-editorial.studio-admin :is(input,select,textarea) {background:#fcfcf
 body.studio-editorial.studio-admin :is(button,.btn) {border-radius:999px!important}
 body.studio-editorial.studio-login {background:linear-gradient(90deg,#f5f6fa55,#f5f6fa16),url('images/soft-login.webp?v=20260926-contextual') center/cover fixed!important}
 body.studio-editorial.studio-login main {margin-right:auto;margin-left:max(6vw,24px);background:#fffef7eb!important;border-color:#fff!important}
+/* Keep the existing left gutter inside the available width on desktop. */
+@media(min-width:901px) {
+  body.studio-theme.studio-admin.studio-login > main {width:calc(100% - 12vw)!important;box-sizing:border-box}
+}
 body.studio-editorial :is(footer,.site-footer) {background:transparent!important;border-top-color:var(--studio-line)!important}
 
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {

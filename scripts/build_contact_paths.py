@@ -261,7 +261,7 @@ NOTE_STYLE = """
 padding:clamp(16px,4vw,28px);margin:2em 0;border-radius:0 12px 12px 0}
 .content-wrap [data-note-preview]>strong{font-size:1.18em;line-height:1.6;color:#123735}
 .content-wrap [data-note-preview]>p{color:#274746;margin:.7em 0 1em}
-.content-wrap [data-note-preview]>a{display:inline-block;background:#07685e;color:white;
+body.studio-editorial .content-wrap aside[data-note-preview]>a[href]{display:inline-block;background:#07685e;color:#fff!important;
 padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:700;line-height:1.6}
 .content-wrap [data-note-preview]>a:hover{background:#064b45;text-decoration:underline}
 .content-wrap [data-note-preview]>a:focus-visible{outline:3px solid #123735;outline-offset:4px}

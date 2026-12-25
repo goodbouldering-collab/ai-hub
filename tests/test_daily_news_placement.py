@@ -12,7 +12,7 @@ class DailyNewsPlacementTests(unittest.TestCase):
         soup = BeautifulSoup(output, 'html.parser')
         self.assertIn(hero, output)
         self.assertIsNotNone(soup.select_one('#blog > .editorial-feed__list > #ai-news:last-child .tr-title'))
-        self.assertIn('AIニュースとコーデックス新情報', soup.select_one('#blog').get_text())
+        self.assertIn('AIニュースとCodex新情報', soup.select_one('#blog').get_text())
         self.assertIn('article', soup.select_one('#blog').get_text())
         self.assertEqual(len(soup.select('#ai-news img')), 1)
         self.assertEqual(place_news_in_blog(output), output)

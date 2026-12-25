@@ -71,7 +71,7 @@ class EditorialFeedTests(unittest.TestCase):
         self.assertEqual(soup.select_one('#top').find_next_sibling()['id'], 'blog')
         self.assertIsNotNone(soup.select_one('#blog > .editorial-feed__heading + .editorial-feed__list > #ai-news'))
         self.assertEqual(soup.select_one('#ai-news img')['src'], _config()['news']['image'])
-        self.assertEqual(soup.select_one('#ai-news .tr-title').get_text(), 'AIニュースとコーデックス新情報')
+        self.assertEqual(soup.select_one('#ai-news .tr-title').get_text(), 'AIニュースとCodex新情報')
 
     def test_home_is_idempotent_and_daily_regeneration_uses_new_date(self):
         first = apply_home_feed(home_shell(), self.posts, CSS)

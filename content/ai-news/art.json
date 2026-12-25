@@ -1,0 +1,34 @@
+{
+  "news": {
+    "https://prtimes.jp/main/html/rd/p/000000226.000060004.html": {
+      "file": "20261225-station-map.webp",
+      "alt": "海辺の駅の案内所で地図を広げ、船への道を探すイメージ"
+    },
+    "https://prtimes.jp/main/html/rd/p/000000031.000079975.html": {
+      "file": "20261225-data-students.webp",
+      "alt": "学生がデータの偏りを図で説明する様子"
+    },
+    "https://prtimes.jp/main/html/rd/p/000000003.000195099.html": {
+      "file": "20261225-bakery-register.webp",
+      "alt": "照明の下でパンの違いを読み取るカメラ"
+    },
+    "https://prtimes.jp/main/html/rd/p/000000282.000022705.html": {
+      "file": "20261225-phone-script.webp",
+      "alt": "電話の声から案内の台本を作るイメージ"
+    },
+    "https://prtimes.jp/main/html/rd/p/000000001.000197173.html": {
+      "file": "20261225-fashion-colors.webp",
+      "alt": "服の色見本を広げて似合う色を選ぶ様子"
+    }
+  },
+  "codex": {
+    "作業の途中で別の会話を開く": {
+      "file": "20261225-codex-threads.webp",
+      "alt": "二つの会話を行き来しながら作業するイメージ"
+    },
+    "時間のかかる処理の進み具合を確認": {
+      "file": "20261225-codex-progress.webp",
+      "alt": "処理の進み具合を示すバーと砂時計"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+body.studio-editorial .content-wrap--codex-update .update-card>img.edition-art {
+  display:block!important;width:100%!important;max-width:100%!important;height:auto!important;
+  margin:0 0 14px!important;border:0!important;border-radius:12px!important;box-shadow:none!important;
+  aspect-ratio:16/9;object-fit:cover;background:#eef3ef
+}
+body.studio-editorial .content-wrap--codex-update .update-card .update-card__body {margin-left:0!important}
+body.studio-editorial .content-wrap--codex-update .daily-ai-news__item .update-card__rank {background:#d8f0e7!important;color:#12574c!important}
+@media(min-width:801px){
+  body.studio-editorial .content-wrap--codex-update .update-card:is(.daily-ai-news__item:first-child,.codex-feature-card) {
+    grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,39%) minmax(0,1fr);
+    grid-template-rows:auto 1fr;column-gap:22px;align-items:start;padding:20px 0!important
+  }
+  body.studio-editorial .content-wrap--codex-update .update-card:is(.daily-ai-news__item:first-child,.codex-feature-card)>img.edition-art {
+    grid-row:1/3;margin-bottom:0!important
+  }
+}
+@media(max-width:800px){
+  body.studio-editorial .content-wrap--codex-update .update-card>img.edition-art{max-width:500px!important;margin:0 auto 12px!important}
+}

@@ -73,10 +73,10 @@ def prepare(news, out, font, headline=None):
     for square, file in ((True,"instagram.png"), (False,"note.png")):
         cover(out/file, day, headline or question, font, square)
     files = {
-        "instagram.txt": f"{question}\n\n{answer}\n\n{head}\n今日の4本は「AI相談」のAIニュースで。\n{URL}\n\n#AIニュース #AI活用 #彦根",
-        "x.txt": f"{question}\n朝の1問と、仕事に役立つAIニュース4本。\n{URL}",
+        "instagram.txt": f"{question}\n\n{answer}\n\n{head}\n今日の5本は「AI相談」のAIニュースで。\n{URL}\n\n#AIニュース #AI活用 #彦根",
+        "x.txt": f"{question}\n朝の1問と、仕事に役立つAIニュース5本。\n{URL}",
         "threads.txt": f"{question}\n\n{answer}\nあなたの仕事なら、何を変えて試しますか？\n{URL}",
-        "note-lead.md": f"# {question}｜{head}\n\n{answer}\n\n[発表元の資料（{source['source']}）]({source['url']})\n\n[今日のニュース4本はこちら]({URL})\n",
+        "note-lead.md": f"# {question}｜{head}\n\n{answer}\n\n[発表元の資料（{source['source']}）]({source['url']})\n\n[今日のニュース5本はこちら]({URL})\n",
         "issue.json": json.dumps(dict(date=str(day), price=100, account="climbingconsul",
                                      source=source['url'], status="prepared"), ensure_ascii=False, indent=2)
     }

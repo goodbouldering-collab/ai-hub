@@ -232,6 +232,15 @@ def free_excerpt(content, item, header):
     preview = BeautifulSoup(item["preview"], "html.parser")
     if preview.select_one("h1, script, style, iframe, form, [hidden], [data-note-preview], .content-toc"):
         raise ValueError(f"Unexpected markup in free excerpt for {item['note']}")
+    # The preview may position the free calculator, but cannot supply its code.
+    slots = preview.select("[data-free-calculator]")
+    if slots:
+        source = SOURCE.parents[1] / "content/blog/2026-12-26-ai-coffee-green-tea.md"
+        approved = BeautifulSoup(source.read_text(encoding="utf-8"), "html.parser").select("aside#drinkcalc")
+        if (len(slots) != 1 or slots[0].contents or preview.select_one("#drinkcalc")
+                or len(approved) != 1 or content.select("#drinkcalc") != approved):
+            raise ValueError(f"Check the free calculator for {item['note']}")
+        slots[0].replace_with(approved[0])
     # Old templates use different figure classes. The first image is the original cover.
     # Never import a surrounding caption, link or other text from the full article.
     hero = content.select_one("figure.article-hero img[src]" if content.select_one("[data-note-preview]")

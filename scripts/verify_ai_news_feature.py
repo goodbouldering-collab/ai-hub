@@ -126,7 +126,7 @@ def verify(read, *, base=None):
         assert link['href'] == urljoin('/blog/', card['href'])
         assert link.select_one('.tr-title').get_text() == card.select_one('.tr-title').get_text()
         assert link.select_one('time')['datetime'] == card.select_one('time')['datetime']
-    assert page.select_one('main h1').get_text(strip=True) == 'AIニュースとコーデックス新情報'
+    assert page.select_one('main h1').get_text(strip=True) == 'AIニュースとCodex新情報'
     assert blog.select_one('.morning-brand').text == 'AIニュース'
     for row in [*rows, *blog.select('a.tr-card')]:
         levels = row.select('.editorial-feed__level')
@@ -144,8 +144,15 @@ def verify(read, *, base=None):
     assert not blog.select('a[href*="codex-update-log"]')
     assert "/blog/codex-update-log" not in sitemap
     verify_canonical(home, page, blog, sitemap, base)
-    assert len(page.select(".daily-ai-news__item")) == 4
-    assert not page.select('main img, .news-thumbnail')
+    assert len(page.select(".daily-ai-news__item")) == 5
+    cards = page.select('main .daily-ai-news__item, main .codex-feature-card')
+    images = page.select('main .update-card > img.edition-art')
+    assert len(cards) > 5 and len({im["src"] for im in images}) == len(images) == len(cards)
+    assert all(len(c.select(':scope > img.edition-art[src^="/img/ai-news/"][alt]')) == 1 for c in cards)
+    assert all(im['alt'].strip() and im['src'].endswith('.webp') for im in images)
+    assert page.select_one('#daily-ai-news-title').text == '今日のAIニュース5選'
+    assert all('今日の5本' in doc.select_one('.morning-open').text for doc in (home, blog))
+    assert page.select_one('meta[property="og:title"]')['content'] == page.select_one('main h1').text
     archive_image = blog.select_one('.daily-spotlight img[src][alt]')
     assert archive_image and archive_image['src'] == news_image['src'], 'Home and archive news images must match'
     assert not page.select_one("main > header .speaker-meta")
@@ -157,9 +164,9 @@ def verify(read, *, base=None):
     assert page.select_one(".blog-update-label").get_text() == f"{updated.month}月{updated.day}日更新"
     assert len(page.select(".content-toc")) == 0
     assert page.select_one("#過去のアップデート要約")
-    return {"diagnoses_in_hero": True, "separate_morning_quiz": True, "home_entries": 3, "news_items": 4,
+    return {"diagnoses_in_hero": True, "separate_morning_quiz": True, "home_entries": 3, "news_items": 5,
             "latest_blogs": 3, "archive_entries": len(blog.select('.editorial-feed__row')),
-            "ordinary_blog_images_preserved": True, "news_and_codex_images": False, "news_entry_images_preserved": True, "compact_courses": 7,
+            "ordinary_blog_images_preserved": True, "news_and_codex_images": len(images), "news_entry_images_preserved": True, "compact_courses": 7,
             "codex_blog_card_removed": True, "article_content_checks": True}
 
 

@@ -377,6 +377,7 @@ def build(root):
     short = root / "llms.txt"
     summary = short.read_text(encoding="utf-8").replace("https://aiclimb.aiclimb.workers.dev", ORIGIN)
     summary = summary.replace("[AIコーディング講習]", "[AIコーディングの実践資料]")
+    summary = summary.replace("[今日のAIニュース5とCodex]", "[AIニュースとCodex新情報]")
     short.write_text(summary, encoding="utf-8", newline="\n")
     full = root / "llms-full.txt"
     introduction = full.read_text(encoding="utf-8").split("\n## ", 1)[0].rstrip()

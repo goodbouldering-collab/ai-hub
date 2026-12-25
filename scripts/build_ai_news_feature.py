@@ -28,6 +28,7 @@ from core.soft_studio import remove_soft_playground
 from core.instagram_feed import apply_instagram_feed
 from core.hero_copy import apply_hero_copy
 from core.diagnosis_copy import apply_diagnosis_copy
+from core.edition_art import illustrate
 from core.daily_spotlight import SPOT, decorate
 from core.daily_news import normalize_daily_ai_news, render_daily_ai_news
 from core.news_images import strip_news_images
@@ -79,7 +80,7 @@ def render_feature(news: dict, label: str, modified: str | None = None) -> str:
     return (
         '<section id="ai-news" class="ai-news-feature" aria-labelledby="ai-news-feature-title">'
         '<div class="ai-news-feature__intro">'
-        '<div class="ai-news-feature__heading"><h2 id="ai-news-feature-title">AIニュースとコーデックス新情報</h2>'
+        '<div class="ai-news-feature__heading"><h2 id="ai-news-feature-title">AIニュースとCodex新情報</h2>'
         f'<time datetime="{published}">{label}</time></div></div>'
         f'<div class="ai-news-feature__reading"><ol>{headlines}</ol>'
         '<a class="ai-news-feature__more" href="/ai-news/">もっと見る'
@@ -126,6 +127,7 @@ def build_on_published_shell(base_assets: Path, output: Path, body: str, modifie
         fr"(<loc>{re.escape(page_url)}</loc>\s*<lastmod>){date_pattern}(</lastmod>)",
         lambda row: row[1] + modified + row[2], sitemap)
     shutil.copytree(base_assets, output)
+    results["ai-news/index.html"] = illustrate(ROOT, output, results["ai-news/index.html"], edition)
     for name, value in results.items():
         ending = "\r\n" if b"\r\n" in (base_assets / name).read_bytes() else "\n"
         (output / name).write_text(value, encoding="utf-8", newline=ending)

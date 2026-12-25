@@ -91,24 +91,34 @@ def verify(read, *, base=None):
     feature = home.select_one("main #ai-news")
     diagnoses = home.select_one('#diagnosis-start')
     assert diagnoses and hero.select_one("#diagnosis-start") == diagnoses, "Diagnoses must be inside the hero"
-    assert home.select_one("#blog > .editorial-feed__heading + .editorial-feed__list > #ai-news:last-child"), "Combined news must be the last blog entry"
+    assert home.select_one("main > #official-social + .daily-spotlight + #blog")
+    assert blog.select_one(".daily-spotlight + ol.tr-grid")
+    issue = page.select_one('.daily-ai-news__date time')['datetime']
+    quiz = page.select_one('.morning-quiz')
+    assert quiz['data-issue'] == issue
+    assert page.select_one(quiz.select_one('.morning-answer a')['href'] + '.daily-ai-news__item')
+    for doc in (home, blog):
+        assert len(doc.select('.daily-spotlight')) == 1 and not doc.select('.editorial-feed__news')
+        assert doc.select_one('.daily-spotlight > a')['href'] == '/ai-news/'
+        assert doc.select_one('.daily-spotlight time')['datetime'] == issue
+        assert doc.select_one('.morning-question strong').text == quiz.select_one('summary strong').text
     assert hero.select_one('#hero-glass-art img'), "Preserve the current glass hero"
     assert not home.select('.home-learning-links, #restored-hero-image')
     verify_hero_order(hero)
     assert [a['href'] for a in diagnoses.select(':scope > a')] == ['/seo-llmo-diagnosis/', '/ai-agent-readiness/']
     assert len(diagnoses.select(':scope > .diagnosis-action')) == 3
     assert diagnoses.select_one('button.diagnose-open[aria-controls="diagnoseModal"]')
-    assert feature.select_one('.tr-title').get_text() == 'AIニュースとコーデックス新情報'
+    assert feature.select_one('.morning-brand').get_text() == 'AIニュース'
     assert feature.select_one('a')['href'] == '/ai-news/'
     news_image = feature.select_one('img[src][alt]')
     assert news_image, 'Preserve the published normal-article news image'
     rows = home.select('#blog .editorial-feed__row:not(.editorial-feed__news)')
     assert len(rows) == 3, 'Preserve the latest three blog articles'
-    assert len(home.select('#blog .editorial-feed__row')) == 4
+    assert len(home.select('#blog .editorial-feed__row')) == 3
     assert all(row.select_one('img[src][alt]') for row in rows)
     assert len(home.select('#blog')) == 1
     assert home.select_one('#blog.editorial-feed--home')
-    assert home.select('#blog a[href="/ai-news/"]')
+    assert not home.select('#blog a[href="/ai-news/"]')
     assert not home.select('#blog-carousel, #latest-blog')
     assert not feature.select('section'), "Daily refresh must not truncate a nested section"
     expected = sorted(blog.select('a.tr-card'), key=lambda card: card.select_one('time')['datetime'], reverse=True)[:3]
@@ -117,14 +127,13 @@ def verify(read, *, base=None):
         assert link.select_one('.tr-title').get_text() == card.select_one('.tr-title').get_text()
         assert link.select_one('time')['datetime'] == card.select_one('time')['datetime']
     assert page.select_one('main h1').get_text(strip=True) == 'AIニュースとコーデックス新情報'
-    assert blog.select_one('.editorial-feed__news .tr-title').get_text(strip=True) == 'AIニュースとコーデックス新情報'
+    assert blog.select_one('.morning-brand').text == 'AIニュース'
     for row in [*rows, *blog.select('a.tr-card')]:
         levels = row.select('.editorial-feed__level')
         assert len(levels) == 1 and levels[0].get_text(strip=True) in {'入門', '実践', '応用'}
-    assert len(blog.select('.editorial-feed__news')) == 1
-    assert blog.select_one(".tr-grid > li:last-child a")["href"] == "/ai-news/"
+    assert not blog.select('.tr-grid a[href="/ai-news/"]')
     assert all(row.select_one('img[src][alt]') for row in blog.select('.editorial-feed__row:not(.editorial-feed__news)'))
-    assert len(blog.select('.editorial-feed__row')) == len(blog.select('a.tr-card')) + 1
+    assert len(blog.select('.editorial-feed__row')) == len(blog.select('a.tr-card'))
     assert len(home.select('.compact-course-card[data-editorial-course]')) == 7
     assert home.select_one('#reel-course'), "Preserve the published reel course"
     for card in home.select('.compact-course-card'):
@@ -137,7 +146,7 @@ def verify(read, *, base=None):
     verify_canonical(home, page, blog, sitemap, base)
     assert len(page.select(".daily-ai-news__item")) == 4
     assert not page.select('main img, .news-thumbnail')
-    archive_image = blog.select_one('.editorial-feed__news img[src][alt]')
+    archive_image = blog.select_one('.daily-spotlight img[src][alt]')
     assert archive_image and archive_image['src'] == news_image['src'], 'Home and archive news images must match'
     assert not page.select_one("main > header .speaker-meta")
     assert page.select_one("#codex-update-guide-title").get_text() == "Codex新機能と活用例"
@@ -148,7 +157,7 @@ def verify(read, *, base=None):
     assert page.select_one(".blog-update-label").get_text() == f"{updated.month}月{updated.day}日更新"
     assert len(page.select(".content-toc")) == 0
     assert page.select_one("#過去のアップデート要約")
-    return {"diagnoses_in_hero": True, "news_pinned_in_blog": True, "home_entries": 4, "news_items": 4,
+    return {"diagnoses_in_hero": True, "separate_morning_quiz": True, "home_entries": 3, "news_items": 4,
             "latest_blogs": 3, "archive_entries": len(blog.select('.editorial-feed__row')),
             "ordinary_blog_images_preserved": True, "news_and_codex_images": False, "news_entry_images_preserved": True, "compact_courses": 7,
             "codex_blog_card_removed": True, "article_content_checks": True}

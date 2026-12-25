@@ -284,7 +284,8 @@ def apply_blog_feed(blog_document: str, news_date: str, css: str) -> str:
     if len(spans) != 1:
         raise ValueError('Expected one public blog grid')
     rows = ''.join(_row(post, config, preserve_href=True, heading_level=2) for post in posts)
-    rows += _row(_news_post(news_date, config), config, news=True, heading_level=2)
+    if 'class="daily-spotlight"' not in blog_document:
+        rows += _row(_news_post(news_date, config), config, news=True, heading_level=2)
     replacement = '<ol class="tr-grid editorial-feed editorial-feed--archive editorial-feed__list">' + rows + '</ol>'
     start, end = spans[0]
     result = blog_document[:start] + replacement + blog_document[end:]
@@ -300,6 +301,10 @@ def integrate_home_news(document: str) -> str:
     if len(spans) != 1:
         raise ValueError('Expected one home AI news entry')
     start, end = spans[0]
+    if 'class="daily-spotlight"' in document[start:end]:
+        feature = document[start:end]
+        shell = document[:start] + document[end:]
+        return apply_reading_levels(shell.replace('<section id="blog"', feature + '<section id="blog"', 1))
     published = _news_date(document[start:end])
     document = document[:start] + document[end:]
     blogs = _ElementSpans(document, element_id='blog').spans
@@ -329,7 +334,7 @@ def apply_reading_levels(document: str) -> str:
     listing = document[start:finish]
     items = _ElementSpans(listing, 'editorial-feed__item').spans
     updated = []
-    news_item = None
+    news_item = '' if 'class="daily-spotlight"' in document else None
     for first, last in items:
         row = listing[first:last]
         href = re.search(r'<a\b[^>]*\bhref="([^"]+)"', row)

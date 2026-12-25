@@ -1,6 +1,7 @@
 """Maintain consultation paths on the verified public snapshot without reserializing articles."""
 from html import escape
 from pathlib import Path
+import json
 import re
 import sys
 from urllib.parse import urljoin, urlsplit
@@ -199,9 +200,80 @@ def archive(html, catalog):
     return html
 
 
+
+def paid_notes():
+    data = json.loads((SOURCE.parents[1] / "config/paid_notes.json").read_text(encoding="utf-8"))
+    notes = {}
+    for slug, item in data.items():
+        if not (re.fullmatch(r"\d{4}-\d\d-\d\d-[a-z0-9-]+", slug)
+                and re.fullmatch(r"n[a-z0-9]{12}", item["note"])
+                and type(item["yen"]) is int and item["yen"] > 0):
+            raise ValueError(f"Check paid note details: {slug}")
+        notes[f"blog/{slug}.html"] = item
+    return notes
+
+
+def note_preview(html, item):
+    # Cut at build time. Never send the rest of the article, including its TOC.
+    opening = re.search(r"""<div class=['"]content-wrap['"]>""", html)
+    if not opening or html.count("</main>") != 1:
+        raise ValueError("Unexpected article layout")
+    end = html.rindex("</div>", opening.end(), html.index("</main>"))
+    if html[end+6:html.index("</main>")].strip():
+        raise ValueError("Unexpected content after article")
+    content = BeautifulSoup(html[opening.end():end], "html.parser")
+    for toc in content.select(".content-toc"):
+        toc.decompose()
+    blocks = content.find_all(recursive=False)
+    stops = [i for i, el in enumerate(blocks)
+             if (el.name in ("h2", "h3") and el.get_text(strip=True) == item["stopBefore"])
+             or el.get("data-note-preview") == item["note"]]
+    matches = [el for el in content.select("h2, h3") if el.get_text(strip=True) == item["stopBefore"]]
+    if len(matches) > 1:
+        raise ValueError("Ambiguous article boundary")
+    if len(stops) != 1 or not any(el.name == "p" for el in blocks[:stops[0]]):
+        raise ValueError(f"Check free excerpt for {item['note']}")
+    prefix = "\n".join(str(el) for el in blocks[:stops[0]])
+    note = item["note"]
+    panel = (f'<aside data-note-preview="{note}" aria-label="有料の続き">'
+             f'<strong>{escape(item["title"])}</strong><p>{escape(item["description"])}</p>'
+             f'<a href="https://note.com/climbingconsul/n/{note}">続きはnoteで読む（{item["yen"]:,}円）</a>'
+             '</aside>')
+    return html[:opening.end()] + prefix + "\n" + panel + html[end:]
+
+
+def note_labels(html, notes):
+    for key, item in notes.items():
+        # Archive links may be relative, or rooted at /blog/.
+        slug = re.escape(Path(key).stem)
+        pattern = (r"""(<a\b[^>]*href=['"](?:\./|/blog/)?""" + slug
+                   + r"""(?:\.html)?['"][^>]*>(?:(?!</a>).)*?class=['"]tr-sum editorial-feed__summary['"]>)"""
+                   + r'(?:<strong data-note-label>.*?</strong> )?')
+        label = f'<strong data-note-label>続きはnoteで（{item["yen"]:,}円）</strong> '
+        html, count = re.subn(pattern, lambda m: m[1] + label, html, flags=re.S)
+        if count != 1:
+            raise ValueError(f"Expected one archive row for {key}")
+    return html
+
+
+NOTE_STYLE = """
+.content-wrap [data-note-preview]{background:#eef8f5;color:#153b38;border-left:4px solid #08786c;
+padding:clamp(16px,4vw,28px);margin:2em 0;border-radius:0 12px 12px 0}
+.content-wrap [data-note-preview]>strong{font-size:1.18em;line-height:1.6;color:#123735}
+.content-wrap [data-note-preview]>p{color:#274746;margin:.7em 0 1em}
+.content-wrap [data-note-preview]>a{display:inline-block;background:#07685e;color:white;
+padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:700;line-height:1.6}
+.content-wrap [data-note-preview]>a:hover{background:#064b45;text-decoration:underline}
+.content-wrap [data-note-preview]>a:focus-visible{outline:3px solid #123735;outline-offset:4px}
+"""
+
+
 def build(root):
     targets = dict(pages(root))
     catalog = {}
+    notes = paid_notes()
+    if notes.keys() - targets.keys():
+        raise ValueError('Missing paid article in published sitemap')
     style = (SOURCE / "consultation.css").read_text(encoding="utf-8")
     common, content = style.split("/* Course guide */")
     home_css, reading_css = content.split("/* Reading pages */")
@@ -213,7 +285,7 @@ def build(root):
         if key == "index.html":
             html = homepage(html)
         elif key == "blog/index.html":
-            html = archive(html, catalog)
+            html = note_labels(archive(html, catalog), notes)
         elif "app-site-actions" in html and "AW5O5XSBHLEHYUBHLZUGFKYE" in html:
             html = service_page(html)
         elif key.startswith(("lectures/", "blog/")) or key == "programming-map.html":
@@ -227,6 +299,8 @@ def build(root):
                 html = html.replace("次に増やすとよい内容", "実習で用意するもの").replace(
                     "実際の受講者ワーク、修正前後のスクリーンショット、失敗例の差分、講師のレビュー例、Codexで作った教材の更新履歴を追加すると、受講資料としてさらに強くなります。",
                     "直したい画面と、どう変えたいかを書いたメモがあると始めやすくなります。お客さまの名前や連絡先は、架空の例に置き換えてください。")
+        if key in notes:
+            html = note_preview(html, notes[key])
         html = menu(html)
         doc = BeautifulSoup(html, "html.parser")
         title = doc.select_one('meta[property="og:title"]')["content"]
@@ -238,7 +312,7 @@ def build(root):
                 html = html.replace("<title>AI相談</title>", f"<title>{escape(title)} | AI相談</title>")
             if not has_route(doc, targets[key]):
                 html = insert_before(html, "</main>", invitation(key))
-        scoped = common
+        scoped = common + (NOTE_STYLE if key in notes else "")
         if key == "index.html":
             scoped += home_css
         elif "<!-- consultation:next -->" in html or key == "blog/index.html":

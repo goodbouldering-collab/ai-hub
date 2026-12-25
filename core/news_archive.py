@@ -133,10 +133,16 @@ def attach_history(root, output, results, edition):
     css = (templates / "history.css").read_text(encoding="utf8")
     js = (templates / "history.js").read_text(encoding="utf8")
     for name in ("index.html", "blog/index.html", "ai-news/index.html"):
+        # The published shell may include the previous calendar and its initializer.
+        results[name] = re.sub(r'<style id="news-history-css">.*?</style>', '', results[name], flags=re.S)
+        results[name] = re.sub(
+            r'<script id="news-calendar" type="application/json">.*?</script>\s*'
+            r'<script(?: id="news-history-js")?>(?:(?!</script>).)*?news-calendar(?:(?!</script>).)*?</script>',
+            '', results[name], flags=re.S)
         data = compact(dict(issues=index, weeks=weeks if name == "ai-news/index.html" else []))
         script = '<script id="news-calendar" type="application/json">' + data.replace("<", "\\u003c") + '</script>'
         results[name] = results[name].replace("</head>", f"<style id=\"news-history-css\">{css}</style></head>").replace(
-            "</body>", script + "<script>" + js + "</script></body>")
+            "</body>", script + '<script id="news-history-js">' + js + "</script></body>")
 
 
 if __name__ == "__main__":

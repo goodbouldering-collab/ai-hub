@@ -45,7 +45,9 @@
     "ai-kids/index.html",
     "design-system/studio/focused-ux.css",
     "scroll-film/scroll-film.js",
-    "scroll-film/scroll-film.zip"
+    "scroll-film/scroll-film.zip",
+    "blog/2026-10-23-wordpress-ai-cms.html",
+    "blog/2026-12-24-meta-muse.html"
   ],
   "baselineAssets": {
     ".assetsignore": "ec0958b427cb2b2027325af14449d53893184de7f77e2f2135ae6174446ebf19",
@@ -971,7 +973,7 @@
     "blog/2026-10-05-codex-cloud-development-environment.html": "3d726e2ad4b3c534126a3d5e5e44299e141a88904ea8b7d7411bffc35536ecf5",
     "blog/2026-10-09-codex-workers-ai-workflow.html": "d1df58a222bdb7527f7eec4dc7001757e119c1b43cbbab2ec5816b56bcac775e",
     "blog/2026-10-17-codex-prompt-suggestions.html": "9882753e6d96b875bfccfe0584e786b221575cd4f2a139a3586edb950a11f478",
-    "blog/2026-10-23-wordpress-ai-cms.html": "535562eef55efbaf7645a8b648161251a0187ad8df012f1fa20a15d68795d2f5",
+    "blog/2026-10-23-wordpress-ai-cms.html": "6a238a16f74e1fd0428860e4babf7a66eb0192e55ddf1bede1a75843c9b357b0",
     "blog/2026-10-24-recording-customer-timeline.html": "6442a925cbf966528e1eeced6186c0bab26b3826ac5bc2d046d632624e4d007d",
     "blog/2026-12-01-artcraft-service-exit.html": "6b0fdd8bbbf2f98c84cc351ae438ed04c4ca1b0bfb3eec1740db4dd64242235a",
     "blog/2026-12-01-artcraft-software-justice.html": "0965a65ee41d6675b21fee9eaef7decd3a622b9432668f8a4085ba2db82f1f10",
@@ -981,9 +983,9 @@
     "blog/2026-12-14-ai-solopreneur-hongo.html": "22379634e853d88ae8e3d6e2a7c3b3240b7b0e9ddf30506cd7239f8bff7a0fa3",
     "blog/2026-12-14-chatgpt-basic-to-pro.html": "9e348deea2c18dd92fe9df78e0a08f796e49b4d6e4ef55abf1e1ffee85de19c7",
     "blog/2026-12-14-codex-cloudflare.html": "533903fd6205489da41efc6ec69f82df6c49defb5347ea89810ac50f6d833b88",
-    "blog/2026-12-24-meta-muse.html": "894e24f267a0cd6ff66e4e2a24ab10d6049d8694e2b7ff0f99c570d5150df2e3",
+    "blog/2026-12-24-meta-muse.html": "2b40bf3c490b196e41130b899f5a6fb5165512294526b002dceea08b3e95e7fd",
     "blog/codex-update-log.html": "6afbaddc4cea55451a194f14844da3f43649458eeab2b877c6400c957ec4f3b2",
-    "blog/index.html": "c41b66bba0092fe69b407d357355e4d36b4d4c60cd5b98484a5a91712642e3fa",
+    "blog/index.html": "b69701c8c5a2cc47b182ccd2096612d64e37c165a3590400b95ef193a7cf4cb7",
     "brand/ai-sodan-favicon-20261011.ico": "7dbf04dc30ef3563f27823b574fcefb0d30d7ae8e146580ed46945abc7e8ab44",
     "brand/ai-sodan-favicon-20261011.svg": "ed5272ab051d774b75fa2272d1f47ffebc0720308bbd7f8d1b312dfbe2ce38f5",
     "brand/ai-sodan-icon-20261011-16.png": "b3cc25fe6b464a92844f517bea4d79010be3eeb9b65c889b51868dbf4734d7ef",
@@ -1846,7 +1848,7 @@
     "blog/2026-10-05-codex-cloud-development-environment.html": "7af23e203685fb4136b5333986e98eb4ec213d30415bd39aea1da038500a432b",
     "blog/2026-10-09-codex-workers-ai-workflow.html": "722b9acc5900ab6c9f49b97db58b1250e8cbceaab02767ec4b25dc72562e6959",
     "blog/2026-10-17-codex-prompt-suggestions.html": "3df4c999b319149a9d1d0735f7f9b8e6a1fa46c099be18d22b50d8c4cc7f437d",
-    "blog/2026-10-23-wordpress-ai-cms.html": "bf2189e3dac4c6445baf9ebdbca3c868129e9c1442c196d72b12da10f3719dc9",
+    "blog/2026-10-23-wordpress-ai-cms.html": "535562eef55efbaf7645a8b648161251a0187ad8df012f1fa20a15d68795d2f5",
     "blog/2026-10-24-recording-customer-timeline.html": "d284d59ae1122be8326d843d7ef609649d708758222b1c67b0d327d9b132c7d3",
     "blog/2026-12-01-artcraft-service-exit.html": "b381aaccf7ecf74a0ceac73b1e24d960f5fbb56a86efc46318b84329e7f64e20",
     "blog/2026-12-01-artcraft-software-justice.html": "eea459b95ceb268364a083743111cf3669d9ddd3edf9e2780af76ed5ffc1e7ba",
@@ -1857,7 +1859,7 @@
     "blog/2026-12-14-chatgpt-basic-to-pro.html": "1b0cc16ef9b5ce940ef7f8851cba1734239da3be7edc06c8338998eefb99c970",
     "blog/2026-12-14-codex-cloudflare.html": "8e32bb3d665eeed26009072c3e6fc8d2e15332b1820f530fe36a8dd0d745c0ef",
     "blog/codex-update-log.html": "6afbaddc4cea55451a194f14844da3f43649458eeab2b877c6400c957ec4f3b2",
-    "blog/index.html": "9b4920f06637b0694eb86aaf7bc4d97d4d8491b6a6087030b16408285e08c942",
+    "blog/index.html": "c41b66bba0092fe69b407d357355e4d36b4d4c60cd5b98484a5a91712642e3fa",
     "brand/ai-sodan-favicon-20261011.ico": "7dbf04dc30ef3563f27823b574fcefb0d30d7ae8e146580ed46945abc7e8ab44",
     "brand/ai-sodan-favicon-20261011.svg": "ed5272ab051d774b75fa2272d1f47ffebc0720308bbd7f8d1b312dfbe2ce38f5",
     "brand/ai-sodan-icon-20261011-16.png": "b3cc25fe6b464a92844f517bea4d79010be3eeb9b65c889b51868dbf4734d7ef",
@@ -2668,7 +2670,7 @@
     "img/editorial-muse-4.webp": "d5d32f56b276974d47f14db438517163b35e25726f7e2c050f7e69833b462f10",
     "img/editorial-muse-5.webp": "e06ca61dde7c56a0cd99d6d7cbafa95549c3595ae8cb5e979ae7d5e3d75a8b6c",
     "img/editorial-muse-hero.webp": "cd905268892b80dc4c3a0fb34723fea87c1e37922306ec4cacfba02cb2b1fe83",
-    "blog/2026-12-24-meta-muse.html": "422617e73bf82180b992c293785fefae3255f1d6551b3488910cd03c09fb8acb"
+    "blog/2026-12-24-meta-muse.html": "894e24f267a0cd6ff66e4e2a24ab10d6049d8694e2b7ff0f99c570d5150df2e3"
   },
   "homeOrbit": true,
   "publishedNewsShell": true,

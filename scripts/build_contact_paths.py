@@ -213,17 +213,8 @@ def paid_notes():
     return notes
 
 
-def note_preview(html, item):
-    # Cut at build time. Never send the rest of the article, including its TOC.
-    opening = re.search(r"""<div class=['"]content-wrap['"]>""", html)
-    if not opening or html.count("</main>") != 1:
-        raise ValueError("Unexpected article layout")
-    end = html.rindex("</div>", opening.end(), html.index("</main>"))
-    if html[end+6:html.index("</main>")].strip():
-        raise ValueError("Unexpected content after article")
-    content = BeautifulSoup(html[opening.end():end], "html.parser")
-    for toc in content.select(".content-toc"):
-        toc.decompose()
+def heading_excerpt(content, item):
+    # Older registrations use a heading in the original article as their cut point.
     blocks = content.find_all(recursive=False)
     stops = [i for i, el in enumerate(blocks)
              if (el.name in ("h2", "h3") and el.get_text(strip=True) == item["stopBefore"])
@@ -233,24 +224,85 @@ def note_preview(html, item):
         raise ValueError("Ambiguous article boundary")
     if len(stops) != 1 or not any(el.name == "p" for el in blocks[:stops[0]]):
         raise ValueError(f"Check free excerpt for {item['note']}")
-    prefix = "\n".join(str(el) for el in blocks[:stops[0]])
+    return "\n".join(str(el) for el in blocks[:stops[0]])
+
+
+def free_excerpt(content, item, header):
+    # Rebuild from the approved free fragment, even if the baseline is itself a preview.
+    preview = BeautifulSoup(item["preview"], "html.parser")
+    if preview.select_one("h1, script, style, iframe, form, [hidden], [data-note-preview], .content-toc"):
+        raise ValueError(f"Unexpected markup in free excerpt for {item['note']}")
+    # Old templates use different figure classes. The first image is the original cover.
+    # Never import a surrounding caption, link or other text from the full article.
+    hero = content.select_one("figure.article-hero img[src]" if content.select_one("[data-note-preview]")
+                              else "img[src]")
+    cover = ""
+    if hero:
+        for image in preview.select("img[src]"):
+            if urljoin(ORIGIN, image["src"]) == urljoin(ORIGIN, hero["src"]):
+                figure = image.find_parent("figure")
+                image.decompose()
+                if figure and not figure.find("img"):
+                    figure.decompose()
+        cover = f'<figure class="article-hero">{hero}</figure>\n'
+    authorship = "※内容は運営者が考え、AIで整えています。"
+    first = preview.find(string=lambda text: text and text.strip())
+    if first and authorship in header and first.strip().startswith(authorship):
+        parent = first.parent
+        first.replace_with(first.strip().removeprefix(authorship).lstrip())
+        if parent.name == "p" and not parent.get_text(strip=True) and not parent.find("img"):
+            parent.decompose()
+    if not preview.get_text(strip=True):
+        raise ValueError(f"Empty free excerpt for {item['note']}")
+    for link in preview.select('a[href^="#"]'):
+        if not preview.find(id=link["href"][1:]):
+            link.unwrap()
+    return cover + str(preview).strip()
+
+
+def note_preview(html, item):
+    # Cut at build time. Never send the rest of the article, including its TOC.
+    opening = re.search(r"""<div class=['"]content-wrap['"]>""", html)
+    # The 2026-08-30 article puts the reading area directly before the footer.
+    marker = "</main>" if "</main>" in html else "<footer>"
+    if not opening or html.count(marker) != 1:
+        raise ValueError("Unexpected article layout")
+    end = html.rindex("</div>", opening.end(), html.index(marker))
+    if html[end+6:html.index(marker)].strip():
+        raise ValueError("Unexpected content after article")
+    content = BeautifulSoup(html[opening.end():end], "html.parser")
+    for toc in content.select(".content-toc"):
+        toc.decompose()
+    if "preview" in item:
+        prefix = free_excerpt(content, item, html[:opening.start()])
+    else:
+        prefix = heading_excerpt(content, item)
     note = item["note"]
     panel = (f'<aside data-note-preview="{note}" aria-label="有料の続き">'
              f'<strong>{escape(item["title"])}</strong><p>{escape(item["description"])}</p>'
              f'<a href="https://note.com/climbingconsul/n/{note}">続きはnoteで読む（{item["yen"]:,}円）</a>'
              '</aside>')
-    return html[:opening.end()] + prefix + "\n" + panel + html[end:]
+    result = html[:opening.end()] + prefix + "\n" + panel + html[end:]
+    # Keep the existing title, author and business metadata only when it has no article text.
+    return re.sub(r"""<script\b[^>]*type=['"]application/ld\+json['"][^>]*>.*?</script>""",
+                  lambda m: "" if re.search(r'"(?:articleBody|text|hasPart)"\s*:', m[0]) else m[0],
+                  result, flags=re.I | re.S)
 
 
 def note_labels(html, notes):
+    html = re.sub(r'<strong data-note-label>[^<]*</strong> ', '', html)
     for key, item in notes.items():
         # Archive links may be relative, or rooted at /blog/.
         slug = re.escape(Path(key).stem)
         pattern = (r"""(<a\b[^>]*href=['"](?:\./|/blog/)?""" + slug
-                   + r"""(?:\.html)?['"][^>]*>(?:(?!</a>).)*?class=['"]tr-sum editorial-feed__summary['"]>)"""
-                   + r'(?:<strong data-note-label>.*?</strong> )?')
+                   + r"""(?:\.html)?['"][^>]*>(?:(?!</a>).)*?class=['"]tr-sum editorial-feed__summary['"]>)""")
         label = f'<strong data-note-label>続きはnoteで（{item["yen"]:,}円）</strong> '
         html, count = re.subn(pattern, lambda m: m[1] + label, html, flags=re.S)
+        if not count:
+            # archive() regenerates older entries as plain links to their canonical URLs.
+            older = f'<li><a href="{ORIGIN}/blog/{Path(key).stem}">'
+            count = html.count(older)
+            html = html.replace(older, older + label)
         if count != 1:
             raise ValueError(f"Expected one archive row for {key}")
     return html
@@ -311,7 +363,8 @@ def build(root):
             if key.startswith(("blog/", "lectures/")):
                 html = html.replace("<title>AI相談</title>", f"<title>{escape(title)} | AI相談</title>")
             if not has_route(doc, targets[key]):
-                html = insert_before(html, "</main>", invitation(key))
+                marker = "</main>" if doc.main else "</div><footer>"
+                html = insert_before(html, marker, invitation(key))
         scoped = common + (NOTE_STYLE if key in notes else "")
         if key == "index.html":
             scoped += home_css

@@ -1,4 +1,7 @@
 import unittest
+from pathlib import Path
+
+from bs4 import BeautifulSoup
 
 from scripts.build_contact_paths import archive, note_preview, note_labels, paid_notes
 
@@ -63,6 +66,28 @@ class NotePreviewTest(unittest.TestCase):
                         "<h1>Second title</h1>", "<aside data-note-preview>Old panel</aside>"):
             with self.subTest(preview=preview), self.assertRaises(ValueError):
                 note_preview(self.page, dict(self.item, preview=preview))
+
+    def test_free_calculator_comes_only_from_approved_article(self):
+        path = Path(__file__).resolve().parents[1] / "content/blog/2026-12-26-ai-coffee-green-tea.md"
+        widget = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser").select_one("aside#drinkcalc")
+        slot = '<div data-free-calculator></div>'
+        preview = '<p><a href="#drinkcalc">Try</a></p>' + slot + '<p>End</p>'
+        item = dict(self.item, preview=preview)
+        page = self.page.replace("sample", str(widget))
+        result = note_preview(page, item)
+        doc = BeautifulSoup(result, "html.parser")
+        self.assertEqual(doc.select("#drinkcalc"), [widget])
+        self.assertEqual(len(doc.select("#drinkcalc input")), 4)
+        self.assertEqual(len(doc.select("#drinkcalc script")), 1)
+        self.assertEqual(len(doc.select('a[href="#drinkcalc"]')), 1)
+        self.assertNotIn("paid passage", result)
+        self.assertEqual(note_preview(result, item), result)
+        for bad in (self.page, page.replace("coffeemg", "changed"), page.replace(str(widget), str(widget) * 2)):
+            with self.assertRaises(ValueError):
+                note_preview(bad, item)
+        for invalid in (slot, '<script>run()</script>', '<style>body{}</style>', '<p id="drinkcalc"></p>'):
+            with self.assertRaises(ValueError):
+                note_preview(page, dict(item, preview=preview + invalid))
 
     def test_partial_registration_with_older_archive_links(self):
         catalog = {

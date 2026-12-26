@@ -110,6 +110,8 @@ export const newsInputs = [
   ...['hero', 1, 2, 3, 4, 5].map(id => 'site/static/img/editorial-muse-' + id + '.webp'),
   'content/blog/2026-12-26-ai-coffee-green-tea.md',
   ...['hero', 1, 2, 3, 4, 5].map(id => 'site/static/img/editorial-coffeetea-' + id + '.webp'),
+  'content/blog/2026-12-26-google-line-login-oidc.md',
+  ...['hero', 1, 2].map(id => 'site/static/img/editorial-oidc-' + id + '.webp'),
   ...['hongo', 'guide', 'agency', 'pro'].flatMap(key =>
     ['hero', ...Array.from({length: {guide: 10, hongo: 3, agency: 6, pro: 5}[key]}, (_, i) => i + 1),
       ...(key === 'hongo' ? [] : ['thumb'])].map(name => 'site/static/img/editorial-' + key + '-' + name + '.webp')),
@@ -228,6 +230,11 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
       if (contract.publishedNewsShell === true && !contract.baselineAssets['blog/2026-12-26-ai-coffee-green-tea.html']) {
         await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
           '--public', generated, '--solo-coffee'], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
+        await updateCanonicalAssets(generated);
+      }
+      if (contract.publishedNewsShell === true && !contract.baselineAssets['blog/2026-12-26-google-line-login-oidc.html']) {
+        await run(pythonExecutable(), [path.join(source, 'scripts/build_artcraft_blog_release.py'),
+          '--public', generated, '--login-oidc'], { cwd: source, maxBuffer: 10 * 1024 * 1024 });
         await updateCanonicalAssets(generated);
       }
       if (contract.homeSolopreneur === true) {

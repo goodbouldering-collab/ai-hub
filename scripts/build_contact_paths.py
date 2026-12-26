@@ -287,9 +287,13 @@ def note_preview(html, item):
     else:
         prefix = heading_excerpt(content, item)
     note = item["note"]
+    # A question can introduce the next section. Don't repeat the article headline.
+    heading = BeautifulSoup(html[:opening.start()], "html.parser").h1
+    teaser = "" if heading and heading.get_text().strip() == item["title"] else (
+        f'<strong>{escape(item["title"])}</strong>')
     panel = (f'<aside data-note-preview="{note}" aria-label="有料の続き">'
-             f'<strong>{escape(item["title"])}</strong><p>{escape(item["description"])}</p>'
-             f'<a href="{NOTE_PROFILE}/n/{note}">続きはnoteで読む（{item["yen"]:,}円）</a>'
+             f'{teaser}<p>{escape(item["description"])}</p>'
+             f'<a href="{NOTE_PROFILE}/n/{note}"><span>続きはnoteで読む</span><span>（{item["yen"]:,}円）</span></a>'
              '</aside>')
     result = html[:opening.end()] + prefix + "\n" + panel + html[end:]
     # Keep the existing title, author and business metadata only when it has no article text.
@@ -400,14 +404,24 @@ body .editorial-feed__item>a[data-note-icon][href]{width:30px;height:30px;border
 
 
 NOTE_STYLE = """
-.content-wrap [data-note-preview]{background:#eef8f5;color:#153b38;border-left:4px solid #08786c;
-padding:clamp(16px,4vw,28px);margin:2em 0;border-radius:0 12px 12px 0}
-.content-wrap [data-note-preview]>strong{font-size:1.18em;line-height:1.6;color:#123735}
-.content-wrap [data-note-preview]>p{color:#274746;margin:.7em 0 1em}
-body.studio-editorial .content-wrap aside[data-note-preview]>a[href]{display:inline-block;background:#07685e;color:#fff!important;
-padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:700;line-height:1.6}
-.content-wrap [data-note-preview]>a:hover{background:#064b45;text-decoration:underline}
-.content-wrap [data-note-preview]>a:focus-visible{outline:3px solid #123735;outline-offset:4px}
+/* Extend the paper tint to the reading area's edges. All text stays fully opaque. */
+.content-wrap>aside[data-note-preview]{
+  --note-gutter:clamp(20px,4vw,44px);
+  margin:0 calc(-1 * var(--note-gutter));padding:clamp(22px,3.5vw,40px) var(--note-gutter) 22px;
+  background:linear-gradient(180deg,transparent,#f3faf7 42%,#e2f3ed);
+  border-radius:0 0 28px 28px;color:var(--reading-text,#294744);overflow-wrap:anywhere}
+.content-wrap>aside[data-note-preview]:last-child{margin-bottom:-32px}
+.content-wrap [data-note-preview]>strong{
+  display:block;font-size:clamp(18px,1.45vw,21px);line-height:1.6;color:var(--reading-ink,#133b38);
+  margin-bottom:.5em;text-wrap:balance}
+.content-wrap [data-note-preview]>p{font-size:clamp(16px,1.25vw,18px);line-height:1.95;color:inherit;margin:0 0 .5em}
+body .content-wrap aside[data-note-preview]>a[href]{
+  display:inline-flex;flex-wrap:wrap;align-items:center;max-width:100%;min-height:44px;
+  border:0;color:var(--reading-accent,#006b63)!important;text-decoration:none;font-weight:700;line-height:1.6}
+.content-wrap [data-note-preview]>a>span:first-child{text-decoration:underline;text-underline-offset:.25em}
+.content-wrap [data-note-preview]>a>span:last-child{color:#264c45;font-size:.94em;font-weight:600}
+.content-wrap [data-note-preview]>a:hover>span:first-child{text-decoration-thickness:2px}
+.content-wrap [data-note-preview]>a:focus-visible{outline:3px solid #123735!important;outline-offset:4px}
 """
 
 

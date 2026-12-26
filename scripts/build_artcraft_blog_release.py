@@ -146,7 +146,12 @@ if __name__ == '__main__':
     parser.add_argument('--codex-cloudflare', action='store_true')
     parser.add_argument('--meta-muse', action='store_true')
     parser.add_argument('--solo-coffee', action='store_true')
+    parser.add_argument('--login-oidc', action='store_true')
     args = parser.parse_args()
+    if args.login_oidc:
+        build(args.public, slug='2026-12-26-google-line-login-oidc', prefix='img/editorial-oidc-',
+              names=('hero.webp', '1.webp', '2.webp'))
+        sys.exit(0)
     if args.meta_muse:
         build(args.public, slug='2026-12-24-meta-muse', prefix='img/editorial-muse-',
               names=('hero.webp', '1.webp', '2.webp', '3.webp', '4.webp', '5.webp'))

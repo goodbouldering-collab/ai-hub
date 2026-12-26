@@ -42,7 +42,34 @@ class NotePreviewTest(unittest.TestCase):
         doc = BeautifulSoup(note_titles(html, key, {key: self.item}), "html.parser")
         self.assertEqual(doc.select_one("h1 a")["href"], doc.select_one("[data-note-preview] a")["href"])
         self.assertIn("Titleをnoteで読む", doc.h1.a["aria-label"])
+        self.assertEqual(doc.h1.a["aria-label"], doc.h1.a["title"])
         self.assertEqual(doc.h1.get_text(), "Title")
+
+    def test_continuation_preserves_last_free_paragraph_and_price(self):
+        for yen in (550, 1500):
+            with self.subTest(yen=yen):
+                item = dict(self.item, yen=yen, title="次はどこを確認する？", description="二つの例で試せます。")
+                html = note_preview("<h1>Title</h1>" + self.page, item)
+                doc = BeautifulSoup(html, "html.parser")
+                panel = doc.select_one("aside[data-note-preview]")
+                self.assertEqual(panel.find_previous_sibling().text, "sample")
+                self.assertEqual(panel.strong.text, item["title"])
+                self.assertEqual(panel.p.text, item["description"])
+                self.assertEqual(len(panel.select("a")), 1)
+                self.assertEqual(panel.a.get_text(), f"続きはnoteで読む（{yen:,}円）")
+                self.assertFalse(panel.select("[hidden], [aria-hidden=true]"))
+                self.assertNotIn("paid passage", html)
+
+    def test_repeated_headline_is_not_a_second_teaser(self):
+        item = dict(self.item, title="仕事 & 休憩")
+        html = note_preview("<h1>仕事 &amp; <em>休憩</em></h1>" + self.page, item)
+        doc = BeautifulSoup(html, "html.parser")
+        self.assertEqual(doc.h1.text, item["title"])
+        panel = doc.select_one("[data-note-preview]")
+        self.assertNotIn(item["title"], panel.text)
+        self.assertEqual(panel.p.text, item["description"])
+        self.assertIn("1,500円", panel.a.text)
+        self.assertEqual(note_preview(html, item), html)
 
     def test_preview_removes_content_and_is_repeatable(self):
         result = note_preview(self.page, self.item)

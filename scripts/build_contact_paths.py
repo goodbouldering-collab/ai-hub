@@ -325,13 +325,15 @@ NOTE_MARK = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" widt
              '.814-3.807-2.795-4.041-2.097-.235-7.975-.04-7.975-.04v17.84H0Z"/></svg>')
 
 
-def note_icon(item=None, row=False):
+def note_icon(item=None, title_html=None, row=False):
     href = NOTE_PROFILE
     label = "noteのプロフィールを開く"
     anchor = ""
     if item:
         href += "/n/" + item["note"]
-        label = f'「{item["title"]}」をnoteで読む（{item["yen"]:,}円）'
+        # The preview panel's title can be a teaser unrelated to the headline.
+        title = BeautifulSoup(title_html, "html.parser").get_text(strip=True) if title_html else ""
+        label = f'{title or "この記事"}をnoteで読む（{item["yen"]:,}円）'
         if row:
             anchor = f' style="position-anchor:--{item["note"]}"'
     label = escape(label + "（新しいタブ）")
@@ -342,7 +344,7 @@ def note_icon(item=None, row=False):
 def note_titles(html, key, notes):
     heading = (r'(<h2 id="editorial-feed-title">ブログ)(</h2>)' if key == "index.html"
                else r'(<h1\b[^>]*>.*?)(</h1>)')
-    html, count = re.subn(heading, lambda m: m[1] + note_icon(notes.get(key)) + m[2], html, flags=re.S)
+    html, count = re.subn(heading, lambda m: m[1] + note_icon(notes.get(key), m[1]) + m[2], html, flags=re.S)
     if count != 1:
         raise ValueError(f"Expected one blog title on {key}")
     if key in notes:
@@ -358,10 +360,12 @@ def note_titles(html, key, notes):
         slot = block("note-slot", f'<span class="note-slot" aria-hidden="true" '
                      f'style="anchor-name:--{item["note"]}"></span>')
         title = r'(<div class="tr-title editorial-feed__title"[^>]*>.*?)(</div>)'
-        row, count = re.subn(title, lambda m: m[1] + slot + m[2], match[0], flags=re.S)
-        if count != 1:
+        titles = list(re.finditer(title, match[0], re.S))
+        if len(titles) != 1:
             raise ValueError(f"Expected one card title for {path}")
-        return row + note_icon(item, row=True)
+        end = titles[0].end(1)
+        row = match[0][:end] + slot + match[0][end:]
+        return row + note_icon(item, titles[0][1], row=True)
 
     html = re.sub(r'<a class="editorial-feed__row tr-card" href="([^"]+)"[^>]*>.*?</a>', card, html, flags=re.S)
     if key == "blog/index.html":

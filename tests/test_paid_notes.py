@@ -3,7 +3,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-from scripts.build_contact_paths import archive, note_preview, note_labels, paid_notes
+from scripts.build_contact_paths import BLOCK, archive, note_titles, note_preview, note_labels, paid_notes
 
 
 class NotePreviewTest(unittest.TestCase):
@@ -13,6 +13,34 @@ class NotePreviewTest(unittest.TestCase):
         self.page = ("<main><div class='content-wrap'><div class='content-toc'>private heading</div>"
                      "<p>sample</p><h3>" + self.item['stopBefore'] +
                      "</h3><p>paid passage</p></div></main>")
+
+    def test_title_links_keep_local_cards_and_skip_unpaired_articles(self):
+        notes = {"blog/paired.html": self.item}
+        for key, heading, prefix in [("blog/index.html", "<h1>ブログ</h1>", "./"),
+                                     ("index.html", '<h2 id="editorial-feed-title">ブログ</h2>', "/blog/")]:
+            html = heading + "".join(
+                f'<li><a class="editorial-feed__row tr-card" href="{prefix}{name}.html">'
+                f'<div class="tr-title editorial-feed__title">{name}</div></a></li>'
+                for name in ("paired", "free"))
+            result = note_titles(html, key, notes)
+            self.assertEqual(note_titles(BLOCK.sub("", result), key, notes), result)
+            doc = BeautifulSoup(result, "html.parser")
+            self.assertEqual(doc.select_one("h1 a, h2 a")["href"], "https://note.com/climbingconsul")
+            self.assertEqual(len(doc.select("a[data-note-icon]")), 2)
+            self.assertFalse(doc.select("a a"))
+            self.assertEqual(doc.select_one("a.tr-card")["href"], prefix + "paired.html")
+            self.assertEqual(doc.select_one(".tr-title").get_text(), "paired")
+            icon = doc.select_one(".tr-card + a[data-note-icon]")
+            self.assertTrue(icon["href"].endswith("/n/" + self.item["note"]))
+            self.assertIn("1,500円", icon["aria-label"])
+            self.assertEqual(icon["target"], "_blank")
+
+    def test_article_title_and_preview_share_one_destination(self):
+        key = "blog/paired.html"
+        html = note_preview("<h1>Title</h1>" + self.page, self.item)
+        doc = BeautifulSoup(note_titles(html, key, {key: self.item}), "html.parser")
+        self.assertEqual(doc.select_one("h1 a")["href"], doc.select_one("[data-note-preview] a")["href"])
+        self.assertEqual(doc.h1.get_text(), "Title")
 
     def test_preview_removes_content_and_is_repeatable(self):
         result = note_preview(self.page, self.item)

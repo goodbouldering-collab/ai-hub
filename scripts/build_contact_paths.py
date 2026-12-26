@@ -289,7 +289,7 @@ def note_preview(html, item):
     note = item["note"]
     panel = (f'<aside data-note-preview="{note}" aria-label="有料の続き">'
              f'<strong>{escape(item["title"])}</strong><p>{escape(item["description"])}</p>'
-             f'<a href="https://note.com/climbingconsul/n/{note}">続きはnoteで読む（{item["yen"]:,}円）</a>'
+             f'<a href="{NOTE_PROFILE}/n/{note}">続きはnoteで読む（{item["yen"]:,}円）</a>'
              '</aside>')
     result = html[:opening.end()] + prefix + "\n" + panel + html[end:]
     # Keep the existing title, author and business metadata only when it has no article text.
@@ -315,6 +315,84 @@ def note_labels(html, notes):
         if count != 1:
             raise ValueError(f"Expected one archive row for {key}")
     return html
+
+
+NOTE_PROFILE = next(entry["url"] for entry in json.loads(
+    (SOURCE.parents[1] / "config/official-social.json").read_text(encoding="utf-8")) if entry["name"] == "note")
+NOTE_MARK = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18">'
+             '<path fill="currentColor" d="M0 .279c4.623 0 10.953-.235 15.498-.117 6.099.156 8.39 2.813 '
+             '8.468 9.374.077 3.71 0 14.335 0 14.335h-6.598c0-9.296.04-10.83 0-13.759-.078-2.578-'
+             '.814-3.807-2.795-4.041-2.097-.235-7.975-.04-7.975-.04v17.84H0Z"/></svg>')
+
+
+def note_icon(item=None, row=False):
+    href = NOTE_PROFILE
+    label = "noteのプロフィールを開く"
+    anchor = ""
+    if item:
+        href += "/n/" + item["note"]
+        label = f'「{item["title"]}」をnoteで読む（{item["yen"]:,}円）'
+        if row:
+            anchor = f' style="position-anchor:--{item["note"]}"'
+    label = escape(label + "（新しいタブ）")
+    return block("note-icon", f'<a data-note-icon href="{escape(href)}" target="_blank" rel="noopener noreferrer"'
+                 f' aria-label="{label}" title="{label}"{anchor}>{NOTE_MARK}</a>')
+
+
+def note_titles(html, key, notes):
+    heading = (r'(<h2 id="editorial-feed-title">ブログ)(</h2>)' if key == "index.html"
+               else r'(<h1\b[^>]*>.*?)(</h1>)')
+    html, count = re.subn(heading, lambda m: m[1] + note_icon(notes.get(key)) + m[2], html, flags=re.S)
+    if count != 1:
+        raise ValueError(f"Expected one blog title on {key}")
+    if key in notes:
+        return html
+
+    # Keep the existing whole-card link intact. Its sibling uses the space
+    # reserved at the end of the title, so the two links never nest.
+    def card(match):
+        path = urlsplit(urljoin(f"{ORIGIN}/{key}", match[1])).path.lstrip("/")
+        item = notes.get(path.removesuffix(".html") + ".html")
+        if not item:
+            return match[0]
+        slot = block("note-slot", f'<span class="note-slot" aria-hidden="true" '
+                     f'style="anchor-name:--{item["note"]}"></span>')
+        title = r'(<div class="tr-title editorial-feed__title"[^>]*>.*?)(</div>)'
+        row, count = re.subn(title, lambda m: m[1] + slot + m[2], match[0], flags=re.S)
+        if count != 1:
+            raise ValueError(f"Expected one card title for {path}")
+        return row + note_icon(item, row=True)
+
+    html = re.sub(r'<a class="editorial-feed__row tr-card" href="([^"]+)"[^>]*>.*?</a>', card, html, flags=re.S)
+    if key == "blog/index.html":
+        for path, item in notes.items():
+            older = f'<li><a href="{ORIGIN}/blog/{Path(path).stem}">'
+            if older in html:
+                end = html.index("</a>", html.index(older)) + len("</a>")
+                html = html[:end] + note_icon(item) + html[end:]
+    return html
+
+
+NOTE_TITLE_STYLE = """
+body a[data-note-icon][href]{
+  display:inline-flex!important;align-items:center;justify-content:center;vertical-align:middle;
+  width:36px;height:36px;box-sizing:border-box;margin:0 0 0 10px;padding:0;
+  border:1px solid #b7c9c8;border-radius:9px;background:#fff;color:#151b1b!important;
+  line-height:1;box-shadow:0 1px 3px #14332c0d;text-decoration:none!important}
+body a[data-note-icon][href]:hover,body a[data-note-icon][href]:focus-visible{
+  border-color:#096b61;background:#edf8f5;outline:2px solid #096b61;outline-offset:2px}
+body a[data-note-icon]::after{display:none!important}
+body a[data-note-icon] svg{width:50%;height:50%}
+.editorial-feed .editorial-feed__item:has(>a[data-note-icon]){
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;position:relative}
+body .editorial-feed__item>a[data-note-icon][href]{width:30px;height:30px;border-radius:7px}
+@supports (top:anchor(top)) and (anchor-name:--note){
+  .editorial-feed .editorial-feed__item:has(>a[data-note-icon]){display:block}
+  .editorial-feed .note-slot{display:inline-block;vertical-align:middle;width:30px;height:30px;margin-left:7px}
+  body .editorial-feed__item>a[data-note-icon][href]{
+    position:absolute;left:anchor(left);top:anchor(top);margin:0;z-index:2}
+}
+"""
 
 
 NOTE_STYLE = """
@@ -375,6 +453,9 @@ def build(root):
                 marker = "</main>" if doc.main else "</div><footer>"
                 html = insert_before(html, marker, invitation(key))
         scoped = common + (NOTE_STYLE if key in notes else "")
+        if key in notes or key in {"index.html", "blog/index.html"}:
+            html = note_titles(html, key, notes)
+            scoped += NOTE_TITLE_STYLE
         if key == "index.html":
             scoped += home_css
         elif "<!-- consultation:next -->" in html or key == "blog/index.html":

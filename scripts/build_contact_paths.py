@@ -72,13 +72,32 @@ def homepage(html):
     html = html.replace("「AI学習」の始め方がわかる", "3問で、相談先がわかる")
     html = html.replace("「URL入力だけ」3秒でわかる", "サイトのURLで調べる")
     html = html.replace("「AI使えてるレベル」がわかる", "10問で、次の課題がわかる")
-    intro = ('<p class=\'focus-lead\'>「予約の返信を楽にしたい」「SNSからお客さまを増やしたい」。'
-             '今の仕事を題材に、AIの使い方を一緒に試します。</p>')
+    # Keep the business track record and primary action visible on every slide.
+    free = re.search(r"<a class='focus-btn' href='(https://book[.]squareup[.]com/[^']+/services/AW5O5XSBHLEHYUBHLZUGFKYE)'", html)
+    if not free:
+        raise ValueError("Missing the existing 20 minute Square booking link")
+    choices = f"""<div class="consult-start">
+      <div class="consult-message">
+        <p class="consult-proof">彦根から経営者<strong>のべ<b>129</b>人</strong>の実績</p>
+        <p class="consult-example">予約の返信、見積もり、SNSの告知。<br>AIに任せる仕事を一緒に選びます。</p>
+      </div>
+      <div class="consult-booking">
+        <div class="consult-choices">
+          <a href="{escape(free[1])}" aria-describedby="consult-store">無料相談を予約する<span>20分・0円</span></a>
+          <a href="#individual-consultation">個別相談の内容を見る<span>120分・8,800円</span></a>
+        </div>
+        <p id="consult-store">彦根のグッぼるか、LINE通話を選べます。<br>予約画面の店名は「Notエステ彦根」です。</p>
+      </div>
+    </div>"""
+    html = insert_before(html, '<div class="visual-intro">', block("choices", choices))
+    html = html.replace('<span class="hero-opportunity-badge">普及率6%｜今が好機</span>', '')
+    html = html.replace("彦根で個別でAIを学べる", "彦根で学ぶ、仕事に使えるAI")
+    html = html.replace("数時間でAIエージェントが動き出す", "何度も書く返信を、ひな形に。")
+    html = html.replace("あなたの経験をAIに落とし込む", "たとえば、予約を変更したいお客様へ。")
+    html = html.replace("で、今日の疑問をその場で解決。", "で、次も使える返信文を作ります。")
+    intro = "<p class='focus-lead'>経営者や事業主向けですが、AIで仕事を変えたい方なら、どなたでも受講できます。</p>"
     html = re.sub(r"<p class='focus-lead'>.*?</p>", intro, html, count=1, flags=re.S)
     html = html.replace("<li>対面・オンライン可</li>", "<li>彦根・オンライン可</li>")
-    choices = ('<div class="consult-choices"><a href="#contact">まず相談する<span>20分・無料</span></a>'
-               '<a href="#individual-consultation">個別に学ぶ<span>120分・8,800円</span></a></div>')
-    html = insert_before(html, "<p class='focus-lead'>", block("choices", choices))
     # Keep the Square links in the course cards as the only checkout destinations for this guide.
     notice = ('<p class="booking-note">予約はSquareで受け付けます。'
               '共通の予約画面には「Notエステ彦根」と表示されます。講座名と料金をご確認ください。</p>')

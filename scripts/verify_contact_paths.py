@@ -79,6 +79,25 @@ def verify(root, report):
     assert "Notエステ彦根" in intro.find(id=first["aria-describedby"]).text
     assert second["href"] == "#individual-consultation" and "120分・8,800円" in second.text
     assert "次も使える返信文" in home.select_one(".tour-slide").text
+    assert len(home.select("h1")) == 1 and intro.select_one("h1.learn-title")
+    assert "はじめてのAIを" in intro.h1.get_text()
+    assert home.select_one("#faq summary").get_text().startswith("AIがまったく初めて")
+    assert [a["href"] for a in home.select(".focus-trust a")] == [
+        "/lectures/2026-04-ai-kangaekata.html", "#flow", "#faq"]
+    assert [a["href"] for a in home.select("#sticky-cta a")] == ["#contact", "#individual-consultation"]
+    assert not home.select_one(".tour-slide #hero-advantage-title a")
+    assert len(home.select("#try-ai")) == 1
+    assert home.select_one("#try-ai a")["href"] == home.select_one(".focus-trust a")["href"]
+    assert len(home.select("#try-ai input[type=radio]")) == 2
+    assert home.select_one(".learn-tools > summary + #diagnosis-start")
+    for key, _ in pages(root):
+        doc = BeautifulSoup((root / key).read_text(encoding="utf-8"), "html.parser")
+        for menu in ("#site-header .site-nav", "#site-header .mobile-public-links"):
+            links = [a["href"] for a in doc.select(menu + " a[href]")]
+            assert links and links[0] == "/#flow", key
+            assert all(links.count("/#" + anchor) == 1 for anchor in
+                       ("contact", "packages", "faq", "lectures", "blog", "all-works")), key
+        assert len(doc.select("#mobile-toggle")) == len(doc.select(".learn-menu")) == 1, key
     # The shared Square store also offers other services. Verify the exact known pairs.
     services = {
         "#individual-consultation": "TO3XHZT6XP3OM4QBDYMW7TZP",

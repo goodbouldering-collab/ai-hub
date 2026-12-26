@@ -116,7 +116,8 @@ function applyTour(html, featured) {
   const intro = /<div class="visual-intro">([\s\S]*?)(?=<p class=['"]focus-lead['"]>|<\/div><div class=['"]focus-actions['"]>)/;
   const old = html.match(/<!-- tour:start -->[\s\S]*?<!-- tour:end -->/)?.[0];
   const part = old || html.match(intro)?.[1];
-  const heading = part?.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0];
+  // A published beginner homepage has its permanent h1 outside the player.
+  const heading = part?.match(/<h1\b[^>]*>[\s\S]*?<\/h1>|<h2 class="tour-example">[\s\S]*?<\/h2>/)?.[0];
   const advantage = part?.match(/<p id="hero-advantage-title">[\s\S]*?<\/p>/)?.[0] || '';
   const picture = /<figure\b[^>]*>(?:(?!<\/figure>)[\s\S])*?<figcaption>AIエージェント講習のイメージ<\/figcaption><\/figure>/;
   const figure = (old || html).match(picture)?.[0];

@@ -74,6 +74,7 @@ export function refreshPortfolioImage(html, name, before, after) {
 }
 export const newsInputs = [
   'scripts/build_contact_paths.py', 'deployment/home-refresh/course-guide.mjs', 'deployment/home-refresh/consultation.css',
+  'deployment/home-refresh/welcome.css',
   'site/static/design-system/studio/studio.js', 'site/static/design-system/studio/focused-ux.css',
   'site/static/design-system/studio/editorial.css', 'site/static/ai-kids/index.html',
   'deployment/home-refresh/visual.css', 'deployment/home-refresh/visual.js', 'scripts/home-visual.mjs',
@@ -242,9 +243,13 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
         await fs.writeFile(homeFile, applyHomeSolopreneur(await fs.readFile(homeFile, 'utf8')));
       }
       if (contract.publishedNewsShell === true) {
-        const archive = path.join(generated, 'blog/index.html');
         const home = await fs.readFile(path.join(generated, 'index.html'), 'utf8');
-        await fs.writeFile(archive, applyArchiveHeader(home, await fs.readFile(archive, 'utf8')));
+        // The early SwitchBot article still used the legacy generated drawer.
+        for (const key of ['blog/index.html', 'blog/2026-08-30-switchbot-ai-mind-clip.html']) {
+          if (!contract.baselineAssets[key]) continue;
+          const archive = path.join(generated, key);
+          await fs.writeFile(archive, applyArchiveHeader(home, await fs.readFile(archive, 'utf8')));
+        }
       }
       if (contract.scrollFilm) {
         const dest = path.join(generated, 'scroll-film');

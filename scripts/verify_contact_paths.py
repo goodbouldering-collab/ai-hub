@@ -69,6 +69,16 @@ def verify(root, report):
     home = BeautifulSoup(html, "html.parser")
     assert home.select_one("#packages article")["id"] == "individual-consultation"
     assert len(home.select(".consult-choices a")) == 2 and len(home.select(".tour-slide")) == 8
+    intro = home.select_one("#top .consult-start:has(+ .visual-intro)")
+    assert intro and not intro.find_parent(class_="hero-tour")
+    assert intro.select_one(".consult-proof").get_text() == "彦根から経営者のべ129人の実績"
+    assert len(home.select(".consult-start")) == 1
+    first, second = intro.select(".consult-choices a")
+    assert first["href"] == home.select_one('#contact a[href^="https://book.squareup.com/"]')["href"]
+    assert "無料相談" in first.text and "20分" in first.text
+    assert "Notエステ彦根" in intro.find(id=first["aria-describedby"]).text
+    assert second["href"] == "#individual-consultation" and "120分・8,800円" in second.text
+    assert "次も使える返信文" in home.select_one(".tour-slide").text
     # The shared Square store also offers other services. Verify the exact known pairs.
     services = {
         "#individual-consultation": "TO3XHZT6XP3OM4QBDYMW7TZP",

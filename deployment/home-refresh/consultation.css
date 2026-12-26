@@ -54,6 +54,31 @@ body:has(#diagnoseModal.open) {overflow:hidden}
   #diagnoseModal .diagnose-box {padding:20px 16px}
   #diagnoseModal .diag-opt {font-size:15px;padding:10px}
 }
+/* Place the first decision outside the rotating tour. */
+#top .consult-start {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(330px,42%);
+  align-items:center; gap:24px; padding:18px 4% 24px; text-align:left;
+  color:#093f3b; background:linear-gradient(105deg,#fdfaf1,#e8f6ef);
+  border-radius:22px; margin:0 0 14px; box-sizing:border-box; width:100%;
+}
+#top .consult-proof {margin:0; color:#103d39; font-size:clamp(21px,2.15vw,32px); line-height:1.35; font-weight:800; letter-spacing:-.035em}
+#top .consult-proof strong {white-space:nowrap; color:#00675f; margin-inline:.15em; background:linear-gradient(transparent 76%,#ffe195 76%)}
+#top .consult-proof b {font:850 2em/1.1 system-ui,sans-serif; letter-spacing:-.055em; margin-inline:.035em}
+#top .consult-example {margin:10px 0 0; font-size:clamp(15px,1.35vw,18px); line-height:1.7; color:#244943; text-wrap:pretty}
+#top .consult-start .consult-choices {display:grid; grid-template-columns:1fr; gap:3px; margin:0}
+#top .consult-start .consult-choices a {flex-direction:row; gap:4px 10px; padding:9px 5px; min-height:46px}
+#top .consult-start .consult-choices a:first-child {min-height:54px; font-size:17px; background:#00675f; color:white}
+#top .consult-start .consult-choices a:first-child::after {content:"→"; font-size:1.2em}
+#top .consult-start .consult-choices a:last-child {background:transparent; border:none; text-decoration:underline; text-underline-offset:4px; font-size:15px}
+#top #consult-store {text-align:center; color:#3b5956; font-size:13px; line-height:1.55; margin:0; text-wrap:balance}
+@media(max-width:800px) {
+  #top .consult-start {grid-template-columns:minmax(0,1fr); text-align:center; padding:14px 12px; gap:12px; border-radius:16px; margin-bottom:10px}
+  #top .consult-proof {font-size:clamp(15px,4.85vw,26px)}
+  #top .consult-example {font-size:15px; margin-top:8px; text-wrap:balance}
+  #top .consult-booking {width:100%; max-width:440px; margin:auto}
+  #top .consult-start .consult-choices a {column-gap:6px; font-size:14px}
+  #top .consult-start .consult-choices a:first-child {font-size:clamp(14px,4vw,17px); min-height:48px}
+}
 /* Reading pages */
 body .tr-section a.consult-index {display:inline-block;color:#08665d;padding:8px 0;text-decoration:underline;text-underline-offset:4px;font-weight:700}
 body :is(aside.consult-next,details.consult-more) {

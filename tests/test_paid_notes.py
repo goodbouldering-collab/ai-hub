@@ -32,6 +32,7 @@ class NotePreviewTest(unittest.TestCase):
             self.assertEqual(doc.select_one(".tr-title").get_text(), "paired")
             icon = doc.select_one(".tr-card + a[data-note-icon]")
             self.assertTrue(icon["href"].endswith("/n/" + self.item["note"]))
+            self.assertIn("pairedをnoteで読む", icon["aria-label"])
             self.assertIn("1,500円", icon["aria-label"])
             self.assertEqual(icon["target"], "_blank")
 
@@ -40,6 +41,7 @@ class NotePreviewTest(unittest.TestCase):
         html = note_preview("<h1>Title</h1>" + self.page, self.item)
         doc = BeautifulSoup(note_titles(html, key, {key: self.item}), "html.parser")
         self.assertEqual(doc.select_one("h1 a")["href"], doc.select_one("[data-note-preview] a")["href"])
+        self.assertIn("Titleをnoteで読む", doc.h1.a["aria-label"])
         self.assertEqual(doc.h1.get_text(), "Title")
 
     def test_preview_removes_content_and_is_repeatable(self):

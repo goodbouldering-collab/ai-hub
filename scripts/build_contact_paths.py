@@ -11,9 +11,12 @@ from bs4 import BeautifulSoup
 
 ORIGIN = "https://aisoudan.net"
 SOURCE = Path(__file__).resolve().parents[1] / "deployment/home-refresh"
-HOME_DESCRIPTION = ("滋賀県彦根市とオンラインで、AIの使い方を個別に学べます。"
+PREVIOUS_DESCRIPTION = ("滋賀県彦根市とオンラインで、AIの使い方を個別に学べます。"
                     "ChatGPTの基本から集客、業務の効率化、AIを使うサイトの制作まで。"
                     "準備相談は20分無料、個別相談は120分8,800円です。")
+HOME_DESCRIPTION = ("AIが初めての方へ。彦根とオンラインで、ChatGPTの開き方から、"
+                    "自分の言葉で質問して答えを直すところまで、1対1で学べます。"
+                    "無料相談は20分、個別相談は120分8,800円です。")
 BLOG_DESCRIPTION = ("彦根のAI相談で扱う、仕事に役立つAIの実例と手順。"
                     "ChatGPTの使い方、Codexでの開発、集客や予約の工夫を紹介します。")
 OLD_BLOG = "AIハブのブログ一覧。Codex、Claude Code、生成AI活用、AIコーディングの実践記録。"
@@ -62,10 +65,108 @@ def menu(html):
                   r"href=\1/#packages\1>\2講習・料金", html)
 
 
+def welcome_menu(html):
+    # The existing mobile panel, logo, search and administrator sign-in keep
+    # their handlers. Only group the public links, in the same order on each page.
+    main = [("/#flow", "はじめての方へ"), ("/#packages", "講習・料金"),
+            ("/#blog", "ブログ"), ("/#lectures", "受講資料"), ("/#faq", "よくある質問")]
+    extra = [("/#speaker", "講師紹介"), ("/ai-app-site/", "AIアプリサイト"),
+             ("/#all-works", "制作実績"), ("/#seven-day-courses", "AIオンラインサロン")]
+    consult = ("/#contact", "無料相談")
+    def link(item, mobile=False):
+        path, title = item
+        if mobile:
+            return (f'<a href="{path}"><span>{title}</span>'
+                    '<span class="mobile-link-arrow" aria-hidden="true">›</span></a>')
+        return f'<a class="nav-link nav-essential" href="{path}">{title}</a>'
+    desktop = (''.join(map(link, main)) +
+               '<details class="learn-menu"><summary>その他</summary><div>' +
+               ''.join(map(link, extra + [("/admin", "管理ページ")])) +
+               '</div></details>' + link(consult))
+    mobile = ''.join(link(item, True) for item in [main[0], consult, *main[1:], *extra])
+    for kind, content in (("site-nav", desktop), ("mobile-public-links", mobile)):
+        pattern = rf"""(<nav\b[^>]*class=['"]{kind}['"][^>]*>).*?(</nav>)"""
+        html = re.sub(pattern, lambda m: m[1] + content + m[2], html, count=1, flags=re.S)
+    if 'class="learn-menu"' in html:
+        script = """<script>
+(() => {
+  const menu = document.querySelector('.learn-menu');
+  if (!menu) return;
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target) || e.target.closest('a')) menu.open = false;
+  });
+  menu.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+  menu.addEventListener('focusout', e => {
+    if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+  });
+})();
+</script>"""
+        html = insert_before(html, "</body>", block("menu", script))
+    return html
+
+
+def first_steps():
+    items = [
+        ("/lectures/2026-04-ai-kangaekata.html", "自分で試したい", "1分でわかる質問のコツ",
+         "M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1ZM12 6v14M6 9l3 .5M6 12l3 .5"),
+        ("#flow", "受講を考えている", "当日の流れと持ち物",
+         "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4M17 3v4M3 10h18M9 15l2 2 4-4"),
+        ("#faq", "予約の前に確認したい", "よくある質問",
+         "M21 11a9 9 0 0 1-13 8l-5 2 1.5-5A9 9 0 1 1 21 11ZM9.6 8.5a2.5 2.5 0 1 1 4 2c-1 .6-1.6.9-1.6 2M12 15.6v.2"),
+    ]
+    return ''.join(f'<li><a href="{href}"><svg viewBox="0 0 24 24" aria-hidden="true">'
+                   f'<path d="{icon}"/></svg><span><small>{hint}</small>{label}</span></a></li>'
+                   for href, hint, label, icon in items)
+
+
+def practice():
+    # A self-contained example, never a simulated live model or a data entry form.
+    return block("practice", """<dialog id="try-ai" aria-labelledby="try-title">
+      <form method="dialog"><button type="submit" aria-label="練習を閉じる" autofocus>×</button></form>
+      <p class="try-tag">1分でわかる質問のコツ</p>
+      <h2 id="try-title">AIに、どう頼む？</h2>
+      <p>伝えたいことは「明日は朝10時に駅前に集合」。誰に送るかを選んで、文の違いを見てみましょう。</p>
+      <fieldset><legend>送る相手を選んでください</legend>
+        <label><input type="radio" name="reader" value="friend" checked>友だち</label>
+        <label><input type="radio" name="reader" value="client">お客様</label>
+      </fieldset>
+      <div class="try-result" aria-live="polite" aria-atomic="true">
+        <p><b>AIへの頼み方</b><span>友だちに送る、短くて気軽な文にして。</span></p>
+        <p><b>返事の例</b><span>明日の朝10時に駅前で会おうね！</span></p>
+      </div>
+      <p>最後に、時間と場所が変わっていないか確認します。</p>
+      <small>練習用の例文です。AIへの送信はありません。</small>
+      <a href="/lectures/2026-04-ai-kangaekata.html">次は15分の入門ワークへ　→</a>
+    </dialog>
+    <script>
+    (() => {
+      const dialog = document.getElementById('try-ai');
+      const link = document.querySelector('.focus-trust li:first-child a');
+      if (!link || !dialog.showModal) return;
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        dialog.showModal();
+      });
+      const [ask, answer] = dialog.querySelectorAll('.try-result span');
+      const informal = [ask.textContent, answer.textContent];
+      dialog.addEventListener('change', e => {
+        [ask.textContent, answer.textContent] = e.target.value === 'client'
+          ? ['お客様に送る、丁寧なご案内にして。', '明日は午前10時に駅前へお集まりください。どうぞよろしくお願いいたします。']
+          : informal;
+      });
+    })();
+    </script>""")
+
+
 def homepage(html):
-    html = html.replace(OLD_HOME, HOME_DESCRIPTION)
+    html = html.replace(OLD_HOME, HOME_DESCRIPTION).replace(PREVIOUS_DESCRIPTION, HOME_DESCRIPTION)
     html = re.sub(r"  // ---- 迷ったら60秒診断.*?(?=  /\* スクロールで要素を)", "", html, flags=re.S)
     guide = (SOURCE / "course-guide.mjs").read_text(encoding="utf-8")
+    html = insert_before(html, "</body>", practice())
     html = insert_before(html, "</body>", block("guide", f'<script type="module">{guide}</script>'))
     html = html.replace("id='diagnose-title'>メニュー選択フロー", "id='diagnose-title'>あなたに合う講習・相談")
     html = html.replace("いまの仕事に合う入口を、3つの質問で整理します。", "3つの質問で、相談先と伝え方がわかります。")
@@ -78,26 +179,50 @@ def homepage(html):
         raise ValueError("Missing the existing 20 minute Square booking link")
     choices = f"""<div class="consult-start">
       <div class="consult-message">
+        <p class="learn-place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>滋賀・彦根とオンラインで、1対1のAI相談</p>
+        <h1 class="learn-title">はじめての<span>AI</span>を、<br>あなたのペースで。</h1>
+        <p class="consult-example">「何を聞けばいい？」からで大丈夫。<br>ChatGPTを開いて、最初のひと言を入力するところから、講師と一緒に練習できます。</p>
         <p class="consult-proof">彦根から経営者<strong>のべ<b>129</b>人</strong>の実績</p>
-        <p class="consult-example">予約の返信、見積もり、SNSの告知。<br>AIに任せる仕事を一緒に選びます。</p>
       </div>
       <div class="consult-booking">
         <div class="consult-choices">
           <a href="{escape(free[1])}" aria-describedby="consult-store">無料相談を予約する<span>20分・0円</span></a>
           <a href="#individual-consultation">個別相談の内容を見る<span>120分・8,800円</span></a>
         </div>
-        <p id="consult-store">彦根のグッぼるか、LINE通話を選べます。<br>予約画面の店名は「Notエステ彦根」です。</p>
+        <p id="consult-store">彦根のグッぼる、またはLINE通話で。<br>予約画面には「Notエステ彦根」と表示されます。</p>
       </div>
     </div>"""
     html = insert_before(html, '<div class="visual-intro">', block("choices", choices))
     html = html.replace('<span class="hero-opportunity-badge">普及率6%｜今が好機</span>', '')
-    html = html.replace("彦根で個別でAIを学べる", "彦根で学ぶ、仕事に使えるAI")
-    html = html.replace("数時間でAIエージェントが動き出す", "何度も書く返信を、ひな形に。")
+    html = re.sub(r"""<h1 class=['"]focus-title['"]>.*?</h1>""",
+                  '<h2 class="tour-example">予約の返信を、一緒に書いてみる。</h2>', html, count=1, flags=re.S)
     html = html.replace("あなたの経験をAIに落とし込む", "たとえば、予約を変更したいお客様へ。")
     html = html.replace("で、今日の疑問をその場で解決。", "で、次も使える返信文を作ります。")
-    intro = "<p class='focus-lead'>経営者や事業主向けですが、AIで仕事を変えたい方なら、どなたでも受講できます。</p>"
-    html = re.sub(r"<p class='focus-lead'>.*?</p>", intro, html, count=1, flags=re.S)
-    html = html.replace("<li>対面・オンライン可</li>", "<li>彦根・オンライン可</li>")
+    html = html.replace('<a href="#individual-consultation">AI個別相談</a>で、次も使える返信文', 'AI個別相談で、次も使える返信文')
+    intro = ("<p class='focus-lead'>初めての方へ。気になるところからどうぞ。</p>"
+             f"<ul class='focus-trust'>{first_steps()}</ul>")
+    html = re.sub(r"<p class='focus-lead'>.*?</ul>", intro, html, count=1, flags=re.S)
+    # Keep the guide handy without requiring a diagnostic before a first lesson.
+    html = re.sub(r"""(<div class='focus-actions'>)(<div id="diagnosis-start".*?</div>)(?=<!-- diagnosis-popups:start -->)""",
+                  r'\1<details class="learn-tools"><summary>講習やAIの使い方を診断する</summary>\2</details>',
+                  html, count=1, flags=re.S)
+    html = html.replace("講習から、仕事で使うまで", "はじめての個別相談の流れ")
+    html = html.replace("持ち込む</h3><p>止まっている仕事や、繰り返している作業を題材にします。",
+                        "やりたいことを話す</h3><p>「お店の予約に返信したい」など、普段の言葉で大丈夫です。")
+    html = html.replace("一緒に動かす</h3><p>実際の仕事でAIエージェントを動かし、依頼、確認、修正までその場で実践します。",
+                        "一緒に入力する</h3><p>「予約の日時を確認するメールを書いて」と頼んでみます。練習には架空の名前や日時を使います。")
+    html = html.replace("手順に残す</h3><p>成果物と次回の進め方を保存し、自分の仕事へ戻します。受講後もLINEで質問できます。",
+                        "自分の言葉に直す</h3><p>「もう少し短く」と頼み、日時や言葉づかいを確認。次も使えるひな形を保存します。受講後もLINEで質問できます。")
+    html = html.replace("<h3>AI個別相談120分｜AI時代のなんでも相談</h3>",
+                        "<h3>AI個別相談120分<wbr>｜AI時代のなんでも相談</h3>")
+    html = html.replace("はじめての一歩から、仕事での応用まで。企業支援と事業運営の経験を持つ講師が、今知りたいAIの使い方と、その先の活用法を個別にお伝えします。",
+                        "初めての方は、パソコンでChatGPTを開くところから。仕事で使う方は、返信やお知らせの下書きから。講師と1対1で試して、次も自分で使える手順を持ち帰ります。")
+    html = re.sub(r"(<div class='focus-faq'>)(<details><summary>AIソロプレナー.*?</details>)(.*?)(?=<details><summary>AIオンラインサロン)",
+                  r"\1\3\2", html, count=1, flags=re.S)
+    html = html.replace("大丈夫です。専門用語ではなく、普段の仕事と困りごとから始めます。",
+                        "はい。まだAIを使ったことがなくても大丈夫です。無料相談の20分では、やってみたいことを一緒に整理します。実際にパソコンで練習したい方には、120分の個別相談があります。")
+    html = re.sub(r"""(<nav class='sticky-cta' id='sticky-cta').*?</nav>""",
+                  r"""\1 aria-label="相談を選ぶ" aria-hidden="true" inert><a class="sticky-cta-btn sticky-cta-btn--consult" href="#contact"><span>無料相談</span><small>20分・0円</small></a><a class="sticky-cta-btn sticky-cta-btn--agent" href="#individual-consultation"><span>個別相談の内容</span><small>120分・8,800円</small></a></nav>""", html, count=1, flags=re.S)
     # Keep the Square links in the course cards as the only checkout destinations for this guide.
     notice = ('<p class="booking-note">予約はSquareで受け付けます。'
               '共通の予約画面には「Notエステ彦根」と表示されます。講座名と料金をご確認ください。</p>')
@@ -124,6 +249,7 @@ def homepage(html):
     # Avoid covering a course's own buttons with a different paid offer on small screens.
     html = html.replace("var show = y > 520;", """var courseList = document.getElementById('packages').getBoundingClientRect();
       var show = y > 520 && !(courseList.top < window.innerHeight && courseList.bottom > 0);""")
+    html = html.replace("var show = y > 520 &&", "var show = document.getElementById('top').getBoundingClientRect().bottom < 0 &&")
     return html
 
 
@@ -403,7 +529,7 @@ def note_titles(html, key, notes):
 NOTE_TITLE_STYLE = """
 body a[data-note-icon][href]{
   display:inline-flex!important;align-items:center;justify-content:center;vertical-align:middle;
-  width:36px;height:36px;box-sizing:border-box;margin:0 0 0 10px;padding:0;
+  width:44px;height:44px;box-sizing:border-box;margin:0 0 0 10px;padding:0;
   border:1px solid #b7c9c8;border-radius:9px;background:#fff;color:#151b1b!important;
   line-height:1;box-shadow:0 1px 3px #14332c0d;text-decoration:none!important}
 body a[data-note-icon][href]:hover,body a[data-note-icon][href]:focus-visible{
@@ -412,10 +538,10 @@ body a[data-note-icon]::after{display:none!important}
 body a[data-note-icon] svg{width:50%;height:50%}
 .editorial-feed .editorial-feed__item:has(>a[data-note-icon]){
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;position:relative}
-body .editorial-feed__item>a[data-note-icon][href]{width:30px;height:30px;border-radius:7px}
+body .editorial-feed__item>a[data-note-icon][href]{width:44px;height:44px;border-radius:11px}
 @supports (top:anchor(top)) and (anchor-name:--note){
   .editorial-feed .editorial-feed__item:has(>a[data-note-icon]){display:block}
-  .editorial-feed .note-slot{display:inline-block;vertical-align:middle;width:30px;height:30px;margin-left:7px}
+  .editorial-feed .note-slot{display:inline-block;vertical-align:middle;width:44px;height:44px;margin-left:7px}
   body .editorial-feed__item>a[data-note-icon][href]{
     position:absolute;left:anchor(left);top:anchor(top);margin:0;z-index:2}
 }
@@ -451,6 +577,8 @@ def build(root):
     if notes.keys() - targets.keys():
         raise ValueError('Missing paid article in published sitemap')
     style = (SOURCE / "consultation.css").read_text(encoding="utf-8")
+    welcome = (SOURCE / "welcome.css").read_text(encoding="utf-8")
+    shared, landing = welcome.split("/* Welcome home */")
     common, content = style.split("/* Course guide */")
     home_css, reading_css = content.split("/* Reading pages */")
     # Index the approved public URLs only. Never discover local drafts from the filesystem.
@@ -477,7 +605,7 @@ def build(root):
                     "直したい画面と、どう変えたいかを書いたメモがあると始めやすくなります。お客さまの名前や連絡先は、架空の例に置き換えてください。")
         if key in notes:
             html = note_preview(html, notes[key])
-        html = menu(html)
+        html = welcome_menu(menu(html))
         doc = BeautifulSoup(html, "html.parser")
         title = doc.select_one('meta[property="og:title"]')["content"]
         description = doc.select_one('meta[name="description"]')["content"]
@@ -497,6 +625,7 @@ def build(root):
             scoped += home_css
         elif "<!-- consultation:next -->" in html or key == "blog/index.html":
             scoped += reading_css
+        scoped += shared + (landing if key == "index.html" else "")
         html = insert_before(html, "</head>", block("style", f"<style>{scoped}</style>"))
         if original != html:
             page.write_text(html, encoding="utf-8", newline="\n")

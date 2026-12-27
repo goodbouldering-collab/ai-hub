@@ -13,7 +13,7 @@
   const status = tour.querySelector('.tour-status');
   const interval = 6500;
   let active = 0, playing = !motion.matches && !lite;
-  let visible = true, reading = false, timer, startTouch;
+  let visible = true, reading = false, timer, drag;
   tour.style.setProperty('--tour-duration', interval + 'ms');
   function load(index) {
     const frame = frames[index];
@@ -22,10 +22,10 @@
   // The scroll effect moves the outer surface. Animate only the photograph
   // inside it, and leave the outgoing frame at its last pose as it fades.
   const shots = [
-    [[1.01, 0, 0], [1.18, -6.5, 2]],
+    [[1.01, 0, 0], [1.095, -3.8, 1.5]],
     [[1.17, 2, 5], [1.02, 0, 0]],
     [[1.16, -6, 1], [1.16, 6, -1]],
-    [[.87, 0, 0], [1, 0, 0]],
+    [[1.05, 0, 1], [1, 0, 0]],
     [[1.03, 0, 0], [1.20, 5, 7]],
     [[1.19, -5, -2], [1.01, 0, 0]],
     [[1.15, 5, 1], [1.15, -5, -1]],
@@ -61,7 +61,7 @@
     }
     toggle.setAttribute('aria-label', playing ? '自動再生を一時停止' : '自動再生を開始');
     toggle.querySelector('path').setAttribute('d', playing ? 'M9 5v14m6-14v14' : 'M8 5l10 7-10 7Z');
-    const running = playing && visible && !document.hidden && !reading;
+    const running = playing && visible && !document.hidden && !reading && !drag;
     tour.classList.toggle('tour-running', running);
     syncCamera(running);
     if (running) {
@@ -74,7 +74,74 @@
     playing = false;
     schedule();
   }
-  function show(to, manual = true) {
+  // The photograph reaches the window edges, while the controls stay in
+  // their original grid cell. Measure only after layout or a size change.
+  const art = stage.querySelector('#hero-glass-art');
+  const introduction = document.querySelector('#top .consult-start');
+  function fitScene() {
+    const box = tour.getBoundingClientRect();
+    const copy = introduction.getBoundingClientRect();
+    art.style.setProperty('--scene-left', -box.left + 'px');
+    art.style.setProperty('--scene-width', document.documentElement.clientWidth + 'px');
+    art.style.setProperty('--lead-height', Math.max(0, box.top - copy.top) + 'px');
+  }
+  if (art && introduction) {
+    tour.classList.add('panorama');
+    fitScene();
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(fitScene);
+      [tour, introduction, document.documentElement].forEach(el => observer.observe(el));
+    } else window.addEventListener('resize', fitScene);
+  }
+
+  // Use the real frames for the reveal, so a drag and its release form one
+  // continuous movement. A second selection always cancels the previous wipe.
+  let sweep, tick;
+  function clearSweep() {
+    if (!sweep) return;
+    cancelAnimationFrame(tick);
+    sweep.frame.classList.remove('unfolding');
+    sweep.previous.classList.remove('underneath');
+    sweep = null;
+  }
+  function reveal(index, direction, amount) {
+    if (!tour.classList.contains('panorama') || lite || motion.matches) return;
+    const frame = frames[index];
+    if (!frame.complete || !frame.naturalWidth) return;
+    if (sweep?.frame !== frame) {
+      clearSweep();
+      const previous = frames[active];
+      sweep = { frame, previous, direction, amount };
+      previous.classList.add('underneath');
+      frame.classList.add('unfolding');
+      art.style.setProperty('--edge', direction > 0 ? '100%' : '0%');
+    }
+    sweep.amount = amount;
+    paintEdge(amount);
+  }
+  function paintEdge(amount) {
+    art.style.setProperty('--open', (amount * 115).toFixed(2) + '%');
+    // When pulling from the left, start at the visible edge of the glass.
+    art.style.setProperty('--offset', sweep.direction < 0 ? (1 - amount).toFixed(3) : 0);
+  }
+  function settle(end) {
+    if (!sweep) return;
+    const from = sweep.amount;
+    const start = performance.now(), duration = 220 + 740 * Math.abs(end - from);
+    function paint(now) {
+      const t = Math.max(0, Math.min(1, (now - start) / duration));
+      const value = end - (end - from) * (1 - t) ** 3;
+      paintEdge(value);
+      if (t < 1) tick = requestAnimationFrame(paint);
+      else clearSweep();
+    }
+    tick = requestAnimationFrame(paint);
+  }
+  function show(to, manual = true, continuation = false) {
+    if (!continuation) clearSweep();
+    drag = null;
+    tour.classList.remove('grabbing');
+    tour.classList.add('explored');
     if (manual) playing = false;
     const index = (to + pages.length) % pages.length;
     if (index !== active) {
@@ -85,6 +152,8 @@
       cameras.get(frames[index])?.cancel();
       cameras.delete(frames[index]);
       load(index);
+      if (!continuation) reveal(index, to > active ? 1 : -1, 0);
+      settle(1);
       const old = pages[active];
       old.setAttribute('inert', '');
       old.setAttribute('aria-hidden', 'true');
@@ -143,19 +212,51 @@
       schedule();
     }
   });
-  stage.addEventListener('touchstart', event => {
-    startTouch = event.touches.length === 1 && !event.target.closest('a,button') ? event.touches[0] : null;
-  }, {passive:true});
-  stage.addEventListener('touchend', event => {
-    if (!startTouch) return;
-    const dx = event.changedTouches[0].clientX - startTouch.clientX;
-    const dy = event.changedTouches[0].clientY - startTouch.clientY;
-    startTouch = null;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) show(active + (dx < 0 ? 1 : -1));
-  }, {passive:true});
-  stage.addEventListener('touchcancel', () => { startTouch = null; });
+  // Leave vertical scroll, pinch zoom, links and the playback bar to the browser.
+  stage.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('a,button,.tour-pages')) return;
+    clearSweep();
+    drag = { id:event.pointerId, x:event.clientX, y:event.clientY, width:stage.clientWidth };
+    stage.setPointerCapture(event.pointerId);
+    if (!lite && !motion.matches) load((active + pages.length - 1) % pages.length);
+    schedule();
+  });
+  stage.addEventListener('pointermove', event => {
+    if (!drag && event.pointerType === 'mouse' && !motion.matches && !lite) {
+      const bounds = stage.getBoundingClientRect();
+      art.style.setProperty('--glint', (100 * (event.clientY - bounds.top) / bounds.height).toFixed(1) + '%');
+    }
+    if (event.pointerId !== drag?.id) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.horizontal) {
+      if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      drag.horizontal = true;
+      tour.classList.add('grabbing');
+    }
+    const direction = dx < 0 ? 1 : -1;
+    const index = (active + direction + frames.length) % frames.length;
+    if (sweep && sweep.direction !== direction) clearSweep();
+    load(index);
+    drag.direction = direction;
+    reveal(index, direction, Math.min(.96, Math.abs(dx) / drag.width));
+  });
+  function release(event) {
+    if (event.pointerId !== drag?.id) return;
+    const dx = event.clientX - drag.x;
+    const commit = event.type === 'pointerup' && drag.horizontal &&
+      -dx * drag.direction >= Math.min(64, drag.width * .15);
+    if (commit) show(active + drag.direction, true, !!sweep);
+    else {
+      drag = null;
+      tour.classList.remove('grabbing');
+      settle(0);
+      schedule();
+    }
+  }
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) stage.addEventListener(type, release);
   motion.addEventListener('change', () => {
     if (!motion.matches) return;
+    clearSweep();
     pause();
     for (const camera of cameras.values()) camera.cancel();
     cameras.clear();

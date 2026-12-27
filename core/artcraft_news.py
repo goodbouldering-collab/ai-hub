@@ -2,6 +2,7 @@
 from datetime import date
 from html import escape
 import json
+import re
 from urllib.parse import urlsplit
 
 
@@ -67,4 +68,5 @@ def add_styles(document):
 #artcraft-news summary{cursor:pointer}
 @media(max-width:680px){#artcraft-news .artcraft-releases{grid-template-columns:minmax(0,1fr)}}
 """
+    document = re.sub(r'<style id="artcraft-news-css">.*?</style>', "", document, flags=re.S)
     return document.replace("</head>", '<style id="artcraft-news-css">' + css + '</style></head>', 1)

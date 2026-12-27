@@ -1,3 +1,9 @@
+## ArtCraftの新着（2026-12-27）
+
+毎朝の更新で [ArtCraftの新着](https://aisoudan.net/ai-news/#artcraft-news) を維持し、新情報を掲載する。候補追加と配信は既存の日次担当の範囲で行う。詳細は [ArtCraftの新着の運用](artcraft-news.md)。
+
+毎回、公式一覧 https://getartcraft.com/apps 、公式News、Launcherおよび公式一覧と関連アプリのGitHub Releasesを content/ai-news/artcraft-releases.json の公式URL・版と照合する。ArtCraftのクリップ担当が保存した保留JSONがあれば併用し、未保存であっても公式情報から確認できた変更を追加する。新しいアプリや互換性、Windows対応、料金、ライセンス、主な機能や重要な修正を優先。発表、提供開始、開発版を区別し、追加した日ではなく発表・公開の日本時間の日付を使う。参照失敗時は既存データを維持し、古い版の再掲はしない。通常の日次配信の前に tests.test_artcraft_news を実行し、生成された欄と全公式リンクを確認する。
+
 ## 日付ごとの保存と横めくり（2026-12-26）
 
 - その日の原稿とCodexを確定したら、候補ビルドの前に正本の作業ツリーで python -m core.news_archive を実行。content/ai-news/history.sqlite3 を原稿と同じPRに含める。日付ごとに保存し、当日の再実行は同じ行を更新。別の日や古い記録を削除しない。検証は tests.test_news_archive を含める。

@@ -1,0 +1,51 @@
+{
+  "サイトやアプリを作りたい": [
+    "2026-12-26-google-line-login-oidc",
+    "2026-12-14-codex-cloudflare",
+    "2026-10-23-wordpress-ai-cms",
+    "2026-10-05-codex-cloud-development-environment",
+    "2026-10-03-codex-remote-collaboration-guide",
+    "2026-09-18-cloudflare-emdash-webmcp",
+    "2026-08-21-codex-environment-optimizer",
+    "2026-08-08-vercel-supabase-d1-r2-boundaries",
+    "2026-07-27-codex-remote-ssh-rdp",
+    "2026-07-25-sites-vs-vercel-safe-migration",
+    "2026-07-24-codex-worktree-git-deploy-guide",
+    "2026-07-22-ai-site-publishing-stages",
+    "2026-06-18-real-engineer-ai-era"
+  ],
+  "読み物": [
+    "2026-12-26-ai-coffee-green-tea"
+  ],
+  "AIを始めたい": [
+    "2026-12-24-meta-muse",
+    "2026-12-14-chatgpt-basic-to-pro",
+    "2026-06-17-codex-ai-world",
+    "2026-08-09-ai-experience-3d-reality",
+    "2026-08-01-ai-personal-data-boundary",
+    "2026-07-14-ai-agent-course-codex-claude-code",
+    "2026-06-29-ai-consult-hikone-practical-ai-course"
+  ],
+  "お店や活動を伝えたい": [
+    "2026-12-14-ai-solopreneur-hongo",
+    "2026-12-14-ai-or-agency",
+    "2026-12-01-artcraft-software-justice",
+    "2026-12-01-artcraft-service-exit",
+    "2026-08-14-communication-essence-ai-consult",
+    "2026-08-06-ai-work-design-future"
+  ],
+  "毎日の仕事を楽にしたい": [
+    "2026-12-08-ai-agent-project-session",
+    "2026-12-06-ai-booking-inquiry-reply",
+    "2026-10-24-recording-customer-timeline",
+    "2026-10-17-codex-prompt-suggestions",
+    "2026-10-09-codex-workers-ai-workflow",
+    "2026-10-01-codex-decision-model-jev",
+    "2026-09-28-orca-ade-ai-manager",
+    "2026-08-30-switchbot-ai-mind-clip",
+    "2026-07-31-chat-work-codex-usage-guide",
+    "2026-06-20-business-system-development-priority",
+    "2026-06-18-cloud-ai-agent-rag-design",
+    "2026-06-18-ai-agent-output-curation"
+  ]
+}

@@ -64,7 +64,8 @@
     "llms-full.txt",
     "llms.txt",
     "blog/2026-12-26-ai-coffee-green-tea.html",
-    "img/editorial-coffeetea-hero.webp"
+    "img/editorial-coffeetea-hero.webp",
+    "design-system/studio/focused-ux.js"
   ],
   "baselineAssets": {
     ".assetsignore": "ec0958b427cb2b2027325af14449d53893184de7f77e2f2135ae6174446ebf19",
@@ -1048,8 +1049,8 @@
     "design-system/design-system.css": "c90ee8b2b5dd29828b6fdad709693333580edfdfcd8e49a4c611501de1b380d6",
     "design-system/index.html": "f7aa8f785dcd27a2100c6aa65e22ef40f9118dfedf7e8a72e6ca7b8986bc8726",
     "design-system/studio/editorial.css": "4b55caa9913d52bb70be3a2b753f700eef17e215813d2854c80ab4be14bf1430",
-    "design-system/studio/focused-ux.css": "91ed4cdf6f43fd3443dd97c738469fc81c0b7c23242e07ae995206711d3aaa2d",
-    "design-system/studio/focused-ux.js": "ab577417dcd482da738f91e3590e4694164a1fb3da2b575590a9e091f73a567e",
+    "design-system/studio/focused-ux.css": "b4cf1f1cb796d4129b42bf3a633d63c66d54a66896653f282164d31995d7cda1",
+    "design-system/studio/focused-ux.js": "90b1a58ca44c7e0ee9c7c16630035dbc309d4b34978a57ab81b83fec64c24e40",
     "design-system/studio/images/art-build.webp": "8add01b405427bf4f53409fdb9cff2f3d9df98abe369c8b86b8e3c5fdd080f46",
     "design-system/studio/images/art-connect.webp": "4304301f4fcb2350d683d960753290400a1f6f7d50d24f1e0093482d355e3982",
     "design-system/studio/images/art-hero.webp": "7ac775807b1b4020fd64e1ca0d634be0c17d89b5e810d8ed1e1bf89254da63ef",

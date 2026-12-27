@@ -157,3 +157,22 @@ body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) 
 }
 body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container .content-wrap .article-hero:first-child {margin-top:0 !important}
 body.studio-editorial:not(.studio-admin,.studio-login,.admin-page,.studio-home) .container :is(.back-to-top,.blog-badge) {background:#006b63 !important; color:white !important}
+
+/* Public search shares the existing header and native dialog. */
+.ux-public-search .ux-filters{gap:6px;margin:14px 0 10px}
+.ux-public-search .ux-filters button{font-size:13px;padding:6px 12px;min-height:40px}
+.ux-public-search .ux-filters button[aria-pressed=true]{background:#006b63;color:white;border-color:#006b63}
+.ux-public-search .ux-result-status{display:inline-block;margin:6px 12px 6px 0}
+.ux-public-search .ux-command-results{max-height:36dvh;overflow:auto;overscroll-behavior:contain;padding:6px;margin:4px -6px 0}
+.ux-public-search .ux-command-results a{display:grid;grid-template-columns:5.7em minmax(0,1fr);align-items:center;gap:10px;overflow-wrap:anywhere}
+.ux-public-search .ux-command-results small{color:#006b63;font-size:12px;font-weight:650}
+.ux-public-search .ux-command-close[hidden]{display:none!important}
+.ux-public-search .ux-command-results a:is(:hover,:focus){background:#e3f3ed}
+@media(max-width:480px){
+ .ux-public-search .ux-command-results a{grid-template-columns:1fr;gap:3px}
+ .ux-public-search .ux-filters button{padding:5px 10px}
+}
+
+.ux-public-search .ux-article-goal{width:100%;max-width:100%;box-sizing:border-box;border:1px solid #bccddd;border-radius:12px;font:inherit;font-size:16px;padding:10px;color:#133b38;background:white}
+.ux-public-search .ux-article-goal[hidden]{display:none!important}
+.ux-public-search .ux-article-goal:focus-visible{outline:3px solid #59869c;outline-offset:3px}

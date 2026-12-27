@@ -570,6 +570,57 @@ body .content-wrap aside[data-note-preview]>a[href]{
 """
 
 
+def search_index(catalog, home):
+    """Compile only the public sitemap and the actual course cards, never drafts."""
+    records = []
+    goal_groups = json.loads((SOURCE.parents[1] / "config/public-search-goals.json").read_text(encoding="utf-8"))
+    goals = {"/blog/" + slug: goal for goal, slugs in goal_groups.items() for slug in slugs}
+    if len(goals) != sum(map(len, goal_groups.values())):
+        raise ValueError("Each article needs one primary search goal")
+
+    def add(href, label, group, keywords):
+        if not re.fullmatch(r"/[a-z0-9_/-]*(?:#[a-z0-9-]+)?", href) or href.startswith("//"):
+            raise ValueError("Unexpected public search link")
+        item = dict(href=href, label=label, group=group, keywords=keywords)
+        if href in goals:
+            item["goal"] = goals[href]
+        elif group == "記事":
+            item["goal"] = "その他の記事"
+        records.append(item)
+
+    for anchor, label, group, hints in (
+        ("packages", "講習・相談コースと料金", "講習・料金", "価格 費用 いくら 値段 プラン"),
+        ("contact", "無料相談", "講習・料金", "初めて 予約 問い合わせ 20分"),
+        ("flow", "初めての個別相談の流れ", "ご案内", "予約 初心者"),
+        ("faq", "よくある質問", "ご案内", "FAQ"),
+        ("all-works", "制作実績", "制作", "サイト 事例 ポートフォリオ"),
+    ):
+        if not home.find(id=anchor):
+            raise ValueError("Missing public section " + anchor)
+        add("/#" + anchor, label, group, hints)
+    for card in home.select(".compact-course-card[id]"):
+        title = card.select_one("h2,h3,h4").get_text(strip=True)
+        text = card.get_text(" ", strip=True)[:210]
+        add("/#" + card["id"], title, "講習・料金", "料金 価格 講座 レッスン " + text)
+    for path, (url, title, summary) in sorted(catalog.items(), reverse=True):
+        if path.startswith(("blog/", "ai-news/")):
+            group = "記事"
+        elif path.startswith("lectures/") or path == "programming-map.html":
+            group = "資料"
+        elif path.startswith(("ai-agent-readiness/", "seo-llmo-diagnosis/")):
+            group = "診断"
+        elif path.startswith("ai-"):
+            group = "制作"
+        elif path in {"index.html", "speaker.html"}:
+            group = "ご案内"
+        else:
+            raise ValueError("Classify the new public page: " + path)
+        add(url.removeprefix(ORIGIN), title.removesuffix("｜AI相談"), group, summary)
+    if len(records) != len({item["href"] for item in records}):
+        raise ValueError("Duplicate public search link")
+    return records
+
+
 def build(root):
     targets = dict(pages(root))
     catalog = {}
@@ -609,6 +660,8 @@ def build(root):
         doc = BeautifulSoup(html, "html.parser")
         title = doc.select_one('meta[property="og:title"]')["content"]
         description = doc.select_one('meta[name="description"]')["content"]
+        if key == "index.html":
+            home = doc
         catalog[key] = (targets[key], title, description)
         if key.startswith(("blog/20", "lectures/", "ai-news/")):
             # The home/admin pair keeps its common title. Match existing article tabs.
@@ -629,6 +682,14 @@ def build(root):
         html = insert_before(html, "</head>", block("style", f"<style>{scoped}</style>"))
         if original != html:
             page.write_text(html, encoding="utf-8", newline="\n")
+
+    search = Path("design-system/studio/focused-ux.js")
+    template = (SOURCE.parents[1] / "site/static" / search).read_text(encoding="utf-8")
+    marker = "/* public-index */ null"
+    if template.count(marker) != 1:
+        raise ValueError("Expected one public index marker")
+    data = json.dumps(search_index(catalog, home), ensure_ascii=False, separators=(",", ":"))
+    (root / search).write_text(template.replace(marker, data), encoding="utf-8", newline="\n")
 
     short = root / "llms.txt"
     summary = short.read_text(encoding="utf-8").replace("https://aiclimb.aiclimb.workers.dev", ORIGIN)

@@ -1,0 +1,83 @@
+[
+  {
+    "date": "2026-12-27",
+    "app": "NoteCraft",
+    "version": "0.0.44",
+    "status": "開発版",
+    "summary": "OneNoteの読み込みで一部の内容が消える問題を修正。Windowsの2本指スクロールにも対応。",
+    "impact": "既存のノートを移すときに確認しやすくなります。",
+    "url": "https://github.com/AlienTechSoftware/notecraft/releases/tag/v0.0.44"
+  },
+  {
+    "date": "2026-12-26",
+    "app": "DeckCraft",
+    "version": "0.21.0",
+    "status": "公開版",
+    "summary": "PowerPoint（PPTX）の互換性とPDFの出力を改善。Launcher経由で開いているアプリをAIから操作できるように。",
+    "impact": "既存のスライドを編集し、軽いPDFを作りやすくなります。",
+    "url": "https://github.com/storytold/deckcraft/releases/tag/v0.21.0"
+  },
+  {
+    "date": "2026-12-26",
+    "app": "SolidCraft",
+    "version": "0.73.0",
+    "status": "公開版",
+    "summary": "曲面の加工やSTEPの入出力を改善。旧版の設計を扱う際の不具合も修正。",
+    "impact": "CADデータのやり取りに役立ちます。一部の形状の不具合は残るため、寸法や体積の確認が必要です。",
+    "url": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.73.0"
+  },
+  {
+    "date": "2026-12-26",
+    "app": "ArtCraft Launcher",
+    "version": "0.21.3",
+    "status": "公開版",
+    "summary": "起動時や操作時の負荷を減らし、Windowsでの描画を改善。",
+    "impact": "複数のアプリを管理する際の動作が軽くなる見込みです。",
+    "url": "https://github.com/storytold/craft-launcher/releases/tag/v0.21.3"
+  },
+  {
+    "date": "2026-12-26",
+    "app": "NoteCraft",
+    "version": "0.0.43",
+    "status": "開発版",
+    "summary": "ノート内で簡単な計算ができる機能を追加。大量のページを扱う際の処理を改善。",
+    "impact": "会議メモや簡単な見積もりに活用できます。",
+    "url": "https://github.com/AlienTechSoftware/notecraft/releases/tag/v0.0.43"
+  },
+  {
+    "date": "2026-12-26",
+    "app": "SolidCraft",
+    "version": "0.72.1",
+    "status": "公開版",
+    "summary": "古い設計で立体が重複する問題と境界曲面の不具合を修正。",
+    "impact": "以前の設計を開く際の問題を減らします。",
+    "url": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.72.1"
+  },
+  {
+    "date": "2026-12-26",
+    "app": "LoopCraft",
+    "version": "2026-12-25 nightly",
+    "status": "開発版",
+    "summary": "MIDIコントローラーの動きを記録し、WAVへのマーカー出力や分割を追加。",
+    "impact": "音楽の編集や演奏の記録に役立ちます。",
+    "url": "https://github.com/storytold/loopcraft/releases/tag/v0.1.1-nightly.20261225.51739432259.1.gb8c44d83bc36"
+  },
+  {
+    "date": "2026-12-26",
+    "app": "BoxCraft",
+    "version": "2026-12-25 nightly",
+    "status": "開発版",
+    "summary": "VirtualBoxの仮想ディスクとスナップショットの移行、仮想マシンの持ち運びを強化。",
+    "impact": "ソフトの検証環境を作る際の選択肢が増えます。",
+    "url": "https://github.com/storytold/boxcraft/releases/tag/v0.1.0-nightly.20261225.51819867370.1.g05384a8ce43d"
+  },
+  {
+    "date": "2026-12-25",
+    "app": "LightCraft",
+    "version": "0.24.0",
+    "status": "公開版",
+    "summary": "写真の露出補正を改善。カタログ形式が変わり旧版では開けなくなります。",
+    "impact": "更新前に写真ライブラリ全体のコピーを取っておく必要があります。",
+    "url": "https://github.com/storytold/lightcraft/releases/tag/v0.24.0"
+  }
+]

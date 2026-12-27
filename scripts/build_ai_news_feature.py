@@ -22,6 +22,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from core.art_direction import restore_home_speaker
+from core.artcraft_news import load_releases, render_releases, add_styles as artcraft_styles
 from core.course_menu import apply_course_menu
 from core.square_menu import apply_square_menu
 from core.soft_studio import remove_soft_playground
@@ -110,6 +111,8 @@ def build_on_published_shell(base_assets: Path, output: Path, body: str, modifie
         if article.count(marker) != 1:
             raise ValueError("Expected one article shell marker: " + marker)
         article = article.replace(marker, value)
+    if 'id="artcraft-news"' in body:
+        article = artcraft_styles(article)
     results = {"ai-news/index.html": decorate(article, "ai-news/index.html", edition)}
     for name in ("index.html", "blog/index.html"):
         document = (base_assets / name).read_text(encoding="utf-8")
@@ -144,7 +147,8 @@ def build(output: Path, base_assets: Path | None = None, *, preserve_baseline_pr
     raw = (ROOT / "content/ai-news/codex-update-log.md").read_text(encoding="utf-8")
     _, header, body = raw.split("---", 2)
     meta = yaml.safe_load(header)
-    modified = max(news["date"], str(meta["date_modified"]))
+    artcraft = load_releases(ROOT)
+    modified = max(news["date"], str(meta["date_modified"]), artcraft[0]["date"] if artcraft else "")
     updated = date.fromisoformat(modified)
     label = f"{updated.month}月{updated.day}日更新"
     news_html = render_daily_ai_news(news)
@@ -159,12 +163,18 @@ def build(output: Path, base_assets: Path | None = None, *, preserve_baseline_pr
                                       f"<p>{html.escape(note)}</p></details>" + marker)
     codex_html = markdown.markdown(body, extensions=["extra", "sane_lists", "attr_list"])
     codex_html = codex_html.replace("<h2>過去のアップデート要約</h2>", "<h2 id='過去のアップデート要約'>過去のアップデート要約</h2>")
+    artcraft_html = render_releases(artcraft)
+    if artcraft_html:
+        news_html = '<p><a href="#artcraft-news">ArtCraftの新着を見る ↓</a></p>' + news_html
+    combined_html = news_html + artcraft_html + codex_html
     if published_shell:
         if base_assets is None:
             raise ValueError("The published shell requires a verified asset baseline")
-        return build_on_published_shell(base_assets, output, news_html + codex_html, modified, label, original_news)
+        return build_on_published_shell(base_assets, output, combined_html, modified, label, original_news)
     article = (TEMPLATES / "page.html").read_text(encoding="utf-8")
-    article = article.replace("{{NEWS_AND_CODEX}}", news_html + codex_html).replace("{{UPDATE_LABEL}}", label).replace("{{UPDATE_DATE}}", modified)
+    article = article.replace("{{NEWS_AND_CODEX}}", combined_html).replace("{{UPDATE_LABEL}}", label).replace("{{UPDATE_DATE}}", modified)
+    if artcraft_html:
+        article = artcraft_styles(article)
     compact_css = (TEMPLATES / "compact.css").read_text(encoding="utf-8")
     article = strip_news_images(apply_public_logo(apply_compact_style(article, compact_css)))
     assert "{{" not in article, "Unfilled article template"

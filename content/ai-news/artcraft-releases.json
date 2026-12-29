@@ -1,5 +1,59 @@
 [
   {
+    "app": "PhotoCraft",
+    "version": "0.25.0",
+    "date": "2026-12-29",
+    "status": "開発版",
+    "summary": "PSDで保存したときに、後から編集できるレイヤーの効果が増えました。DNG写真のキーワードもPSDへ引き継げます。",
+    "impact": "写真を別の人に渡すとき、影などの効果を後から直しやすくなります。",
+    "url": "https://github.com/storytold/photocraft/releases/tag/v0.25.0"
+  },
+  {
+    "date": "2026-12-28",
+    "app": "LoopCraft",
+    "version": "2026-12-28 nightly",
+    "status": "開発版",
+    "summary": "音源の設定を保存する処理を改善。新しい版で作ったデータを開くとき、今の版が読める部分を残すようにしました。",
+    "impact": "別の版で作業する人と音をやりとりする際は、元のデータを残し、読み込んだ後で音を比べてください。",
+    "url": "https://github.com/storytold/loopcraft/releases/tag/v0.1.1-nightly.20261228.52258744083.1.g935e5c0e2d60"
+  },
+  {
+    "date": "2026-12-28",
+    "app": "SolidCraft",
+    "version": "0.76.0",
+    "status": "公開版",
+    "summary": "平らな板の厚みを端から端まで徐々に変えられるようになりました。図面に切り口だけを並べて表示する機能も加わりました。",
+    "impact": "厚みが変わる部品の形を、加工前に図面で説明しやすくなります。",
+    "url": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.76.0"
+  },
+  {
+    "date": "2026-12-28",
+    "app": "SolidCraft",
+    "version": "0.75.0",
+    "status": "公開版",
+    "summary": "立体の平らな面を押したり引いたりしたとき、隣の丸みや傾きも一緒に動くようになりました。",
+    "impact": "部品の長さを直した後で、角の丸みを作り直す手間を減らせます。",
+    "url": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.75.0"
+  },
+  {
+    "date": "2026-12-27",
+    "app": "BoxCraft",
+    "version": "2026-12-27 nightly",
+    "status": "開発版",
+    "summary": "仮想マシンにUSB機器をつなぐ設定を保存でき、使うCPUの種類も選べるようになりました。",
+    "impact": "同じ周辺機器を使ってテストを繰り返すときに役立ちます。",
+    "url": "https://github.com/storytold/boxcraft/releases/tag/v0.1.0-nightly.20261227.52085732063.1.g3821c193d22e"
+  },
+  {
+    "date": "2026-12-27",
+    "app": "SolidCraft",
+    "version": "0.74.0",
+    "status": "公開版",
+    "summary": "穴の位置に合わせて断面を表示し、部品の形が変わってもその位置を追えるようになりました。",
+    "impact": "設計を直すたびに断面の位置を合わせずに、穴の周りの厚みを見比べられます。",
+    "url": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.74.0"
+  },
+  {
     "date": "2026-12-27",
     "app": "NoteCraft",
     "version": "0.0.44",

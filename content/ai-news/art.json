@@ -1,24 +1,24 @@
 {
   "news": {
-    "https://prtimes.jp/main/html/rd/p/000000045.000020328.html": {
-      "file": "20261228-picturebook.webp",
-      "alt": "絵本から飛び出すうさぎを見て話す子どもと保育士"
+    "https://prtimes.jp/main/html/rd/p/000000009.000100853.html": {
+      "file": "20261229-buttons.webp",
+      "alt": "提案が映る画面の前で青と赤のボタンを選ぶ手"
     },
-    "https://media.instabase.jp/report/survey-aistudy2026/": {
-      "file": "20261228-study.webp",
-      "alt": "パソコンを閉じてノートを開き、鉛筆を持って考える人"
+    "https://prtimes.jp/main/html/rd/p/000000002.000197412.html": {
+      "file": "20261229-vet.webp",
+      "alt": "牛舎で牛を見ながらスマホに話す獣医師"
     },
-    "https://prtimes.jp/main/html/rd/p/000000011.000167005.html": {
-      "file": "20261228-tsukuba.webp",
-      "alt": "筑波山を背景に申請書を確認する市の職員"
+    "https://prtimes.jp/main/html/rd/p/000000003.000194194.html": {
+      "file": "20261229-album.webp",
+      "alt": "写真のアルバムを開いて昔話を録音する親子"
     },
-    "https://prtimes.jp/main/html/rd/p/000000034.000180183.html": {
-      "file": "20261228-memo.webp",
-      "alt": "病院の廊下でスマホに話しかける看護師"
+    "https://www.digital.go.jp/policies/genai/cf9e35b6-77e5-4379-ba20-adcdba5bbb5b": {
+      "file": "20261229-government.webp",
+      "alt": "イチョウに囲まれた国会議事堂とAIの仕組みを描いた図"
     },
-    "https://prtimes.jp/main/html/rd/p/000000093.000054116.html": {
-      "file": "20261228-snow.webp",
-      "alt": "湖沿いの雪道でタブレットを見る二人と除雪車"
+    "https://llmc.nii.ac.jp/en/llm-jp/blog/sci-llm-jp-4-8b-thinking/": {
+      "file": "20261229-science.webp",
+      "alt": "富士山と英国の時計塔を背景に星座を調べる研究者"
     }
   },
   "codex": {

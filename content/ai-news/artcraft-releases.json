@@ -1,5 +1,68 @@
 [
   {
+    "date": "2026-12-29",
+    "app": "SolidCraft",
+    "version": "0.77.0",
+    "status": "公開版",
+    "summary": "曲線に接する線や円の位置を修正しました。保存済みの図面を開くと、一部のスケッチが動くことがあります。",
+    "impact": "元のファイルを残してから開き、画面に表示されるスケッチの名前と、変更後の寸法を確認してください。",
+    "url": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.77.0"
+  },
+  {
+    "date": "2026-12-29",
+    "app": "NoteCraft",
+    "version": "0.0.45",
+    "status": "開発版",
+    "summary": "表の一つの欄に、複数行の文字を入力したり貼り付けたりできます。保存できないほど大きな手書きのメモには警告が出ます。",
+    "impact": "打ち合わせの記録を一つの欄で改行できます。開発中のため、大切なノートは別にも保存してください。",
+    "url": "https://github.com/AlienTechSoftware/notecraft/releases/tag/v0.0.45"
+  },
+  {
+    "date": "2026-12-29",
+    "app": "PdfCraft",
+    "version": "2026-12-29 nightly",
+    "status": "開発版",
+    "summary": "図面の縮尺を選ぶときに、ミリ単位を保つようになりました。狭い画面では、ファイルをまとめるためのボタンが折り返します。",
+    "impact": "ノートパソコンで複数の図面を一つのPDFにするとき、操作に使うボタンを探しやすくなります。",
+    "url": "https://github.com/storytold/pdfcraft/releases/tag/v0.23.2-nightly.20261229.52478674793.1.g82d2a9414b99"
+  },
+  {
+    "date": "2026-12-29",
+    "app": "GridCraft",
+    "version": "2026-12-29 nightly",
+    "status": "開発版",
+    "summary": "ピボットテーブルで元の列の見出しを変え、集計を更新する前に保存しても、集計に使う項目が残るようにしました。",
+    "impact": "売上表の見出しを直した後は、もう一度開いて、集計に使う列と合計を確認しましょう。",
+    "url": "https://github.com/storytold/gridcraft/releases/tag/v0.20.0-nightly.20261229.52442841470.1.g0b81913c105f"
+  },
+  {
+    "date": "2026-12-29",
+    "app": "FilmCraft",
+    "version": "2026-12-29 nightly",
+    "status": "開発版",
+    "summary": "複数の映像を選んで位置、大きさ、回転、透明度を変えると、選んだすべての映像に反映されるようになりました。",
+    "impact": "短い動画を何本か並べて編集するとき、同じ位置や大きさにまとめてそろえられます。",
+    "url": "https://github.com/storytold/filmcraft/releases/tag/v0.21.1-nightly.20261229.52438385487.1.gc0ef006f6477"
+  },
+  {
+    "date": "2026-12-29",
+    "app": "LoopCraft",
+    "version": "2026-12-29 nightly",
+    "status": "開発版",
+    "summary": "MIDIで楽器に音を鳴らす指示を送るタイミングと、同じ音を続けて鳴らすときの処理を見直しました。",
+    "impact": "外付けの楽器を使う場合は、同じ音が続くところを再生し、前の音が止まるかを確かめられます。",
+    "url": "https://github.com/storytold/loopcraft/releases/tag/v0.1.1-nightly.20261229.52464321107.1.g091f12543ccf"
+  },
+  {
+    "date": "2026-12-29",
+    "app": "BoxCraft",
+    "version": "2026-12-29 nightly",
+    "status": "開発版",
+    "summary": "Windows向けの配布版で、仮想マシン用のドライバーを収めたディスクを取得し、確かめる処理を変更しました。",
+    "impact": "Windowsで仮想マシンを準備するときに関わる変更です。試す際は今の環境を残しておきましょう。",
+    "url": "https://github.com/storytold/boxcraft/releases/tag/v0.1.0-nightly.20261229.52487972245.1.gafa30a26f59d"
+  },
+  {
     "app": "PhotoCraft",
     "version": "0.25.0",
     "date": "2026-12-29",

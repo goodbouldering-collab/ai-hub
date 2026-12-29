@@ -1,24 +1,24 @@
 {
   "news": {
-    "https://prtimes.jp/main/html/rd/p/000000009.000100853.html": {
-      "file": "20261229-buttons.webp",
-      "alt": "提案が映る画面の前で青と赤のボタンを選ぶ手"
+    "https://prtimes.jp/main/html/rd/p/000000125.000121749.html": {
+      "file": "20261230-meeting.webp",
+      "alt": "会議卓の上に並ぶ録音用のマイクと時計と電卓"
     },
-    "https://prtimes.jp/main/html/rd/p/000000002.000197412.html": {
-      "file": "20261229-vet.webp",
-      "alt": "牛舎で牛を見ながらスマホに話す獣医師"
+    "https://prtimes.jp/main/html/rd/p/000000017.000187173.html": {
+      "file": "20261230-school.webp",
+      "alt": "教室でノートを開き鉛筆を手に考える生徒"
     },
-    "https://prtimes.jp/main/html/rd/p/000000003.000194194.html": {
-      "file": "20261229-album.webp",
-      "alt": "写真のアルバムを開いて昔話を録音する親子"
+    "https://prtimes.jp/main/html/rd/p/000000013.000159477.html": {
+      "file": "20261230-care.webp",
+      "alt": "名簿の代わりに図形が並ぶ画面を示す介護職員"
     },
-    "https://www.digital.go.jp/policies/genai/cf9e35b6-77e5-4379-ba20-adcdba5bbb5b": {
-      "file": "20261229-government.webp",
-      "alt": "イチョウに囲まれた国会議事堂とAIの仕組みを描いた図"
+    "https://prtimes.jp/main/html/rd/p/000000070.000174045.html": {
+      "file": "20261230-factory.webp",
+      "alt": "工場の炉の前で電子基板を確認する技術者"
     },
-    "https://llmc.nii.ac.jp/en/llm-jp/blog/sci-llm-jp-4-8b-thinking/": {
-      "file": "20261229-science.webp",
-      "alt": "富士山と英国の時計塔を背景に星座を調べる研究者"
+    "https://prtimes.jp/main/html/rd/p/000000316.000137731.html": {
+      "file": "20261230-library.webp",
+      "alt": "図書館で雑誌のページを虫眼鏡で調べる人"
     }
   },
   "codex": {

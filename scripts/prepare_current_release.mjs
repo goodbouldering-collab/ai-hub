@@ -331,7 +331,7 @@ print(json.dumps(item))
         }
       }
       if (contract.visualHome === true && contract.url === 'https://aisoudan.net') {
-        await run(pythonExecutable(), [path.join(source, 'scripts/build_contact_paths.py'), generated],
+        await run(pythonExecutable(), [path.join(source, 'scripts/build_contact_paths.py'), generated, baseline],
           {cwd: source, maxBuffer: 10 * 1024 * 1024});
       }
       candidate = await hashes(generated);

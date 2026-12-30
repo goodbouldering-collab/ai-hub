@@ -13,7 +13,9 @@ const execFileAsync = promisify(execFile);
 
 export const hash = value => createHash('sha256').update(value).digest('hex');
 export async function hashes(directory) {
-  const files = (await fs.readdir(directory, { recursive: true, withFileTypes: true })).filter(x => x.isFile());
+  const entries = await fs.readdir(directory, { recursive: true, withFileTypes: true });
+  if (entries.some(x => !x.isFile() && !x.isDirectory())) throw Error('Invalid release entry');
+  const files = entries.filter(x => x.isFile());
   const result = {};
   for (const file of files) {
     const full = path.join(file.parentPath, file.name);
@@ -153,6 +155,18 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
 `, archive, source], { cwd: root });
   return source;
 }
+export async function baselinePath(root, { baselineDirectory, baselineSourceSha }) {
+  if (baselineSourceSha !== undefined &&
+      (!/^[0-9a-f]{40}$/.test(baselineSourceSha) ||
+       baselineDirectory !== '.current-release/baselines/' + baselineSourceSha + '/public')) {
+    throw Error('Baseline revision and location disagree');
+  }
+  const directory = path.join(root, baselineDirectory);
+  if (path.relative(await fs.realpath(root), await fs.realpath(directory)) !== path.normalize(baselineDirectory)) {
+    throw Error('Invalid baseline directory');
+  }
+  return directory;
+}
 export async function prepare(root, { checkLive = true, request = fetch, run = execFileAsync, workingTree = false } = {}) {
   if (workingTree && checkLive) throw Error('Working-tree candidates require checkLive=false; never use them for deployment');
   let contract = JSON.parse(await fs.readFile(path.join(root, 'deployment/current-release.json'), 'utf8'));
@@ -162,7 +176,8 @@ export async function prepare(root, { checkLive = true, request = fetch, run = e
     contract = JSON.parse((await run('git', ['show', `${sourceSha}:deployment/current-release.json`], { cwd: root, maxBuffer: 10 * 1024 * 1024 })).stdout);
     if (contract.aiNews !== true) throw Error('Commit the daily release contract before preparing deployment');
   }
-  const baseline = path.join(root, contract.baselineDirectory);
+  // Reuse a published build only at its pinned revision and with every byte verified.
+  const baseline = await baselinePath(root, contract);
   const output = path.join(root, '.current-release/public');
   assertManifest(await hashes(baseline), contract.baselineAssets);
   let temporary;

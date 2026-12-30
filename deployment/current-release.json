@@ -1,7 +1,7 @@
 {
   "url": "https://aisoudan.net",
   "baselineSourceSha": "916ae63aba59a41e43990213066353b1a7543f31",
-  "baselineDirectory": ".daily-baseline-20261230/public",
+  "baselineDirectory": ".current-release/baselines/916ae63aba59a41e43990213066353b1a7543f31/public",
   "workerSha256": "bbe1180324ecec3b050a5079622f02fc8b897186aab0bc1a1d997560c444cae6",
   "livePaths": [
     "index.html",

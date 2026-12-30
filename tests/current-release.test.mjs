@@ -6,7 +6,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 const execute = promisify(execFile);
-import { refreshPortfolioImage, assertLive, assertManifest, hash, hashes, patchPortfolio, prepare, newsInputs, snapshotCommittedSource } from '../scripts/prepare_current_release.mjs';
+import { baselinePath, refreshPortfolioImage, assertLive, assertManifest, hash, hashes, patchPortfolio, prepare, newsInputs, snapshotCommittedSource } from '../scripts/prepare_current_release.mjs';
 
 test('refuse missing, additional or changed baseline assets', () => {
   for (const actual of [{}, { a: 'x', b: 'y' }, { a: 'y' }]) assert.throws(() => assertManifest(actual, { a: 'x' }));
@@ -188,4 +188,24 @@ test('published shell updates only the existing portfolio picture and rejects st
   for (const html of [before + before, 'other', before.replace(from.slice(0, 12), 'different')]) {
     assert.throws(() => refreshPortfolioImage(html, name, from, to), /exactly one/);
   }
+});
+
+test('the cached public build must match its exact source revision and manifest', async t => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ai-baseline-test-'));
+  t.after(async () => {
+    assert.equal(path.dirname(path.resolve(root)), path.resolve(os.tmpdir()));
+    await fs.rm(root, { recursive: true, force: true });
+  });
+  const sha = 'a'.repeat(40);
+  const contract = { baselineSourceSha: sha, baselineDirectory: '.current-release/baselines/' + sha + '/public' };
+  const directory = path.join(root, contract.baselineDirectory);
+  await fs.mkdir(directory, { recursive: true });
+  assert.equal(await baselinePath(root, contract), directory);
+  for (const wrong of ['b'.repeat(40), 'not-a-revision', '../public']) {
+    await assert.rejects(baselinePath(root, { ...contract, baselineSourceSha: wrong }), /revision and location/);
+  }
+  const expected = { 'index.html': hash('approved') };
+  await fs.writeFile(path.join(directory, 'index.html'), 'changed');
+  const actual = await hashes(directory);
+  assert.throws(() => assertManifest(actual, expected), /Unverified release assets/);
 });

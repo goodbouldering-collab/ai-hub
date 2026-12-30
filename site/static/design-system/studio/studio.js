@@ -209,7 +209,7 @@
     ['hero', '#hero-glass-art .hero-glass-surface, #hero-glass-art .visual-frames'],
     ['scene', '#packages .compact-course-visual:not(#voice-memo-course img), #faq .visual-faq'],
     ['detail', '#contact.focus-contact'],
-    ['thumbnail', '.editorial-feed__media img, .pf-thumb img, .lecture-card-media img, .tr-card-media img, .instagram-card img'],
+    ['thumbnail', '.editorial-feed__media img:not([src^="/img/editorial-cards/"]), .pf-thumb img, .lecture-card-media img, .tr-card-media img, .instagram-card img'],
     ['portrait', '.speaker-art > img, #speaker .speaker-painting'],
     ['print', 'main figure > img, .content-wrap figure > img, .hero-image > .page-paper-art, #voice-memo-course .compact-course-visual, .focus-step-visual, .course-venue-common > img'],
     ['inset', '.container .thumb:not(.placeholder), .update-card__rank, .daily-ai-news__rank, .app-site-screen, .app-solution-outcome']

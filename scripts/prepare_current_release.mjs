@@ -99,6 +99,7 @@ export const newsInputs = [
   'site/static/img/blog-ai-reply-scene-memo.webp',
   'site/static/img/blog-ai-reply-scene-check.webp',
   'content/blog/2026-12-08-ai-agent-project-session.md',
+  'site/static/img/editorial-cards',
   'site/static/img/blog-ai-agent-project-hero.webp',
   'site/static/img/blog-ai-agent-project-plan.webp',
   'site/static/img/blog-ai-agent-project-session.webp',

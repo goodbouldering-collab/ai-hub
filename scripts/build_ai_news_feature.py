@@ -38,7 +38,7 @@ from core.friendly_home import apply_public_logo
 from core.studio_design import decorate_public_tree
 from core.page_art import apply_page_art_tree
 from core.home_updates import apply_home_updates
-from core.editorial_feed import apply_blog_feed, apply_reading_levels
+from core.editorial_feed import apply_blog_feed, apply_reading_levels, copy_feed_images
 from core.editorial_feed import _ElementSpans, _style
 from core.editorial_home import apply_editorial_home
 from core.compact_cards import apply_compact_cards
@@ -131,6 +131,7 @@ def build_on_published_shell(base_assets: Path, output: Path, body: str, modifie
         fr"(<loc>{re.escape(page_url)}</loc>\s*<lastmod>){date_pattern}(</lastmod>)",
         lambda row: row[1] + modified + row[2], sitemap)
     shutil.copytree(base_assets, output)
+    copy_feed_images(output, (results["index.html"], results["blog/index.html"]))
     results["ai-news/index.html"] = illustrate(ROOT, output, results["ai-news/index.html"], edition)
     attach_history(ROOT, output, results, edition)
     for name, value in results.items():
@@ -223,6 +224,7 @@ def build(output: Path, base_assets: Path | None = None, *, preserve_baseline_pr
         assert actual == manifest, "Published asset baseline differs; stop instead of mixing changes"
         assert not output.exists(), "Release output must be a fresh directory"
         shutil.copytree(base_assets, output)
+    copy_feed_images(output, (results["index.html"], results["blog/index.html"]))
     if not preserve_baseline_presentation:
         art_path = Path('design-system/studio/images/paper-20261014')
         shutil.copytree(ROOT / 'site/static' / art_path, output / art_path, dirs_exist_ok=True)

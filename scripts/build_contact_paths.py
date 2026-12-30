@@ -25,7 +25,8 @@ OLD_HOME = ("AI相談は、彦根・滋賀の事業者のためのAI相談・業
             "AI個別相談とAIコーディング講習で、相談から実装・公開・運用まで一段ずつ進めます。")
 
 # Only these generated blocks are replaced on subsequent daily builds.
-BLOCK = re.compile(r'<!-- consultation:[\w-]+ -->.*?<!-- /consultation -->', re.S)
+# The older articles block contains nested note icons with their own closing markers.
+BLOCK = re.compile(r'<!-- consultation:(?:more --><details class="consult-more">.*?</details>|[\w-]+ -->.*?)<!-- /consultation -->', re.S)
 COURSES = {"packages", "individual-consultation", "ai-solopreneur", "voice-memo-course",
            "business-consultation", "contact", "ai-app-site", "seven-day-courses", "salon-status"}
 
@@ -669,7 +670,10 @@ def refresh_article(html, key, revisions):
     return html
 
 
-def build(root):
+def build(root, published):
+    sys.path.insert(0, str(SOURCE.parents[1]))
+    from core.article_discovery import discover
+
     targets = dict(pages(root))
     catalog = {}
     notes = paid_notes()
@@ -732,6 +736,8 @@ def build(root):
         if original != html:
             page.write_text(html, encoding="utf-8", newline="\n")
 
+    discover(root, published, ORIGIN, catalog)
+    targets.update({key: item[0] for key, item in catalog.items()})
     search = Path("design-system/studio/focused-ux.js")
     template = (SOURCE.parents[1] / "site/static" / search).read_text(encoding="utf-8")
     marker = "/* public-index */ null"
@@ -753,4 +759,4 @@ def build(root):
 
 
 if __name__ == "__main__":
-    build(Path(sys.argv[1]))
+    build(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else Path(sys.argv[1]))

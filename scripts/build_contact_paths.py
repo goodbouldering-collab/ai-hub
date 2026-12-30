@@ -7,6 +7,7 @@ import sys
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
+import yaml
 from bs4 import BeautifulSoup
 
 ORIGIN = "https://aisoudan.net"
@@ -411,6 +412,22 @@ def free_excerpt(content, item, header):
     for link in preview.select('a[href^="#"]'):
         if not preview.find(id=link["href"][1:]):
             link.unwrap()
+    # Keep a verified free video before its matching cover, after the author note.
+    video = preview.select_one("[data-free-video]")
+    if video:
+        sources = [v.get("src") for v in video.select("video source")]
+        if (len(preview.select("[data-free-video]")) != 1 or len(sources) != 1
+                or sources != [v.get("src") for v in content.select("video source")]):
+            raise ValueError(f"Check the free video for {item['note']}")
+        cover = str(video.extract()) + "\n" + cover
+        # Retain only the existing mobile playback handler, never code in note data.
+        if video.select_one("video[data-fullscreen-on-play]"):
+            from hashlib import sha256
+            player = "8b5e47c719bce7946f39e61e05b05c0e9b5e93f120e2af8000994df23cc990fe"
+            for script in content.find_all("script", recursive=False):
+                if sha256(str(script).encode("utf-8")).hexdigest() == player:
+                    cover += str(script) + "\n"
+                    break
     return cover + str(preview).strip()
 
 
@@ -448,13 +465,15 @@ def note_preview(html, item):
 
 
 def note_labels(html, notes):
-    html = re.sub(r'<strong data-note-label>[^<]*</strong> ', '', html)
+    html = re.sub(r'<strong data-note-label(?:="")?>[^<]*</strong> *', '', html)
     for key, item in notes.items():
         # Archive links may be relative, or rooted at /blog/.
         slug = re.escape(Path(key).stem)
         pattern = (r"""(<a\b[^>]*href=['"](?:\./|/blog/)?""" + slug
                    + r"""(?:\.html)?['"][^>]*>(?:(?!</a>).)*?class=['"]tr-sum editorial-feed__summary['"]>)""")
         label = f'<strong data-note-label>続きはnoteで（{item["yen"]:,}円）</strong> '
+        # The archive also copies the old price into the start of the summary.
+        pattern += r"(?:続きはnoteで（[0-9,]+円） *)*"
         html, count = re.subn(pattern, lambda m: m[1] + label, html, flags=re.S)
         if not count:
             # archive() regenerates older entries as plain links to their canonical URLs.
@@ -621,10 +640,40 @@ def search_index(catalog, home):
     return records
 
 
+def article_revisions(notes):
+    """Refresh an already published page and its cards from its committed article."""
+    revisions = {}
+    for key, note in notes.items():
+        if "previousTitle" not in note:
+            continue
+        source = SOURCE.parents[1] / "content" / Path(key).with_suffix(".md")
+        metadata = yaml.safe_load(source.read_text(encoding="utf-8").split("---", 2)[1])
+        changes = []
+        for old, new in ((note["previousTitle"], metadata["title"]),
+                         (note["previousSummary"], metadata["summary"])):
+            if not old or not new or any(c in old + new for c in '<>&"\'\\\n'):
+                raise ValueError(f"Check the article metadata for {key}")
+            changes.append((old, new))
+        revisions[key] = changes
+    return revisions
+
+
+def refresh_article(html, key, revisions):
+    for article, changes in revisions.items():
+        if key != article and key not in {"blog/index.html", "index.html"}:
+            continue
+        if key == article and not any(title in html for title in changes[0]):
+            raise ValueError(f"Unexpected title on {article}")
+        for old, new in changes:
+            html = html.replace(old, new)
+    return html
+
+
 def build(root):
     targets = dict(pages(root))
     catalog = {}
     notes = paid_notes()
+    revisions = article_revisions(notes)
     if notes.keys() - targets.keys():
         raise ValueError('Missing paid article in published sitemap')
     style = (SOURCE / "consultation.css").read_text(encoding="utf-8")
@@ -636,7 +685,7 @@ def build(root):
     for key in [k for k in targets if k != "blog/index.html"] + ["blog/index.html"]:
         page = root / key
         original = page.read_text(encoding="utf-8")
-        html = BLOCK.sub("", original)
+        html = refresh_article(BLOCK.sub("", original), key, revisions)
         if key == "index.html":
             html = homepage(html)
         elif key == "blog/index.html":

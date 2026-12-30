@@ -1,5 +1,68 @@
 [
   {
+    "date": "2026-12-31",
+    "app": "SolidCraft",
+    "version": "0.78.0",
+    "status": "公開版",
+    "summary": "並べて複製した部品や、左右を反転して複製した部品に、元の材質と色が引き継がれます。",
+    "impact": "以前の図面を開くと、形は同じでも重さの計算結果が変わることがあります。材料を発注する前に確認しましょう。",
+    "url": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.78.0"
+  },
+  {
+    "date": "2026-12-30",
+    "app": "AniCraft",
+    "version": "0.4.0",
+    "status": "公開版",
+    "summary": "別のタブで開いている作品の自動保存に失敗すると、作品名を表示し、保存をやり直します。",
+    "impact": "動画の場面ごとにタブを分けて作業するときも、どのファイルを確認すればよいか分かります。",
+    "url": "https://github.com/storytold/anicraft/releases/tag/v0.4.0"
+  },
+  {
+    "date": "2026-12-30",
+    "app": "FigCraft",
+    "version": "2026-12-30 nightly",
+    "status": "開発版",
+    "summary": "時計の文字盤を作るとき、HWHD09向けの素材をZIPファイルにまとめて書き出せるようになりました。",
+    "impact": "文字盤を作る人は、まとめた画像を別の担当者に渡す前に、必要な素材がそろっているか確認できます。",
+    "url": "https://github.com/storytold/figcraft/releases/tag/v0.21.0-nightly.20261230.52664077498.1.g5b6d121fe943"
+  },
+  {
+    "date": "2026-12-30",
+    "app": "StencilCraft",
+    "version": "2026-12-30 nightly",
+    "status": "開発版",
+    "summary": "画面の幅が狭いときも、選んだ道具の名前と拡大・縮小のボタンを一列に収めるようにしました。",
+    "impact": "小さなノートパソコンで型紙を拡大するとき、どの道具を選んでいるかを確認しやすくなります。",
+    "url": "https://github.com/storytold/stencilcraft/releases/tag/v0.1.1-nightly.20261230.52713172052.1.g58bd68a4c137"
+  },
+  {
+    "date": "2026-12-30",
+    "app": "GridCraft",
+    "version": "2026-12-30 nightly",
+    "status": "開発版",
+    "summary": "条件を満たす数値の組み合わせを探す機能で、計算結果が各行の条件に合うかを確認する処理を見直しました。",
+    "impact": "一つの表に予算と個数を入れて発注量を試算する場合は、以前の結果と比べてみてください。",
+    "url": "https://github.com/storytold/gridcraft/releases/tag/v0.20.0-nightly.20261230.52671788598.1.ga1cb89cd1808"
+  },
+  {
+    "date": "2026-12-30",
+    "app": "EffectCraft",
+    "version": "2026-12-30 nightly",
+    "status": "開発版",
+    "summary": "複数の映像を開いたとき、文字の編集や書式の貼り付けが指定した映像の文字に反映されるように修正しました。",
+    "impact": "同じ動画の縦長版と横長版を作るときは、片方の字幕だけを選んで書式を変えてみてください。",
+    "url": "https://github.com/storytold/effectcraft/releases/tag/v0.27.0-nightly.20261230.52659333997.1.g41cdc40341d1"
+  },
+  {
+    "date": "2026-12-30",
+    "app": "CADCraft",
+    "version": "2026-12-30 nightly",
+    "status": "開発版",
+    "summary": "図面のレイアウトで表示を拡大しても、図形を伸ばす操作で選んだ範囲を保つようになりました。",
+    "impact": "店舗の図面で棚の長さを変えるとき、端を拡大して、動かす部分を確かめられます。",
+    "url": "https://github.com/storytold/cadcraft/releases/tag/v0.22.1-nightly.20261230.52648254803.1.g43fb1359b990"
+  },
+  {
     "date": "2026-12-29",
     "app": "SolidCraft",
     "version": "0.77.0",

@@ -64,6 +64,26 @@ class ArticleDiscovery(unittest.TestCase):
         self.assertEqual([n.text for n in ET.fromstring(feed).findall("./channel/item/link")], [self.url])
         self.assertEqual(len([p for p in self.root.rglob("*.html") if "alternate" in p.read_text(encoding="utf8")]), 1)
 
+    def test_daily_only_preserves_the_published_feed_and_does_not_create_a_dated_page(self):
+        from unittest.mock import patch
+        path = self.root / "ai-news/index.html"
+        path.parent.mkdir()
+        path.write_text('<head></head><section class="daily-ai-news"><time datetime="2026-12-31"></time>'
+                        '<h3>Today</h3><p class="daily-ai-news__summary">Summary</p></section><!-- consultation:next -->')
+        sitemap = self.root / "sitemap.xml"
+        sitemap.write_bytes(b"<urlset></urlset>")
+        feed = self.root / "feed.xml"
+        feed.write_bytes(b"<rss/>")
+        catalog = {"ai-news/index.html": (ORIGIN + "/ai-news/", "", "")}
+        with (patch("core.article_discovery.published_editions", return_value=[("2026-12-30", {})]),
+              patch("core.article_discovery.metadata", side_effect=lambda html, *_: (html, self.item)),
+              patch("core.article_discovery.large_preview", side_effect=lambda _, html, __: html)):
+            discover(self.root, self.root, ORIGIN, catalog, daily_only=True)
+        self.assertEqual(feed.read_bytes(), b"<rss/>")
+        self.assertNotIn("2026-12-30", path.read_text())
+        self.assertNotIn("2026-12-30", sitemap.read_text())
+        self.assertFalse((path.parent / "2026-12-30").exists())
+
     def test_only_verified_public_editions_before_latest_with_summaries(self):
         history = self.root / "ai-news/history"
         history.mkdir(parents=True)

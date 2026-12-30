@@ -181,7 +181,7 @@ def rss(origin, articles):
     return ET.tostring(feed, encoding="utf-8", xml_declaration=True)
 
 
-def discover(root, published, origin, catalog):
+def discover(root, published, origin, catalog, *, daily_only=False):
     """Only sitemap-approved page paths enter the feed. Keep the latest issue ID when it moves to history."""
     entries = []
     news_url = origin + "/ai-news/"
@@ -208,11 +208,15 @@ def discover(root, published, origin, catalog):
                     path = f"ai-news/{day}/index.html"
                     permalink = news_url + day + "/"
                     page = root / path
+                    # Daily editions update the calendar. Link only the permanent pages already published.
+                    if daily_only and (path not in catalog or not (published / path).is_file()):
+                        continue
                     if page.exists() and not public(BeautifulSoup(page.read_bytes().decode(), "html.parser").head):
                         continue
                     doc, data = issue_page(output, article, permalink, day, issue)
-                    page.parent.mkdir(parents=True, exist_ok=True)
-                    page.write_bytes(doc.encode())
+                    if not daily_only:
+                        page.parent.mkdir(parents=True, exist_ok=True)
+                        page.write_bytes(doc.encode())
                     catalog[path] = (permalink, data["headline"], data["description"])
                     if f"<loc>{permalink}</loc>" not in sitemap:
                         sitemap = sitemap.replace("</urlset>", f"  <url><loc>{permalink}</loc></url>\n</urlset>")
@@ -228,4 +232,5 @@ def discover(root, published, origin, catalog):
             target.write_bytes(output.encode())
     ET.fromstring(sitemap)
     (root / "sitemap.xml").write_bytes(sitemap.encode())
-    (root / FEED[1:]).write_bytes(rss(origin, entries))
+    if not daily_only:
+        (root / FEED[1:]).write_bytes(rss(origin, entries))

@@ -670,7 +670,7 @@ def refresh_article(html, key, revisions):
     return html
 
 
-def build(root, published):
+def build(root, published, *, daily_only=False):
     sys.path.insert(0, str(SOURCE.parents[1]))
     from core.article_discovery import discover
 
@@ -716,6 +716,8 @@ def build(root, published):
         if key == "index.html":
             home = doc
         catalog[key] = (targets[key], title, description)
+        if daily_only and re.fullmatch(r"ai-news/\d{4}-\d{2}-\d{2}/index\.html", key):
+            continue
         if key.startswith(("blog/20", "lectures/", "ai-news/")):
             # The home/admin pair keeps its common title. Match existing article tabs.
             if key.startswith(("blog/", "lectures/")):
@@ -736,7 +738,7 @@ def build(root, published):
         if original != html:
             page.write_text(html, encoding="utf-8", newline="\n")
 
-    discover(root, published, ORIGIN, catalog)
+    discover(root, published, ORIGIN, catalog, daily_only=daily_only)
     targets.update({key: item[0] for key, item in catalog.items()})
     search = Path("design-system/studio/focused-ux.js")
     template = (SOURCE.parents[1] / "site/static" / search).read_text(encoding="utf-8")
@@ -744,7 +746,8 @@ def build(root, published):
     if template.count(marker) != 1:
         raise ValueError("Expected one public index marker")
     data = json.dumps(search_index(catalog, home), ensure_ascii=False, separators=(",", ":"))
-    (root / search).write_text(template.replace(marker, data), encoding="utf-8", newline="\n")
+    if not daily_only:
+        (root / search).write_text(template.replace(marker, data), encoding="utf-8", newline="\n")
 
     short = root / "llms.txt"
     summary = short.read_text(encoding="utf-8").replace("https://aiclimb.aiclimb.workers.dev", ORIGIN)
@@ -759,4 +762,12 @@ def build(root, published):
 
 
 if __name__ == "__main__":
-    build(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else Path(sys.argv[1]))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    parser.add_argument("published", nargs="?", type=Path)
+    parser.add_argument("--daily-only", action="store_true")
+    args = parser.parse_args()
+    if args.daily_only and args.published is None:
+        parser.error("--daily-only requires the previous public directory")
+    build(args.root, args.published or args.root, daily_only=args.daily_only)

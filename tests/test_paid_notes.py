@@ -3,7 +3,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-from scripts.build_contact_paths import BLOCK, archive, note_titles, note_preview, note_labels, paid_notes
+from scripts.build_contact_paths import BLOCK, archive, article_revisions, refresh_article, note_titles, note_preview, note_labels, paid_notes
 
 
 class NotePreviewTest(unittest.TestCase):
@@ -159,6 +159,17 @@ class NotePreviewTest(unittest.TestCase):
         self.assertIn('1,500円）</strong> B</a>', result)
         self.assertIn('>A</a>', result)
 
+    def test_old_price_copied_into_archive_text_is_removed(self):
+        notes = {"blog/2026-10-23-wordpress-ai-cms.html": {"yen": 1500}}
+        html = ('<a href="./2026-10-23-wordpress-ai-cms.html">'
+                '<div class="tr-sum editorial-feed__summary">'
+                '<strong data-note-label="">続きはnoteで（550円）</strong> '
+                '続きはnoteで（550円） 参加費は550円でした。</div></a>')
+        result = note_labels(html, notes)
+        self.assertEqual(result.count('続きはnoteで'), 1)
+        self.assertIn('（1,500円）</strong> 参加費は550円でした。', result)
+        self.assertEqual(result, note_labels(result, notes))
+
     def test_article_specific_prices(self):
         notes = paid_notes()
         html = ''.join(f'<a href="/{k}"><div class="tr-sum editorial-feed__summary">Intro</div></a>'
@@ -170,3 +181,29 @@ class NotePreviewTest(unittest.TestCase):
             self.assertIn(f'{item["yen"]:,}円', result)
         with self.assertRaises(ValueError):
             note_labels('', notes)
+
+    def test_published_metadata_is_updated_once_and_only_on_matching_pages(self):
+        notes = paid_notes()
+        key = "blog/2026-12-26-google-line-login-oidc.html"
+        revisions = article_revisions(notes)
+        old = notes[key]["previousTitle"]
+        for page in (key, "index.html", "blog/index.html"):
+            result = refresh_article(old, page, revisions)
+            self.assertIn("GoogleやLINEでログインすると", result)
+            self.assertIn("OAuth 2.0", result)
+            self.assertEqual(result, refresh_article(result, page, revisions))
+        self.assertEqual(refresh_article(old, "blog/other.html", revisions), old)
+        with self.assertRaises(ValueError):
+            refresh_article("Another article", key, revisions)
+
+    def test_free_video_stays_before_hero_and_cannot_change_source(self):
+        video = '<video controls><source src="/intro.mp4"></video>'
+        html = self.page.replace("<p>sample</p>", video + '<img src="/photo.jpg"><p>sample</p>')
+        item = dict(self.item, preview='<div data-free-video>' + video + '</div><p>sample</p>')
+        result = note_preview(html, item)
+        self.assertLess(result.index("<video"), result.index("article-hero"))
+        self.assertNotIn("paid passage", result)
+        self.assertEqual(note_preview(result, item), result)
+        item["preview"] = item["preview"].replace("/intro.mp4", "/different.mp4")
+        with self.assertRaises(ValueError):
+            note_preview(html, item)

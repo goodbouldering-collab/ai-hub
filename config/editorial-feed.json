@@ -16,6 +16,34 @@
     "alt": "離れた場所の作り手が一つの星につながる、交流のペーパーアート"
   },
   "articles": {
+    "2026-12-26-google-line-login-oidc": {
+      "image": "/img/editorial-cards/ticket.webp",
+      "alt": "本人を示す名札と、焼きそばを受け取るための食券"
+    },
+    "2026-12-26-ai-coffee-green-tea": {
+      "image": "/img/editorial-cards/cup.webp",
+      "alt": "コーヒーにさじで抹茶を振り入れる様子"
+    },
+    "2026-12-24-meta-muse": {
+      "image": "/img/editorial-cards/seats.webp",
+      "alt": "10人乗りの車に新入生が10人、運転する先輩はどこに座る？"
+    },
+    "2026-12-14-codex-cloudflare": {
+      "image": "/img/editorial-cards/build.webp",
+      "alt": "コードを書き、動きを確かめてから公開する流れ"
+    },
+    "2026-12-14-chatgpt-basic-to-pro": {
+      "image": "/img/editorial-cards/voice.webp",
+      "alt": "話しかけた内容をChatGPTで文章にまとめる図"
+    },
+    "2026-12-14-ai-solopreneur-hongo": {
+      "image": "/img/editorial-cards/race.webp",
+      "alt": "競技の魅力を自分で伝える選手を示すメダルと吹き出し"
+    },
+    "2026-12-14-ai-or-agency": {
+      "image": "/img/editorial-cards/choice.webp",
+      "alt": "サイトの予約ボタンを自分で直すか、制作会社に頼むかを考える図"
+    },
     "2026-10-09-codex-workers-ai-workflow": {
       "image": "/design-system/studio/images/paper-20261014/rag.webp",
       "alt": "紙の図書館で金色の資料を探す、根拠を確かめるペーパーアート"

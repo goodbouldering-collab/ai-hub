@@ -322,6 +322,34 @@ def integrate_home_news(document: str) -> str:
     return compact_home_blog(apply_reading_levels(document[:insertion] + row + document[insertion:]))
 
 
+CARD_DIRECTORY = 'img/editorial-cards'
+
+
+def copy_feed_images(output: Path, pages: Iterable[str]) -> None:
+    """Copy only the diagram assets actually referenced by a public listing."""
+    paths = {name for page in pages for name in re.findall(
+        fr'<img src="/({CARD_DIRECTORY}/[a-z0-9-]+\.webp)"', page)}
+    for name in paths:
+        target = output / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((ROOT / 'site/static' / name).read_bytes())
+
+
+def _refresh_thumbnail(row: str, entry: dict) -> str:
+    """Preserve the shell's dimensions, lazy loading and all non-feed images."""
+    image = entry.get('image', '')
+    if not re.fullmatch(fr'/{CARD_DIRECTORY}/[a-z0-9-]+\.webp', image):
+        return row
+    def replace(match: re.Match) -> str:
+        return (match[1] + escape(image, quote=True) + '" alt="'
+                + escape(entry['alt'], quote=True) + '"')
+
+    row, count = re.subn(r'(<span class="editorial-feed__media"><img src=")[^"]*" alt="[^"]*"', replace, row)
+    if count != 1:
+        raise ValueError('Expected exactly one blog thumbnail')
+    return row
+
+
 def apply_reading_levels(document: str) -> str:
     """Update the existing blog rows without rebuilding the surrounding page."""
     config = _config()
@@ -347,6 +375,7 @@ def apply_reading_levels(document: str) -> str:
                                lambda match: match[1] + escape(config['news']['title']) + match[2], row)
             continue
         slug = Path(urlsplit(href[1]).path).stem
+        row = _refresh_thumbnail(row, config['articles'].get(slug, {}))
         level = config['reading_levels'].get(slug, '実践')
         row = re.sub(r'<span class="editorial-feed__level">[^<]*</span>', '', row)
         marker = '<div class="editorial-feed__meta">'

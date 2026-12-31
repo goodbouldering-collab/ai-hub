@@ -58,7 +58,8 @@ test('suggestions, narrowing, zero results and clearing work from the article li
  dialog.querySelector(':scope > .ux-command-close').click();
  assert.ok(links().length>=60);
  type('そろぷれなー');
- assert.equal(links()[0].hash,'#ai-solopreneur');
+ assert.equal(links()[0].hash,'#individual-consultation');
+ assert.ok(!links().some(a=>a.hash==='#ai-solopreneur'));
 });
 test('keyboard supports IME, Enter, arrows, Escape and restores focus',()=>{
  const {d,dialog,launch,key,input,links,type}=page();

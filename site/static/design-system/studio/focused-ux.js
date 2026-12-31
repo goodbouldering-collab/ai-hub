@@ -72,7 +72,7 @@
  document.body.append(dialog);header.append(launch);
  let previous;
  const fold=value=>normalize(value).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/(\d),(?=\d{3})/g,'$1');
- const texts=commands.map(item=>fold([item.label,item.group,item.goal,item.keywords].join(' ')));
+ const texts=commands.map(item=>fold([item.label,...(item.aliases||[]),item.group,item.goal,item.keywords].join(' ')));
  const filter=()=>{
   const query=fold(input.value);
   const terms=query.split(/\s+/);
@@ -84,7 +84,7 @@
    link.hidden=indexed
     ? (selected!=='' && selected!==item.group)||(goal.value && item.goal!==goal.value)||!terms.every(word=>texts[i].includes(word))
     : !matches(link.textContent,input.value);
-   if(!link.hidden)found.push({link,rank:query && fold(item.label).includes(query)?0:1});
+   if(!link.hidden)found.push({link,rank:query && [item.label,...(item.aliases||[])].some(name=>fold(name).includes(query))?0:1});
   });
   empty.hidden=found.length!==0;
   if(indexed){

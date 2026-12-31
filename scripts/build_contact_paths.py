@@ -27,7 +27,7 @@ OLD_HOME = ("AI相談は、彦根・滋賀の事業者のためのAI相談・業
 # Only these generated blocks are replaced on subsequent daily builds.
 # The older articles block contains nested note icons with their own closing markers.
 BLOCK = re.compile(r'<!-- consultation:(?:more --><details class="consult-more">.*?</details>|[\w-]+ -->.*?)<!-- /consultation -->', re.S)
-COURSES = {"packages", "individual-consultation", "ai-solopreneur", "voice-memo-course",
+COURSES = {"packages", "individual-consultation", "voice-memo-course",
            "business-consultation", "contact", "ai-app-site", "seven-day-courses", "salon-status"}
 
 
@@ -270,10 +270,12 @@ def service_page(html):
 
 
 def fix_links(html):
+    html = html.replace('href="/#ai-solopreneur"', 'href="/#individual-consultation"').replace(
+        "AIソロプレナー講習の内容・料金を見る", "AI個別相談の内容・料金を見る")
     html = html.replace("href='/#courses'", "href='/#packages'").replace(
         "href='/portfolio.html'", "href='/#all-works'")
     html = re.sub(r'<a href="https://goodbouldering\.com/\?pid=188553378"[^>]*>AIエージェント講習を予約する</a>',
-                  '<a href="/#ai-solopreneur">現在の講習内容・料金を見る</a>', html)
+                  '<a href="/#individual-consultation">AI個別相談の内容・料金を見る</a>', html)
     html = re.sub(r'<a class="btn primary" href="https://book\.squareup\.com/[^"]+/S7GERYVDIPRV76DKXCC3WJWH"'
                   r'[^>]*>AIコーディング講習を予約する</a>',
                   '<a class="btn primary" href="/#contact">学び方を相談する（20分無料）</a>', html)
@@ -303,7 +305,7 @@ def has_route(doc, url):
 def invitation(key):
     if "solopreneur-hongo" in key:
         prompt = "選手や個人で活動する方へ。応援してくれる人に、どんな発信を届けたいですか？"
-        target, action = "ai-solopreneur", "AIソロプレナー講習の内容・料金を見る"
+        target, action = "individual-consultation", "AI個別相談の内容・料金を見る"
     elif "chatgpt-basic" in key:
         prompt = "自分のパソコンで、音声入力やプロジェクトの使い分けを試しませんか？"
         target, action = "individual-consultation", "AI個別相談の内容・料金を見る"
@@ -318,7 +320,7 @@ def invitation(key):
         target, action = "packages", "講習・相談の内容と料金を見る"
     elif any(word in key for word in ("codex", "ai-agent", "ai-manager")):
         prompt = "自分の仕事を一つ持ち込んで、AIと一緒に試作品を作りませんか？"
-        target, action = "ai-solopreneur", "AIソロプレナー講習の内容・料金を見る"
+        target, action = "individual-consultation", "AI個別相談の内容・料金を見る"
     else:
         prompt = "ご自身の仕事で試したいことを、講師と一緒に進められます。"
         target, action = "individual-consultation", "AI個別相談の内容・料金を見る"
@@ -606,6 +608,8 @@ def search_index(catalog, home):
             item["goal"] = goals[href]
         elif group == "記事":
             item["goal"] = "その他の記事"
+        if href == "/#individual-consultation":
+            item["aliases"] = ["AIソロプレナー"]
         records.append(item)
 
     for anchor, label, group, hints in (
@@ -621,6 +625,8 @@ def search_index(catalog, home):
     for card in home.select(".compact-course-card[id]"):
         title = card.select_one("h2,h3,h4").get_text(strip=True)
         text = card.get_text(" ", strip=True)[:210]
+        if card["id"] == "individual-consultation":
+            text += " ひとり起業 試作 事業の相談"
         add("/#" + card["id"], title, "講習・料金", "料金 価格 講座 レッスン " + text)
     for path, (url, title, summary) in sorted(catalog.items(), reverse=True):
         if path.startswith(("blog/", "ai-news/")):
@@ -746,7 +752,7 @@ def build(root, published, *, daily_only=False):
     if template.count(marker) != 1:
         raise ValueError("Expected one public index marker")
     data = json.dumps(search_index(catalog, home), ensure_ascii=False, separators=(",", ":"))
-    if not daily_only:
+    if not daily_only or home.select_one("[data-merged-consultation]"):
         (root / search).write_text(template.replace(marker, data), encoding="utf-8", newline="\n")
 
     short = root / "llms.txt"

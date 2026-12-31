@@ -24,7 +24,6 @@ const questions = [
 const courses = {
   free: ['contact', '無料の準備相談', '20分・無料', '無料相談の予約へ'],
   private: ['individual-consultation', 'AI個別相談', '120分・8,800円', '個別相談の内容・予約へ'],
-  practice: ['ai-solopreneur', 'AIソロプレナー講習', '120分・少人数 5,500円／個別 8,800円', '講習の内容・日程相談へ'],
   team: ['business-consultation', 'AI事業導入相談', '初回30分・無料', '事業向けの相談内容・予約へ'],
   site: ['ai-app-site', 'AIアプリサイト制作', '制作は99,000円〜・事前相談は無料', '制作内容と料金を見る']
 };
@@ -32,21 +31,16 @@ const courses = {
 export function recommend(goal, outcome, method) {
   const subject = goals.find(([key]) => key === goal)[2];
   const takeAway = outcomes.find(([key]) => key === outcome)[2];
-  let course = method;
+  let course = method === 'practice' ? 'private' : method;
   if (method === 'support') {
     if (outcome === 'team') course = 'team';
     else if (goal === 'site') course = 'site';
     else if (goal === 'start' || outcome === 'plan') course = 'free';
     else course = 'team';
-  } else if (method === 'practice' && outcome === 'plan' && goal === 'start') {
-    course = 'private';
-  } else if (method === 'private' && outcome === 'sample' && goal !== 'start') {
-    course = 'practice';
   }
   const [id, name, terms, label] = courses[course];
-  const oneToOne = method === 'private' && course === 'practice';
   return { id, name,
-    terms: oneToOne ? 'マンツーマン・120分・8,800円' : terms, label,
+    terms, label,
     request: subject + 'を相談したいです。' + takeAway };
 }
 

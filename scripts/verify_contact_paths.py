@@ -103,9 +103,13 @@ def verify(root, report):
         "#individual-consultation": "TO3XHZT6XP3OM4QBDYMW7TZP",
         "#business-consultation": "V57YTNICA2KV2TN7ENARAVQE",
         "#voice-memo-course": "S7GERYVDIPRV76DKXCC3WJWH",
-        "#ai-solopreneur": "NMXWR7EIKYCQLD3VF4QJPHV5",
         "#contact": "AW5O5XSBHLEHYUBHLZUGFKYE",
     }
+    assert not home.select_one("article#ai-solopreneur")
+    assert home.select_one("#individual-consultation #ai-solopreneur")
+    assert home.select_one('#individual-consultation a[href$="/UOFN7LW43END4VIF7QLDLFET"]')
+    assert "NMXWR7EIKYCQLD3VF4QJPHV5" not in html
+    assert "家庭教師" not in html and "少人数レッスン" not in html
     for selector, service in services.items():
         assert home.select_one(f'{selector} a[href$="/{service}"]'), selector
     assert not home.select_one('#reel-course a[href*="squareup.com"]')
@@ -117,6 +121,7 @@ def verify(root, report):
             assert "20分無料" in text and "Notエステ彦根" in text, key
         assert "pid=188553378" not in text and text.count("<!-- consultation:next -->") <= 1, key
         assert "AIコーディング講習を予約する" not in text, key
+        assert 'href="/#ai-solopreneur"' not in text and "AIソロプレナー講習の内容" not in text, key
     assert 'href="/#contact"' in (root / "scroll-film/index.html").read_text(encoding="utf-8")
     for number in (1, 2):
         assert (root / f"slides/climbing-history-{number}.pdf").read_bytes().startswith(b"%PDF-")

@@ -24,6 +24,9 @@ test('one personal consultation keeps the bookmarks, feedback and optional follo
 test('published course data and diagnostic links have one price and booking destination', () => {
   const home = read('.current-release/public/index.html');
   assert.doesNotMatch(home, /AIソロプレナー講習|#course-ai-agent|5,500円|NMXWR7EIKYCQLD3VF4QJPHV5/);
+  assert.match(home, /講習・相談・制作の全6メニュー/);
+  assert.match(home, /個別相談はお一人120分・8,800円/);
+  assert.doesNotMatch(home, /内容により2〜3時間|全7メニュー/);
   const data = [...home.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/g)]
     .flatMap(m => JSON.parse(m[1])['@graph'] || []);
   const courses = data.filter(i => i['@id']?.endsWith('#course-ai-individual'));

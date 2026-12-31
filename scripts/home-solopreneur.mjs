@@ -12,6 +12,10 @@ function once(html, pattern, replacement) {
 // The immutable release baseline has two cards. Keep the old deep link and
 // the original course feedback without creating a second booking choice.
 export function applyHomeSolopreneur(html) {
+  html = html
+    .replace('講習・相談・制作の全7メニュー', '講習・相談・制作の全6メニュー')
+    .replace('講習・個別相談を選ぶ', '1対1で相談する')
+    .replace('内容により2〜3時間が目安。延長は当日の空き状況に応じて相談可。表示料金は基本時間分です。', '個別相談はお一人120分・8,800円です。延長をご希望の場合は、当日の空き状況を講師にお尋ねください。');
   if (html.includes('data-merged-consultation') && !/<article\b[^>]*id="ai-solopreneur"/.test(html)) return html;
   let feedback;
   html = once(html, /<article\b[^>]*\bid="ai-solopreneur"[^>]*>[\s\S]*?<\/article>/g, card => {

@@ -109,7 +109,13 @@ def verify(root, report):
     assert home.select_one("#individual-consultation #ai-solopreneur")
     assert home.select_one('#individual-consultation a[href$="/UOFN7LW43END4VIF7QLDLFET"]')
     assert "NMXWR7EIKYCQLD3VF4QJPHV5" not in html
-    assert "家庭教師" not in html and "少人数レッスン" not in html
+    assert "家庭教師のように" in home.select_one("#individual-consultation .course-booking-format + p").get_text()
+    assert "家庭教師" not in html.replace("家庭教師のように", "") and "少人数レッスン" not in html
+    video = home.select_one("#reel-course .studio-course-body")
+    intro = video.select_one("p + p").get_text()
+    assert all(term in intro for term in ("無料", "ArtCraft", "AIから操作", "Adobe Photoshop", "PSD", "準備中"))
+    assert json.loads(home.select_one("#reel-course-schema").string)["description"] == intro
+    assert all(term in video.select_one("details").get_text() for term in ("FilmCraft", "PhotoCraft"))
     for selector, service in services.items():
         assert home.select_one(f'{selector} a[href$="/{service}"]'), selector
     assert not home.select_one('#reel-course a[href*="squareup.com"]')

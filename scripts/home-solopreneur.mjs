@@ -1,5 +1,5 @@
 const title = 'AI個別相談120分｜AI時代のなんでも相談';
-const summary = 'ChatGPTを開くところから、一人で始める事業の相談まで。講師と1対1で、返信文やサービスの案内を実際に作り、次も自分で使える手順を持ち帰ります。';
+const summary = '「ここだけ教えて」と、家庭教師のように気軽に頼ってください。ChatGPTの開き方から、一人で始める事業の相談まで。返信文やサービスの案内を一緒に作り、次は自分でできるように手順を持ち帰れます。';
 const solo = '<li id="ai-solopreneur-definition"><strong>一人で事業を育てる方へ</strong><span>AIを仕事の相棒にする「AIソロプレナー」の実習もできます。伝えたい相手を決め、サービスの紹介文やSNS投稿を作り、反応を見て次に何を試すかまで一緒に考えます。</span></li>';
 const follow = 'https://book.squareup.com/appointments/zymaszkc9pdwq2/location/LWJNMP7EAN4GS/services/UOFN7LW43END4VIF7QLDLFET';
 

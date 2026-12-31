@@ -134,7 +134,14 @@ def verify(read, *, base=None):
     assert not blog.select('.tr-grid a[href="/ai-news/"]')
     assert all(row.select_one('img[src][alt]') for row in blog.select('.editorial-feed__row:not(.editorial-feed__news)'))
     assert len(blog.select('.editorial-feed__row')) == len(blog.select('a.tr-card'))
-    assert len(home.select('.compact-course-card[data-editorial-course]')) == 7
+    courses = home.select('.compact-course-card[data-editorial-course]')
+    assert [c.get('id') for c in courses] == [
+        'individual-consultation', 'reel-course', 'voice-memo-course',
+        'business-consultation', 'ai-app-site', 'seven-day-courses',
+    ]
+    assert courses[0].select_one('.offer-audience strong').get_text(strip=True) == 'お一人'
+    assert courses[0].select_one('.compact-course-meta').get_text(strip=True) == '8,800円120分'
+    assert courses[0].select_one('a.compact-course-action[href$="/TO3XHZT6XP3OM4QBDYMW7TZP"]')
     assert home.select_one('#reel-course'), "Preserve the published reel course"
     for card in home.select('.compact-course-card'):
         assert card.select_one('.editorial-course-lead .compact-course-meta strong')
@@ -166,7 +173,7 @@ def verify(read, *, base=None):
     assert page.select_one("#過去のアップデート要約")
     return {"diagnoses_in_hero": True, "separate_morning_quiz": True, "home_entries": 3, "news_items": 5,
             "latest_blogs": 3, "archive_entries": len(blog.select('.editorial-feed__row')),
-            "ordinary_blog_images_preserved": True, "news_and_codex_images": len(images), "news_entry_images_preserved": True, "compact_courses": 7,
+            "ordinary_blog_images_preserved": True, "news_and_codex_images": len(images), "news_entry_images_preserved": True, "compact_courses": len(courses),
             "codex_blog_card_removed": True, "article_content_checks": True}
 
 

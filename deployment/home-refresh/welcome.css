@@ -178,94 +178,64 @@ body.studio-home #main-content #top .visual-intro {display:contents!important}
   display:block;line-height:1.65;font-size:14px;margin:12px 0 0;color:#496360;text-align:left;
 }
 
-/* The static layout remains usable without JavaScript. */
+/* Give the picture its own space. The current link and the three controls
+   share one quiet line below the photo, with a 44px hit area per icon. */
 #main-content #top .visual-intro .hero-tour {
-  grid-area:1/2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-width:0;
-  background:#ffffff78;border:var(--learn-edge);border-radius:36px; padding:9px 9px 5px;
-  box-shadow:0 18px 48px #19585616,inset 0 1px 1px #fff;
+  --controls:132px;
+  grid-area:1/2;display:grid;grid-template-columns:minmax(0,1fr) var(--controls);
+  grid-template-rows:1fr auto;align-items:end;min-width:0;align-self:stretch;
 }
 #main-content #top .hero-tour .tour-stage {
-  grid-area:1/1/2/-1;display:grid;align-items:end;overflow:hidden;
-  min-height:clamp(345px,32vw,490px);border-radius:28px;
+  grid-area:1/1/3/-1;display:grid;grid-template-columns:minmax(0,1fr) var(--controls);
+  grid-template-rows:1fr auto;align-self:stretch;background:none;overflow:visible;
+  min-height:clamp(390px,35vw,520px);border-radius:0;
 }
-#main-content #top .hero-tour #hero-glass-art.hero-glass-art {width:100%!important;height:100%!important;inset:0!important}
+#main-content #top .hero-tour .tour-stage::after {display:none!important}
+#main-content #top .hero-tour:not(.panorama) .tour-stage {grid-template-columns:1fr}
+#main-content #top .hero-tour #hero-glass-art.hero-glass-art {
+  width:100%!important;height:calc(100% - 52px)!important;inset:0!important
+}
 #main-content #top .hero-tour #hero-glass-art .hero-glass-surface img {object-position:78% 32%!important}
 #main-content #top .hero-tour #hero-glass-art .visual-frames img.tour-site {
   padding:0!important;background:#fcfdfa;object-position:top center!important
 }
-#main-content #top .hero-tour .tour-stage:after {display:none!important}
 #main-content #top .visual-intro .hero-tour .tour-stage .tour-pages {
-  align-self:end;width:auto;min-height:auto;display:grid;grid-template-rows:auto;
-  margin:clamp(12px,1.35vw,22px);padding:0;overflow:visible;z-index:3;
-  border:var(--learn-edge);border-radius:20px;background:#ffffffbc;
-  -webkit-backdrop-filter:var(--learn-blur);backdrop-filter:var(--learn-blur);
-  box-shadow:0 4px 19px #133f3721;
+  grid-area:2/1;width:auto;min-width:0;min-height:44px;grid-template-rows:auto;
+  margin:0;padding:0;overflow:visible;align-self:center;cursor:auto;
 }
 #main-content #top .hero-tour .tour-pages .tour-slide {
-  position:relative;display:flex;align-items:flex-start;flex-direction:column;
-  justify-content:center;grid-area:1/1;align-self:stretch;gap:4px;
-  padding:14px 62px 14px 19px;box-sizing:border-box;min-width:0;text-align:left;
+  display:flex;align-items:center;grid-area:1/1;gap:0;min-width:0;padding:0;text-align:left;
 }
-#main-content #top .hero-tour .tour-pages .tour-slide :is(.tour-title,.tour-example),
-#main-content #top .hero-tour .tour-pages .tour-slide .tour-title span {
-  display:inline!important;max-width:100%!important;color:var(--learn-ink)!important;
-  background:none!important;text-shadow:none!important;letter-spacing:0!important;
-  font-size:clamp(16px,1.45vw,21px)!important;line-height:1.45!important;font-weight:740!important;
-  margin:0!important;padding:0!important;text-align:left!important;white-space:normal!important;
-  text-wrap:pretty;
-}
-#main-content #top .hero-tour .tour-pages .tour-slide :is(.tour-label,.tour-summary,#hero-advantage-title),
+#main-content #top .hero-tour .tour-pages .tour-slide > :not(.tour-link),
 #main-content #top .visual-intro > .focus-lead {
   display:block!important;position:absolute!important;clip-path:inset(50%);height:1px!important;
   width:1px!important;overflow:hidden!important;white-space:nowrap;margin:0!important;padding:0!important;
 }
 #main-content #top .hero-tour .tour-pages .tour-slide a.tour-link {
-  display:flex!important;position:static!important;min-height:0!important;height:auto!important;
-  background:none!important;color:#00655f!important;font-size:14px!important;letter-spacing:.02em!important;
-  border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;line-height:1.5!important;
-  width:auto!important;backdrop-filter:none!important;
+  display:inline-flex!important;align-items:center;gap:6px;min-height:44px!important;height:auto!important;
+  background:none!important;color:#085950!important;font-size:14px!important;letter-spacing:0!important;
+  border:0!important;box-shadow:none!important;padding:0 4px!important;margin:0!important;line-height:1.5!important;
+  width:auto!important;backdrop-filter:none!important;white-space:normal;text-wrap:balance;
 }
-#main-content #top .hero-tour .tour-pages .tour-slide a.tour-link:after {
-  content:"";position:absolute;inset:0;width:auto;height:auto;background:none;display:block;transform:none;border-radius:18px
-}
-#main-content #top .tour-slide a.tour-link svg {
-  position:absolute;right:14px;top:calc(50% - 20px);height:40px;width:40px;box-sizing:border-box;
-  padding:10px;background:#006c63;color:white;border-radius:50%;transform:none
-}
-#main-content #top .hero-tour .tour-slide:focus-within {outline:3px solid #004e69;border-radius:18px}
-#main-content #top .hero-tour .tour-slide:hover a.tour-link {text-decoration:underline!important;text-underline-offset:4px}
+#main-content #top .tour-slide a.tour-link svg {width:16px;height:16px;flex:none}
+#main-content #top .hero-tour .tour-slide a.tour-link:hover {text-decoration:underline!important;text-underline-offset:4px}
 #main-content #top .visual-intro .hero-tour .visual-nav:not([hidden]) {
-  display:flex;position:static;grid-area:2/2;gap:5px;justify-content:flex-end;color:var(--learn-pine);
-  margin:6px 4px 0 0;padding:0;background:none;box-shadow:none;border:0;backdrop-filter:none;
+  display:flex;position:relative;inset:auto;grid-area:2/2;gap:0;align-self:end;z-index:4;
+  margin:0;padding:0;background:none;box-shadow:none;border:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
 }
+#main-content #top .hero-tour .visual-nav .visual-count,
 #main-content #top .hero-tour .visual-nav:before {display:none}
-#main-content #top .hero-tour .visual-nav .visual-count {color:#285451;font-size:13px;letter-spacing:.04em;margin-inline:8px}
 #main-content #top .hero-tour .visual-nav button {
-  display:grid;place-items:center;height:44px;width:44px;padding:0;border:var(--learn-line);
-  background:#ffffffdb;color:#11574f;border-radius:50%;cursor:pointer
+  display:grid;place-items:center;height:44px;width:44px;padding:0;border:0;box-shadow:none;
+  background:none;color:#164e48;border-radius:50%;cursor:pointer;
 }
-#main-content #top .hero-tour .visual-nav button:nth-of-type(2) {background:#d2eee8;color:#114f4a}
-#main-content #top .visual-intro .hero-tour .tour-choices:not([hidden]) {
-  grid-area:2/1;display:flex;align-items:center;justify-content:flex-start;
-  border:0;background:none;box-shadow:none;gap:0;padding:0;margin:6px 0 0 5px;min-width:0;
-  overflow-x:auto;scrollbar-width:none;backdrop-filter:none
+#main-content #top .hero-tour .visual-nav button svg {width:17px;height:17px}
+#main-content #top .hero-tour :is(.tour-link,.visual-nav button):focus-visible {
+  outline:2px solid #00695e!important;outline-offset:-2px!important
 }
-#main-content #top .visual-intro .hero-tour .tour-choices:not([hidden]) button {
-  display:grid;place-items:center;position:relative;flex:1 0 32px;max-width:44px;
-  min-width:0;height:44px;padding:0;margin:0;background:none;border:0;box-shadow:none;font-size:0
-}
-#main-content #top .visual-intro .hero-tour .tour-choices:not([hidden]) button :is(span),
-#main-content #top .visual-intro .hero-tour .tour-choices:not([hidden]) button:before {display:none!important}
-#main-content #top .visual-intro .hero-tour .tour-choices:not([hidden]) button:after {
-  content:"";display:block;position:absolute;inset:auto;width:9px;height:9px;border-radius:10px;
-  background:#81a7a2;animation:none;transform:none;transition:width .25s ease
-}
-#main-content #top .visual-intro .hero-tour .tour-choices:not([hidden]) button[aria-pressed=true]:after {
-  width:25px;background:var(--learn-pine)
-}
-#main-content #top .visual-intro .hero-tour .tour-choices:not([hidden]) button:focus-visible {outline-color:#075950!important;outline-offset:-3px!important}
-#main-content #top .visual-intro .hero-tour .tour-choices:not([hidden]) button:hover:after {background:#075950}
-/* Three early exits for readers who aren't ready to book. */
+
+
 #main-content #top .focus-hero-copy .visual-intro ul.focus-trust {
   grid-column:1/-1;order:2!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
   padding:10px!important;margin:clamp(22px,3vw,42px) 0 0!important;gap:8px!important;
@@ -339,13 +309,12 @@ body.studio-home #sticky-cta .sticky-cta-btn--agent :is(span,small) {color:inher
 @media(hover:hover) {
   #main-content #top .focus-trust li a:hover,#main-content #top .learn-tools summary:hover,
   #main-content #packages summary:hover,#main-content #faq .focus-faq summary:hover {background:#e5f6f1!important}
-  #main-content #top .hero-tour .visual-nav button:hover,
+  #main-content #top .hero-tour .visual-nav button:hover {background:#dfefeb;color:#004e48}
   #main-content #top .consult-choices a:hover,body #site-header .site-nav>a.nav-link[href="/#contact"]:hover {
     background:#004e48!important;color:white!important;box-shadow:0 6px 14px #1845381a
   }
 }
 @media(max-width:1060px){
-  #main-content #top .hero-tour .visual-nav .visual-count {display:none}
   #main-content #top .consult-choices {gap:8px}
   #main-content #top .consult-choices a {padding-inline:10px 20px}
   #main-content #top .consult-choices a:after {right:10px;width:6px;height:6px}
@@ -364,13 +333,7 @@ body.studio-home #sticky-cta .sticky-cta-btn--agent :is(span,small) {color:inher
   #main-content #top .consult-choices a {align-items:center;font-size:clamp(14px,3.75vw,17px);padding:10px 2px;min-height:67px;border-radius:15px}
   #main-content #top .consult-choices a:after {display:none}
   #main-content #top #consult-store {text-align:center;font-size:13px;margin:9px 0 0}
-  #main-content #top .visual-intro .hero-tour {border-radius:26px;padding:6px 6px 3px}
-  #main-content #top .hero-tour .tour-stage {min-height:clamp(229px,65vw,398px);border-radius:21px}
-  #main-content #top .visual-intro .hero-tour .tour-stage .tour-pages {margin:8px;border-radius:15px}
-  #main-content #top .hero-tour .tour-pages .tour-slide {gap:1px;padding:9px 45px 9px 12px}
-  #main-content #top .tour-slide a.tour-link svg {width:32px;height:32px;right:8px;top:calc(50% - 16px);padding:7px}
-  #main-content #top .visual-intro .hero-tour .tour-choices:not([hidden]) button {flex-basis:24px}
-  #main-content #top .visual-intro .hero-tour .tour-choices:not([hidden]) button[aria-pressed=true]:after {width:18px}
+  #main-content #top .hero-tour .tour-stage {min-height:clamp(260px,70vw,420px)}
   #main-content #top .focus-hero-copy .visual-intro ul.focus-trust {
     grid-template-columns:minmax(0,1fr);padding:6px!important;gap:0!important;max-width:650px!important;margin:18px auto 0!important
   }
@@ -379,15 +342,12 @@ body.studio-home #sticky-cta .sticky-cta-btn--agent :is(span,small) {color:inher
   #main-content #top .focus-trust a small {margin-bottom:0;font-size:13px}
 }
 @media(max-width:410px){
-  #main-content #top .visual-intro .hero-tour .tour-choices:not([hidden]) button {flex:1 1 0}
-  #main-content #top .visual-intro .hero-tour .visual-nav:not([hidden]) {gap:2px;margin-right:0}
   #main-content #top .learn-tools summary {padding-inline:0;font-size:14px;gap:6px}
 }
 @media(max-width:360px) {
   #main-content #top .learn-place {font-size:13px}
   #main-content #top .consult-choices {grid-template-columns:1fr}
   #main-content #top .consult-choices a {flex-direction:row;gap:10px;min-height:53px}
-  #main-content #top .visual-intro .hero-tour .tour-choices:not([hidden]) button {flex-basis:26px}
 }
 
 body.studio-home #main-content #packages .compact-course-tail details summary {
@@ -438,11 +398,11 @@ body.studio-home #main-content #packages .compact-course-card .compact-course-ta
   #main-content #top .consult-choices a:after {display:none}
 }
 
-/* One continuous photo behind the introduction, caption and navigation.
+/* The full-width photo fades out before the links and controls.
    Keep the booking controls above the interactive surface. */
 #main-content #top :is(.consult-start,.focus-trust) {position:relative;z-index:2}
 #main-content #top .visual-intro .hero-tour.panorama {
-  z-index:0;align-self:stretch;grid-template-rows:1fr auto;
+  z-index:0;
   border:0;padding:0;background:none;box-shadow:none;
 }
 #main-content #top .panorama .tour-stage {
@@ -455,12 +415,12 @@ body.studio-home #main-content #packages .compact-course-card .compact-course-ta
   inset:calc(0px - var(--rise)) auto auto var(--scene-left)!important;
   width:var(--scene-width)!important;height:calc(100% + var(--rise) + 120px)!important;
   z-index:-1!important;background:linear-gradient(155deg,#fffaf1,#d5f6ef 66%,#f4faf8)!important;
-  mask-image:linear-gradient(to top,transparent 40px,#000 175px);
+  mask-image:linear-gradient(to top,transparent 164px,#000 224px);
 }
 #main-content #top .panorama #hero-glass-art :is(.visual-frames,.hero-glass-surface) {
   --radius:calc(var(--open) + var(--offset) * 24%);
   left:auto!important;width:76%!important;background:transparent!important;
-  top:56px!important;height:calc(100% - 96px)!important;
+  top:56px!important;height:calc(100% - 196px)!important;
 }
 #main-content #top .panorama #hero-glass-art .visual-frames img {
   object-position:65% 36%!important;
@@ -499,45 +459,10 @@ body.studio-home #main-content #packages .compact-course-card .compact-course-ta
   box-shadow:inset -8px -4px 28px #ffffffe0,10px 0 54px #fff6bd57;
   -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
 }
-#main-content #top .visual-intro .panorama .tour-stage .tour-pages {
-  margin:0 0 12px;cursor:pointer;background:#ffffffc9;box-shadow:0 5px 24px #163e3626;
-}
-#main-content #top .visual-intro .panorama :is(.tour-choices,.visual-nav):not([hidden]) {
-  background:#f9fffee0;border:1px solid #fff;box-shadow:0 3px 14px #1a524724;
-  margin:0;padding:3px 6px;border-radius:28px;
-  -webkit-backdrop-filter:var(--learn-blur);backdrop-filter:var(--learn-blur)
-}
-#main-content #top .visual-intro .panorama .tour-choices:not([hidden]) {
-  justify-content:space-evenly;width:auto;margin-right:12px;
-}
-#main-content #top .visual-intro .panorama .tour-choices:not([hidden]) button {
-  flex:1 1 0;max-width:none;
-}
-#main-content #top .visual-intro .panorama .tour-choices:not([hidden]) button:after {
-  width:62%;height:5px;background:#acc8c3
-}
-#main-content #top .visual-intro .panorama .tour-choices:not([hidden]) button[aria-pressed=true]:after {
-  width:84%;background:#00736a
-}
-#main-content #top .panorama .tour-stage:before {
-  content:"↔　左右にスライド";display:block;position:absolute;top:0;left:2%;
-  padding:7px 15px;color:#133f3b;background:#ffffffcf;border:1px solid #ffffffc7;
-  font-size:13px;font-weight:650;border-radius:30px;pointer-events:none;line-height:1.5;
-  box-shadow:0 3px 17px #14373114;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  transition:opacity .25s;
-}
-#main-content #top .panorama:is(.grabbing,.explored) .tour-stage:before {opacity:0}
-@media(prefers-reduced-motion:no-preference) {
-  #main-content #top .visual-intro .panorama.tour-running .tour-choices:not([hidden]) button[aria-pressed=true]:after {
-    background:linear-gradient(90deg,#00736a 50%,#90c3b9 50%) 100% 0/200% 100%;
-    animation:scene-time var(--tour-duration) linear both
-  }
-  @keyframes scene-time {to{background-position:0 0}}
-}
 @media(max-width:880px){
   #main-content #top .panorama #hero-glass-art :is(.visual-frames,.hero-glass-surface) {
     --radius:var(--open);
-    width:100%!important;top:calc(var(--rise) - 24px)!important;height:calc(100% - var(--rise) - 42px)!important;
+    width:100%!important;top:calc(var(--rise) - 24px)!important;height:calc(100% - var(--rise) - 128px)!important;
   }
   #main-content #top .panorama #hero-glass-art.hero-glass-art::before {
     background:linear-gradient(to bottom,#fffdf7a1,#edfcf7 calc(var(--rise) - 24px),transparent calc(var(--rise) + 25px));
@@ -546,22 +471,11 @@ body.studio-home #main-content #packages .compact-course-card .compact-course-ta
     inset:0 -38% calc(100% - var(--rise) + 24px) -12%;border-radius:0 0 60% 28%;
     border-right:none;border-bottom:1px solid #fff;
   }
-  #main-content #top .panorama #hero-glass-art.hero-glass-art {mask-image:linear-gradient(to top,transparent 66px,#000 165px)}
+  #main-content #top .panorama #hero-glass-art.hero-glass-art {mask-image:linear-gradient(to top,transparent 164px,#000 204px)}
   #main-content #top .panorama #hero-glass-art .visual-frames img.tour-site {padding:14px 0 0!important}
   #main-content #top .panorama #hero-glass-art .hero-glass-surface img {object-position:81% 35%!important}
-  #main-content #top .panorama .tour-stage:before {font-size:12px;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 10px}
-  #main-content #top .visual-intro .panorama .tour-stage .tour-pages {margin:0 0 9px}
-  #main-content #top .visual-intro .panorama .tour-choices:not([hidden]) {margin-right:7px;padding-inline:4px}
-  #main-content #top .visual-intro .panorama .visual-nav:not([hidden]) {padding:3px}
-}
-@media(max-width:380px){
-  #main-content #top .visual-intro .panorama .tour-choices:not([hidden]) button {min-width:24px}
-  #main-content #top .visual-intro .panorama .tour-choices:not([hidden]) {grid-area:2/1/3/-1;margin:0}
-  #main-content #top .visual-intro .panorama .visual-nav:not([hidden]) {grid-area:3/1/4/-1;justify-self:center;margin-top:6px}
-  #main-content #top .panorama .visual-nav .visual-count {display:inline}
-
+  #main-content #top .focus-hero-copy .visual-intro ul.focus-trust {margin-top:8px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  #main-content #top .panorama .tour-stage:before,
-  #main-content #top .panorama :is(.tour-slide,.tour-choices button:after) {transition:none!important}
+  #main-content #top .panorama .tour-slide {transition:none!important}
 }

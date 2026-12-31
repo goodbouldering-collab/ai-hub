@@ -27,11 +27,14 @@ function gallery(reduce = false) {
     };
   }
   const list = () => Array.from({length:8}, () => element());
-  const frames = list(), choices = list(), pages = list(), art = element(), count = element();
+  const frames = list(), choices = list(), art = element(), count = element();
+  const links = list();
+  const pages = links.map(link => element({'.tour-link':link}));
+  const strip = Object.assign(element({button:choices}), {hidden:true, contains:()=>false});
   const stage = element({'#hero-glass-art':art, '.hero-glass-surface img, .visual-frames img':frames});
   const [back, toggle, next] = [element(),element({path:element()}),element()];
   const tour = element({
-    '.tour-stage':stage, '.tour-slide':pages, '.tour-choices':element({button:choices}),
+    '.tour-stage':stage, '.tour-slide':pages, '.tour-choices':strip,
     '.visual-nav':element({button:[back,toggle,next],'.visual-count':count}), '.tour-status':element(),
   });
   const document = element({'#top .hero-tour':tour, '#top .consult-start':element()});
@@ -46,7 +49,7 @@ function gallery(reduce = false) {
   const point = (type,x,y=50,link=false) => stage.fire('pointer'+type, {
     type:'pointer'+type, isPrimary:true, pointerId:1, button:0, clientX:x, clientY:y, target:{closest:()=>link},
   });
-  return {point,frames,pages,choices,art,count,next,back,toggle,advance:()=>timer?.(),finish:()=>tick?.(1100)};
+  return {point,frames,pages,choices,tour,links,strip,art,count,next,back,toggle,advance:()=>timer?.(),finish:()=>tick?.(1100)};
 }
 
 test('drag reveals the next photo, then hands the link and selected state over on release', () => {
@@ -106,4 +109,24 @@ test('reduced motion starts paused but supports manual controls and explicit pla
   g.toggle.fire('click');
   g.advance();
   assert.equal(g.count.textContent,'03 / 08');
+});
+
+test('arrow keys keep focus on the visible destination with the page strip hidden', () => {
+  const g = gallery();
+  let focused;
+  g.links.forEach((link,index) => {
+    link.closest = selector => selector === '.tour-link' ? link : null;
+    link.focus = () => { focused = index; };
+  });
+  const press = (key, index) => g.tour.fire('keydown', {
+    key, target:g.links[index], preventDefault(){},
+  });
+  assert.equal(g.strip.hidden,true);
+  press('ArrowRight',0);
+  assert.equal(focused,1);
+  press('End',1);
+  assert.equal(focused,7);
+  press('ArrowRight',7);
+  assert.equal(focused,0);
+  assert.equal(g.strip.hidden,true);
 });

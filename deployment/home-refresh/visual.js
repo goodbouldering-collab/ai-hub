@@ -141,7 +141,6 @@
     if (!continuation) clearSweep();
     drag = null;
     tour.classList.remove('grabbing');
-    tour.classList.add('explored');
     if (manual) playing = false;
     const index = (to + pages.length) % pages.length;
     if (index !== active) {
@@ -193,7 +192,7 @@
     const index = event.key === 'Home' ? 0 : event.key === 'End' ? pages.length - 1 : active + shift;
     const moveFocus = choices.contains(event.target) || event.target.closest('.tour-link');
     show(index);
-    if (moveFocus) buttons[active].focus({preventScroll:true});
+    if (moveFocus) pages[active].querySelector('.tour-link').focus({preventScroll:true});
   });
   tour.addEventListener('focusin', event => {
     if (event.target !== toggle || event.target.matches(':focus-visible')) pause();
@@ -262,7 +261,8 @@
     cameras.clear();
   });
   document.addEventListener('visibilitychange', schedule);
-  nav.hidden = choices.hidden = false;
+  // Keep the page strip hidden. Arrows, keys and swiping reach every scene.
+  nav.hidden = false;
   schedule();
   if (!('IntersectionObserver' in window)) return;
   new IntersectionObserver(([entry]) => {

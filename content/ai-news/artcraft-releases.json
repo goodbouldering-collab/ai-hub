@@ -1,5 +1,95 @@
 [
   {
+    "date": "2027-01-01",
+    "app": "SolidCraft",
+    "version": "0.79.0",
+    "status": "公開版",
+    "summary": "SolidCraftのアシスタントで使うパソコン内のAIは、更新後、許可したフォルダーの外でもファイルを開いたり保存したりできます。",
+    "impact": "図面を開く前や保存する前に確認を求めるには、そのAIの権限を「Ask first」にします。",
+    "url": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.79.0"
+  },
+  {
+    "date": "2027-01-01",
+    "app": "Craft Anything",
+    "version": "0.8.0",
+    "status": "公開版",
+    "summary": "アプリを作り直す前に、APIの利用料やコマンドの実行時間に上限を設定できるようになりました。",
+    "impact": "変更が反映されなくても「Ready」と出ることがあります。直した箇所を実際に動かして確かめてください。",
+    "url": "https://github.com/storytold/craft-anything/releases/tag/v0.8.0"
+  },
+  {
+    "date": "2026-12-31",
+    "app": "NoteCraft",
+    "version": "0.0.46",
+    "status": "開発版",
+    "summary": "ノートのページに、ひと月分や一年分のカレンダーを挿入できるようになりました。",
+    "impact": "講習の予定を決めるとき、日付と相談メモを同じページに残せます。開発中のため、大切なノートは控えを取りましょう。",
+    "url": "https://github.com/AlienTechSoftware/notecraft/releases/tag/v0.0.46"
+  },
+  {
+    "date": "2026-12-31",
+    "app": "ArtCraft Launcher",
+    "version": "0.21.4-exp.1",
+    "status": "開発版",
+    "summary": "古いMacで起動時に画面を描けないとき、別の描画方式で一度だけやり直すテスト版が出ました。",
+    "impact": "対象はMac用のランチャーだけです。個々のアプリは対象外で、通常版は0.21.3のままです。",
+    "url": "https://github.com/storytold/craft-launcher/releases/tag/v0.21.4-exp.1"
+  },
+  {
+    "date": "2026-12-31",
+    "app": "PdfCraft",
+    "version": "2026-12-31 nightly",
+    "status": "開発版",
+    "summary": "ページの一部を選んで、そこだけを1ページのPDFに保存できるようになりました。",
+    "impact": "学校の配布資料から持ち物の表を切り出し、印刷する範囲を確かめられます。",
+    "url": "https://github.com/storytold/pdfcraft/releases/tag/v0.23.2-nightly.20261231.52928607274.1.g04ca55ba5130"
+  },
+  {
+    "date": "2026-12-31",
+    "app": "WordCraft",
+    "version": "2026-12-31 nightly",
+    "status": "開発版",
+    "summary": "数式や透かし、校正や引用の形式などで、日本語の表示を補いました。",
+    "impact": "配布前の文書に「見本」と透かしを入れるとき、日本語で設定を探しやすくなります。",
+    "url": "https://github.com/storytold/wordcraft/releases/tag/v0.22.0-nightly.20261231.52920231797.1.g698928a48271"
+  },
+  {
+    "date": "2026-12-31",
+    "app": "TextureCraft",
+    "version": "2026-12-31 nightly",
+    "status": "開発版",
+    "summary": "Windows用のインストーラーが、使う人ごとの導入と、パソコン全体への導入に対応しました。",
+    "impact": "教室で共用するパソコンに導入する前に、誰が使うかを決めておけます。",
+    "url": "https://github.com/storytold/texturecraft/releases/tag/v0.7.4-nightly.20261231.52913252445.1.gb9d93a47dbfa"
+  },
+  {
+    "date": "2026-12-31",
+    "app": "MaterialCraft",
+    "version": "2026-12-31 nightly",
+    "status": "開発版",
+    "summary": "素材を作る画面で、枠を動かしたり大きさを変えたりしても、選んだ接続線がそのまま残るようになりました。",
+    "impact": "木目と色をつなぐ線を選んだまま、作業しやすい位置に枠を動かせます。",
+    "url": "https://github.com/storytold/materialcraft/releases/tag/v0.5.0-nightly.20261231.52902035775.1.ge9a7328753eb"
+  },
+  {
+    "date": "2026-12-31",
+    "app": "CADCraft",
+    "version": "2026-12-31 nightly",
+    "status": "開発版",
+    "summary": "図面の部品を数える機能で、一部しか数えられていない場合にそのことを知らせるようになりました。",
+    "impact": "店舗の図面から照明の数を拾うとき、発注前に数え漏れがないか確かめられます。",
+    "url": "https://github.com/storytold/cadcraft/releases/tag/v0.22.1-nightly.20261231.52872495078.1.g7db6e1cccb30"
+  },
+  {
+    "date": "2026-12-31",
+    "app": "VectorCraft",
+    "version": "2026-12-31 nightly",
+    "status": "開発版",
+    "summary": "複数の図形が同じファイルを参照している場合、更新と報告を一度にまとめるようになりました。",
+    "impact": "チラシに同じロゴを何度も置いたとき、元のファイルの更新を一度で確認できます。",
+    "url": "https://github.com/storytold/vectorcraft/releases/tag/v0.27.0-nightly.20261231.52917714754.1.gcdb62f3b4cd0"
+  },
+  {
     "date": "2026-12-31",
     "app": "SolidCraft",
     "version": "0.78.0",

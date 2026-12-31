@@ -164,7 +164,32 @@ def practice():
     </script>""")
 
 
+def update_reel_copy(html):
+    """Keep the published photo and booking state while refreshing the course text."""
+    course = json.loads((SOURCE.parents[1] / "config/reel-course.json").read_text(encoding="utf-8"))
+    before, start, rest = html.partition("<!-- BEGIN:REEL_COURSE -->")
+    card, end, after = rest.partition("<!-- END:REEL_COURSE -->")
+    schema = re.search(r'<script id="reel-course-schema"[^>]*>(.*?)</script>', html)
+    if not start or not end or not schema:
+        raise ValueError("Missing video course or schema")
+    data = json.loads(schema[1])
+    old = f'<p>{escape(data["description"])}</p>'
+    if card.count(old) != 1 or data["name"] != course["name"]:
+        raise ValueError("Video course and schema differ")
+    data["description"] = course["description"]
+    card = card.replace(old, f'<p>{escape(data["description"])}</p>')
+    for row in course["curriculum"]:
+        heading = f'<strong>{escape(row["title"])}（{row["minutes"]}分）</strong><span>'
+        pattern = re.escape(heading) + r"[^<]*</span>"
+        card, count = re.subn(pattern, lambda _: heading + escape(row["detail"]) + "</span>", card)
+        if count != 1:
+            raise ValueError("Check video course schedule: " + row["title"])
+    html = before + start + card + end + after
+    return html.replace(schema[1], json.dumps(data, ensure_ascii=False).replace("<", r"\u003c"), 1)
+
+
 def homepage(html):
+    html = update_reel_copy(html)
     html = html.replace(OLD_HOME, HOME_DESCRIPTION).replace(PREVIOUS_DESCRIPTION, HOME_DESCRIPTION)
     html = re.sub(r"  // ---- 迷ったら60秒診断.*?(?=  /\* スクロールで要素を)", "", html, flags=re.S)
     guide = (SOURCE / "course-guide.mjs").read_text(encoding="utf-8")

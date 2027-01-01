@@ -3,3 +3,4 @@ deployment/profile/published-worker.mjs -text
 deployment/profile/runtime/** -text
 
 deployment/ai-news/published-worker.mjs -text
+site/static/.well-known/poppy.json text eol=lf

@@ -1,5 +1,86 @@
 [
   {
+    "date": "2027-01-02",
+    "app": "SolidCraft",
+    "version": "0.80.0",
+    "status": "公開版",
+    "summary": "溶接の記号に日本の規格「JIS Z 3021」が加わり、複数の溶接箇所をまとめて編集できるようになりました。",
+    "impact": "地元の工場と金属製の棚の図面をやり取りするとき、使う記号をそろえてから接合部を確認できます。",
+    "url": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.80.0"
+  },
+  {
+    "date": "2027-01-02",
+    "app": "NoteCraft",
+    "version": "0.0.47",
+    "status": "開発版",
+    "summary": "ノートに描いた図を、元の記述や図形、画像としてコピーできるようになりました。",
+    "impact": "打ち合わせで描いた手順図を画像で共有できます。開発中のため、大事なノートは控えを取りましょう。",
+    "url": "https://github.com/AlienTechSoftware/notecraft/releases/tag/v0.0.47"
+  },
+  {
+    "date": "2027-01-01",
+    "app": "WordCraft",
+    "version": "2027-01-01 nightly",
+    "status": "開発版",
+    "summary": "編集を禁止した箇所には、画像を挿入したり貼り付けの形式を変えたりしても写真が入らないように修正しました。",
+    "impact": "申込書の書式を保護している場合は、写真を入れる欄だけ編集できるか試してみてください。",
+    "url": "https://github.com/storytold/wordcraft/releases/tag/v0.22.0-nightly.20270101.53104191538.1.gfe0abc2444c1"
+  },
+  {
+    "date": "2027-01-01",
+    "app": "MaterialCraft",
+    "version": "2027-01-01 nightly",
+    "status": "開発版",
+    "summary": "素材の見本をスクロールしたときに、選択中の設定値まで変わってしまう問題を修正しました。",
+    "impact": "木目の模様を見比べるとき、設定した値を保ったまま作業しやすくなります。",
+    "url": "https://github.com/storytold/materialcraft/releases/tag/v0.5.0-nightly.20270101.53088970560.1.gc37c346b1bb1"
+  },
+  {
+    "date": "2027-01-01",
+    "app": "FilmCraft",
+    "version": "2027-01-01 nightly",
+    "status": "開発版",
+    "summary": "動画の背景などに使う単色の素材を作るとき、プレビューに映った色を拾えるようになりました。",
+    "impact": "お店の紹介動画で、タイトルの背景に看板と同じ色を使いたいときに役立ちます。",
+    "url": "https://github.com/storytold/filmcraft/releases/tag/v0.21.1-nightly.20270101.53079930815.1.gcd4a2fbdfbf4"
+  },
+  {
+    "date": "2027-01-01",
+    "app": "GridCraft",
+    "version": "2027-01-01 nightly",
+    "status": "開発版",
+    "summary": "ステータスバーのメニューをEscキーで閉じたとき、キーボードの操作が元の位置に戻るようにしました。",
+    "impact": "表をキーボードで操作する人は、メニューを閉じた後、そのまま入力を続けられるか確認してみてください。",
+    "url": "https://github.com/storytold/gridcraft/releases/tag/v0.20.0-nightly.20270101.53082898657.1.gd57f5d50406f"
+  },
+  {
+    "date": "2027-01-01",
+    "app": "FigCraft",
+    "version": "2027-01-01 nightly",
+    "status": "開発版",
+    "summary": "「.fig」形式で編集できる図形では、線の区間ごとに指定した色や太さが保たれるようになりました。",
+    "impact": "案内図で駅から店までの道の一部だけを太くした場合、編集後も強調が残っているか確かめられます。",
+    "url": "https://github.com/storytold/figcraft/releases/tag/v0.21.0-nightly.20270101.53076743110.1.gef4bc8ec0715"
+  },
+  {
+    "date": "2027-01-01",
+    "app": "EffectCraft",
+    "version": "2027-01-01 nightly",
+    "status": "開発版",
+    "summary": "映像を確認する画面で、Escキーを押してメニューを閉じられるようになりました。",
+    "impact": "字幕の位置を調整するとき、開いたメニューをキーボードから閉じて映像を確認できます。",
+    "url": "https://github.com/storytold/effectcraft/releases/tag/v0.27.0-nightly.20270101.53072945180.1.gf04a5c405404"
+  },
+  {
+    "date": "2027-01-01",
+    "app": "CADCraft",
+    "version": "2027-01-01 nightly",
+    "status": "開発版",
+    "summary": "画像を図面にドラッグして放すと、画面の案内に沿って貼り付けられるようになりました。",
+    "impact": "店舗の改装を相談するとき、売り場の写真を図面のそばに置いて説明できます。",
+    "url": "https://github.com/storytold/cadcraft/releases/tag/v0.22.1-nightly.20270101.53064511028.1.g24bb8448f15d"
+  },
+  {
     "date": "2027-01-01",
     "app": "SolidCraft",
     "version": "0.79.0",

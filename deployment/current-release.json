@@ -1023,6 +1023,7 @@
     "watch/index.html": "9b6b9a8a13a7fc27e526fd1fa069487a15edc9e02f4a44a72ee42052f04790e2"
   },
   "assets": {
+    ".well-known/poppy.json": "7f3781d614116adc350e8ddc86fc8bb64fc040c9b1aefee839c5d1449d5d980e",
     ".assetsignore": "ec0958b427cb2b2027325af14449d53893184de7f77e2f2135ae6174446ebf19",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "_redirects": "d9f8231465dab56b256ae2980ac5bbeb792291715b267703d12b667ce5c4a316",

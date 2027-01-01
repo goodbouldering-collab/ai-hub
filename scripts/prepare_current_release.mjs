@@ -75,6 +75,7 @@ export function refreshPortfolioImage(html, name, before, after) {
   return html.replace(oldURL, updatedURL);
 }
 export const newsInputs = [
+  'site/static/.well-known/poppy.json',
   'scripts/build_contact_paths.py', 'deployment/home-refresh/course-guide.mjs', 'deployment/home-refresh/consultation.css',
   'deployment/home-refresh/welcome.css',
   'site/static/design-system/studio/studio.js', 'site/static/design-system/studio/focused-ux.css',
@@ -336,6 +337,9 @@ print(json.dumps(item))
           ...(dailyOnly ? ['--daily-only'] : [])],
           {cwd: source, maxBuffer: 10 * 1024 * 1024});
       }
+      const poppy = '.well-known/poppy.json';
+      await fs.mkdir(path.join(generated, '.well-known'), { recursive: true });
+      await fs.copyFile(path.join(source, 'site/static', poppy), path.join(generated, poppy));
       candidate = await hashes(generated);
     } else {
       home = Buffer.from(patchPortfolio(await fs.readFile(path.join(baseline, 'index.html'), 'utf8')));

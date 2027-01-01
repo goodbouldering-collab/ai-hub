@@ -48,6 +48,8 @@ async function releaseFixture(t, aiNews = true, artCraft = false) {
   await fs.mkdir(path.join(root, 'site/static/img/portfolio'), { recursive: true });
   await fs.writeFile(path.join(root, 'site/static/img/portfolio/minanowa.jpg'), 'new photo');
   assets['img/portfolio/minanowa.jpg'] = hash('new photo');
+  const poppy = JSON.stringify({ protocol_version: '1.0', organization: { name: 'Test', domain: 'example.com' }, web: {} });
+  if (aiNews) assets['.well-known/poppy.json'] = hash(poppy);
   const contract = { ...(aiNews ? { aiNews: true } : {}), baselineDirectory: 'baseline', baselineAssets, assets, workerSha256: hash('worker\n'), url: 'https://example.com', livePaths: ['index.html'] };
   await fs.writeFile(path.join(root, 'deployment/current-release.json'), JSON.stringify(contract));
   if (aiNews) {
@@ -63,11 +65,14 @@ async function releaseFixture(t, aiNews = true, artCraft = false) {
       }
     }
     await fs.writeFile(path.join(root, 'site/templates/ai-news/home.html'), 'committed template');
+    const poppyInput = path.join(root, 'site/static/.well-known/poppy.json');
+    await fs.writeFile(poppyInput, poppy);
     await execute('git', ['init', '-q'], { cwd: root });
     await execute('git', ['add', '--', ...newsInputs], { cwd: root });
     await execute('git', ['-c', 'user.name=Release Test', '-c', 'user.email=release-test@example.invalid', 'commit', '-qm', 'test committed source'], { cwd: root });
     await fs.writeFile(path.join(root, 'site/templates/ai-news/home.html'), 'unrelated dirty template');
     await fs.writeFile(path.join(root, 'site/static/img/portfolio/minanowa.jpg'), 'unrelated dirty photo');
+    await fs.writeFile(poppyInput, 'unrelated dirty metadata');
     await fs.writeFile(path.join(root, 'core/untracked.py'), 'must not be included');
   }
   const run = async (executable, args, options) => {
